@@ -113,11 +113,9 @@ list every API.
   Follow the reference style, for example:
 
   ```scss
-  @mixin define-gap($name, $value) {
-  }
+  @mixin define-gap($name, $value) {}
 
-  @function size($name) {
-  }
+  @function size($name) {}
   ```
 
 - Put parameter details in a table immediately after the signature.

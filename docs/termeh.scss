@@ -18,12 +18,12 @@
 
 @include termeh.define-palette("shade", #9199aa);
 @include termeh.define-palette("error", #c3324a);
-@include termeh.define-palette("primary", #179299);
+@include termeh.define-palette("primary", #2196f3);
 @include termeh.define-palette("indigo", #5b5fc7);
 @include termeh.define-palette("green", #76c893);
 @include termeh.define-palette("maroon", #8b1e3f);
 
-@include termeh.override-palette("dark", "primary", #5fdae0);
+@include termeh.override-palette("dark", "primary", #42a3f1);
 @include termeh.override-palette("dark", "indigo", #8b8edd);
 @include termeh.override-palette("dark", "green", #9dedb9);
 @include termeh.override-palette("dark", "maroon", #c96c88);
@@ -85,16 +85,26 @@
     display: flex;
     padding: 1rem;
     text-align: center;
-    color: termeh.variant("primary", "foreground");
-    background-color: termeh.color("primary");
 
     > * {
         margin: auto;
     }
 
+    &.is-item {
+        color: termeh.variant("primary", "foreground");
+        background-color: termeh.color("primary");
+    }
+
     &.is-light {
         color: termeh.variant("primary", "text");
         background-color: termeh.variant("primary", "light");
+    }
+
+    @each $name, $_ in termeh.colors("all") {
+        &.is-#{$name} {
+            color: termeh.variant($name, "text");
+            background-color: termeh.variant($name, "light");
+        }
     }
 
     &.is-1x {
