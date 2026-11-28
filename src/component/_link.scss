@@ -71,13 +71,13 @@
                 @include core.loader(1em, $accent, 1px);
             }
 
-            @each $name, $size in core.sizes($sizes) {
+            @each $name, $size in core.sizes($includes: $sizes) {
                 &.is-#{$name} {
                     font-size: $size;
                 }
             }
 
-            @each $name, $color in core.colors($colors) {
+            @each $name, $color in core.colors($includes: $colors) {
                 $-accent: core.variant-for("component", $name, "accent");
                 $-text: core.variant-for("component", $name, "accent-text");
 

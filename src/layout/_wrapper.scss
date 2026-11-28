@@ -39,7 +39,7 @@
                 }
             }
 
-            @each $name, $justify in core.flex-justifies() {
+            @each $name, $justify in core.flex-justifies($includes: "all") {
                 &.is-#{$name}-justified {
                     justify-content: $justify;
                 }

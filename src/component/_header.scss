@@ -114,7 +114,7 @@
                 }
             }
 
-            @each $name, $gap in core.gaps($gaps) {
+            @each $name, $gap in core.gaps($includes: $gaps) {
                 &.is-#{$name}-gap {
                     gap: $gap;
 
@@ -124,7 +124,7 @@
                 }
             }
 
-            @each $name, $palette in core.colors($colors) {
+            @each $name, $palette in core.colors($includes: $colors) {
                 $-accent: core.variant-for("component", $name, "accent");
 
                 &.is-#{$name} {

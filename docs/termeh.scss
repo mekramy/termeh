@@ -16,6 +16,9 @@
 @include termeh.define("text", "font-family", ("Space Grotesk", sans-serif));
 @include termeh.define("card", "opacity", 0.5);
 
+@include termeh.define-gap("small", 0.65rem);
+@include termeh.define-gap("large", 2rem);
+
 @include termeh.define-palette("shade", #9199aa);
 @include termeh.define-palette("error", #c3324a);
 @include termeh.define-palette("primary", #2196f3);

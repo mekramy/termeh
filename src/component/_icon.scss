@@ -56,14 +56,14 @@
                 }
             }
 
-            @each $name, $size in core.sizes($sizes) {
+            @each $name, $size in core.sizes($includes: $sizes) {
                 &.is-#{$name} {
                     height: $size;
                     width: $size;
                 }
             }
 
-            @each $name, $palette in core.colors($colors) {
+            @each $name, $palette in core.colors($includes: $colors) {
                 $-accent: core.variant-for("component", $name, "accent");
 
                 &.is-#{$name} {

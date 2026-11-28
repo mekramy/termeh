@@ -174,13 +174,13 @@
                 }
             }
 
-            @each $name, $size in core.sizes($sizes) {
+            @each $name, $size in core.sizes($includes: $sizes) {
                 &.is-#{$name} {
                     font-size: $size;
                 }
             }
 
-            @each $name, $_ in core.colors($colors) {
+            @each $name, $_ in core.colors($includes: $colors) {
                 $-simple-accent: core.variant-for("component", $name, "simple-accent");
                 $-simple-text: core.variant-for("component", $name, "simple-text");
                 $-simple-hover: core.variant-for("component", $name, "simple-hover");

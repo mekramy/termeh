@@ -33,13 +33,13 @@
             color: $muted;
             @include core.unselectable();
 
-            @each $name, $size in core.sizes($sizes) {
+            @each $name, $size in core.sizes($includes: $sizes) {
                 &.is-#{$name} {
                     font-size: $size;
                 }
             }
 
-            @each $name, $color in core.colors($colors) {
+            @each $name, $color in core.colors($includes: $colors) {
                 $-muted: core.variant-for("component", $name, "muted");
 
                 &.is-#{$name} {

@@ -120,7 +120,7 @@
                 }
             }
 
-            @each $name, $size in core.sizes($sizes) {
+            @each $name, $size in core.sizes($includes: $sizes) {
                 &.is-#{$name} {
                     font-size: $size;
                 }
