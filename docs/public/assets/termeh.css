@@ -6445,20 +6445,12 @@ textarea:is(:disabled, .is-disabled), :is(:disabled, .is-disabled) textarea {
 }
 
 .placeholder {
-  display: flex;
+  display: block;
   padding: 1rem;
   text-align: center;
 }
 .placeholder > * {
   margin: auto;
-}
-.placeholder.is-item {
-  color: var(--p-21);
-  background-color: var(--p-19);
-}
-.placeholder.is-light {
-  color: var(--p-20);
-  background-color: var(--p-213);
 }
 .placeholder.is-shade {
   color: var(--p-56);
@@ -6483,6 +6475,10 @@ textarea:is(:disabled, .is-disabled), :is(:disabled, .is-disabled) textarea {
 .placeholder.is-maroon {
   color: var(--p-104);
   background-color: var(--p-231);
+}
+.placeholder.is-primary {
+  color: var(--p-21);
+  background-color: var(--p-19);
 }
 .placeholder.is-1x {
   min-width: 7rem;

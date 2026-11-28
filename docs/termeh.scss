@@ -82,7 +82,7 @@
 @include termeh.use-skeleton($sizes: "all");
 
 .placeholder {
-    display: flex;
+    display: block;
     padding: 1rem;
     text-align: center;
 
@@ -90,21 +90,16 @@
         margin: auto;
     }
 
-    &.is-item {
-        color: termeh.variant("primary", "foreground");
-        background-color: termeh.color("primary");
-    }
-
-    &.is-light {
-        color: termeh.variant("primary", "text");
-        background-color: termeh.variant("primary", "light");
-    }
-
     @each $name, $_ in termeh.colors("all") {
         &.is-#{$name} {
             color: termeh.variant($name, "text");
             background-color: termeh.variant($name, "light");
         }
+    }
+
+    &.is-primary {
+        color: termeh.variant("primary", "foreground");
+        background-color: termeh.color("primary");
     }
 
     &.is-1x {

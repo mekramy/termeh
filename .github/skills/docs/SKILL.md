@@ -57,6 +57,14 @@ relevant to the page; do not copy this section into generated pages.
   `is-primary`, `has-icon`). Always call them "modifier classes" in the
   generated page, and never use other names such as "variant classes"
   or "state classes" for them.
+- Styles written with the `marged`, `padded` or `gapped` mixins also
+  support the `is-marginless`, `is-paddingless` and `is-gapless`
+  modifier classes respectively. `marged` skips elements with `.is-marginless`,
+  `padded` skips elements with `.is-paddingless`,
+  and `gapped` skips elements with `.is-gapless`.
+  When a component's source uses any of these mixins, list the matching
+  modifier class (`is-marginless`, `is-paddingless` or `is-gapless`) in
+  that component's modifier classes list.
 
 ## Page structure
 
@@ -227,10 +235,22 @@ For component style mixins, usually named `use-*`, follow this order.
 Keep the section names and detail grounded in the doc comments and source;
 omit optional sections when the component has no such feature.
 
-1. **Overview:** Explain what the module renders and its main purpose.
-2. **Signature and example:** Show the untyped mixin signature, a
+1. **Overview:** The module overview (the introduction and the sections
+   that follow) carries the full description: what the module renders,
+   its purpose, and all its behavior.
+2. **Signature and example:** Under a `## Use <Name>` heading (for
+   example `## Use Attacher`), give a single sentence that only states
+   what the `use-*` mixin emits, then the untyped mixin signature, a
    parameter table with lowercase types, and a valid `termeh.` usage
-   example.
+   example. Do not repeat module details here; the section only
+   describes the parameters the mixin accepts. Follow this pattern:
+
+   ```markdown
+   ## Use Attacher
+
+   The `use-attacher` mixin emits the attacher class and modifier classes for gaps, colors, and responsive layouts.
+   ```
+
 3. **Module tip:** Add a `::: tip` right after the first signature block
    (and its description). State the exact name under which the module is
    registered in the module system, and the modules it requires. Use this
@@ -279,9 +299,12 @@ Explain registration or dependencies only when they affect how a
 developer uses the API.
 
 Generated modifier inputs, such as `$colors` and `$sizes`, usually accept
-one of three types: _list\<string\>_, _"all"_, or _null_. Describe which
-values each type accepts and what modifiers it generates in the relevant
-generated modifiers section.
+one of three types: _list\<string\>_, _"all"_, or _null_. Document these
+types only in the input's row in the signature table, in its type column.
+Do not explain the three types again in generated modifiers sections, for
+example with bullets like "A list selects the registered names" or "`null`
+uses the default selection". In those sections, describe only the
+modifiers that are generated and which values they come from.
 
 ## Formatting markers
 
