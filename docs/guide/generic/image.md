@@ -1,80 +1,87 @@
-# Image Styles
+---
+outline: deep
+description: Style images with centering, rounded or circular borders, and size-based widths in a Termeh project.
+---
 
-Applies image styles with utility classes for centering, rounded or circular borders, and responsive widths based on registered sizes.
+# Image Module
 
-::: tabs
+Termeh styles `img` elements with modifier classes for *centering*, *rounded* or *circular* borders, and *widths* taken from your registered sizes.
 
-== Preview
+## Use Image
+
+The `use-image()` mixin emits the image styles and a width modifier class for each selected size.
+
+::: signature
+
+```scss
+@mixin use-image($sizes: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$sizes` | *list\<string\>*, *"all"*, *null* | Size names to add width modifier classes for |
+
+```scss
+@include termeh.use-image($sizes: "all");
+```
+
+:::
+
+::: tip
+This module is registered as `base-image` in the Termeh module system. It requires the `reset` module to be included first.
+:::
+
+::: block Demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview>
   <div class="demo">
-    <div class="gaper is-auto">
-      <img src="/assets/image.png" alt="" style="height: 10rem" class="is-circular" />
-      <img src="/assets/image.png" alt="" style="height: 10rem" class="is-rounded" />
-      <img src="/assets/image.png" alt="" class="is-massive" />
-      <img src="/assets/image.png" alt="" class="is-large" />
-      <img src="/assets/image.png" alt="" class=" is-medium" />
-      <img src="/assets/image.png" alt="" class="is-small" />
+  <div class="center" style="height: 10rem">
+      <div class="gaper is-auto is-center-aligned is-center-justified">
+        <img src="/assets/image.png" alt="" style="height: 5rem" class="is-circular" />
+        <img src="/assets/image.png" alt="" style="height: 5rem" class="is-rounded" />
+        <img src="/assets/image.png" alt="" class="is-massive" />
+        <img src="/assets/image.png" alt="" class="is-large" />
+        <img src="/assets/image.png" alt="" class="is-medium" />
+        <img src="/assets/image.png" alt="" class="is-small" />
+      </div>
     </div>
   </div>
 </Preview>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
-<div>
-  <img src="/assets/image.png" style="height: 10rem" class="is-circular" />
-  <img src="/assets/image.png" style="height: 10rem" class="is-rounded" />
-  <img src="/assets/image.png" class="is-massive" />
-  <img src="/assets/image.png" class="is-large" />
-  <img src="/assets/image.png" class=" is-medium" />
-  <img src="/assets/image.png" class="is-small" />
-</div>
+<img src="/assets/dog.png" style="height: 5rem" class="is-circular" />
+<img src="/assets/dog.png" style="height: 5rem" class="is-rounded" />
+<img src="/assets/dog.png" class="is-massive" />
+<img src="/assets/dog.png" class="is-large" />
+<img src="/assets/dog.png" class="is-medium" />
+<img src="/assets/dog.png" class="is-small" />
 ```
 
 :::
 
-## Usage
+## Modifiers
 
-::: definition
+- `is-centered`: Centers the image horizontally.
+- `is-rounded`: Applies the normal border radius.
+- `is-circular`: Applies the circular border radius.
 
-**Signature:**
+## Sizes
 
-```scss
-@mixin use-image($sizes: ());
-```
+The `$sizes` parameter generates an `is-{size}` modifier class for each selected size, which sets the image width. Size names come from the sizes registered in your Termeh configuration. Pass `"all"` to generate a modifier class for every registered size.
 
-**Example:**
+## Customization
 
-```scss
-@include termeh.use-image(); // Apply all registered sizes
-@include termeh.use-image(
-  ("small", "medium", "large")
-); // Apply specific sizes only
-```
+This module uses the following values. To customize it, change these values in your project configuration.
 
-**Module:**
+:::::: block dependencies
 
-This module is registered as `image` in the _presented modules_.
+- The image module uses the following Termeh global `var()`:
 
-:::
+| Component | Property | Usage |
+| -- | -- | -- |
+| `radius` | `normal` | Border radius of rounded images |
+| `radius` | `circle` | Border radius of circular images |
 
-::: dependencies
-
-Image module uses the following Termeh global `var()`:
-
-| Component  | Variable   | Type     | Usage                                    | Default |
-|------------|------------|----------|------------------------------------------|---------|
-| **radius** | **normal** | _Number_ | Default rounded border radius for images | `null`  |
-| **radius** | **circle** | _Number_ | Circular border radius for images        | `50%`   |
-
-:::
-
-## Modifier
-
-`.is-centered` → centers the image  
-`.is-rounded` → applies normal radius to image  
-`.is-circular` → applies circular radius to image  
-`.is-<size>` → applies a registered size as image width
+::::::

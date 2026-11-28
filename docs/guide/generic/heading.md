@@ -1,10 +1,33 @@
-# Heading Styles
+---
+outline: deep
+description: Apply consistent typographic styles to h1 to h6 headings in a Termeh project.
+---
 
-Applies consistent heading styles for `h1`–`h6` elements. This includes font sizes, line heights, bottom margins, and bold weight to create a clear typographic hierarchy for headings in your UI.
+# Heading Module
 
-::: tabs
+Termeh styles the `h1` to `h6` elements with *bold text*, a *font size* and *line height* for each level, and a *bottom margin*. Use it to get a clear heading hierarchy driven by your configured sizes.
 
-== Preview
+## Use Heading
+
+The `use-heading()` mixin emits the heading styles.
+
+::: signature
+
+```scss
+@mixin use-heading() {}
+```
+
+```scss
+@include termeh.use-heading();
+```
+
+:::
+
+::: tip
+This module is registered as `base-heading` in the Termeh module system. It requires the `reset` module to be included first.
+:::
+
+::: block Demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview>
@@ -19,8 +42,6 @@ Applies consistent heading styles for `h1`–`h6` elements. This includes font s
 </Preview>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
 <h1>Heading 1 – Has Massive Size</h1>
 <h2>Heading 2 – Has Huge Size</h2>
@@ -32,50 +53,30 @@ Applies consistent heading styles for `h1`–`h6` elements. This includes font s
 
 :::
 
-## Usage
+## Customization
 
-::: definition
+This module uses the following values. To customize it, change these values in your project configuration.
 
-**Signature:**
+:::::: block dependencies
 
-```scss
-@mixin use-heading();
-```
+- The heading module uses the following Termeh global `var()`:
 
-**Example:**
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap` | `macro` | Bottom margin of headings |
+| `line-height` | `large` | Line height of `h1` and `h2` |
+| `line-height` | `medium` | Line height of `h3` and `h4` |
+| `line-height` | `normal` | Line height of `h5` and `h6` |
 
-```scss
-@include termeh.use-heading();
-```
+- The heading module uses the following Termeh `size()`:
 
-**Module:**
+| Size | Usage |
+| -- | -- |
+| `massive` | Font size of `h1` |
+| `huge` | Font size of `h2` |
+| `big` | Font size of `h3` |
+| `large` | Font size of `h4` |
+| `medium` | Font size of `h5` |
+| `normal` | Font size of `h6` |
 
-This module is registered as `heading` in the _presented modules_.
-
-:::
-
-::: dependencies
-
-Heading module uses the following Termeh global `var()`:
-
-| Component       | Variable   | Type     | Usage                             | Default |
-|-----------------|------------|----------|-----------------------------------|---------|
-| **gap**         | **macro**  | _Number_ | Bottom margin for headings        | `1.6em` |
-| **line-height** | **large**  | _Number_ | Line height for `<h1>` and `<h2>` | `1.2em` |
-| **line-height** | **medium** | _Number_ | Line height for `<h3>` and `<h4>` | `1.4em` |
-| **line-height** | **normal** | _Number_ | Line height for `<h5>` and `<h6>` | `1.6em` |
-
----
-
-Heading module uses the following Termeh `size()`:
-
-| Size        | Usage                | Default |
-|-------------|----------------------|---------|
-| **massive** | Font size for `<h1>` | _error_ |
-| **huge**    | Font size for `<h2>` | _error_ |
-| **big**     | Font size for `<h3>` | _error_ |
-| **large**   | Font size for `<h4>` | _error_ |
-| **medium**  | Font size for `<h5>` | _error_ |
-| **normal**  | Font size for `<h6>` | _error_ |
-
-:::
+::::::

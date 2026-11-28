@@ -51,6 +51,12 @@ relevant to the page; do not copy this section into generated pages.
   and ensures its required modules are included first. A custom component
   can use the same modules, definitions, getters, and resolver system as
   built-in components.
+- Modifier classes are CSS classes that change a component's appearance.
+  They are generated from `$colors`, `$sizes`, `$gaps`, and similar
+  maps, and are often prefixed with `is-` or `has-` (for example,
+  `is-primary`, `has-icon`). Always call them "modifier classes" in the
+  generated page, and never use other names such as "variant classes"
+  or "state classes" for them.
 
 ## Page structure
 
@@ -71,7 +77,13 @@ relevant to the page; do not copy this section into generated pages.
    and `.scss`. For multiple files, use a name the user supplied or a
    short kebab-case name for the shared topic. If no folder is given,
    show the Markdown in chat.
-7. Check the finished page against the final checklist.
+7. For a `color()` function right after its API table in dependencies section,
+   add a VitePress `::: error` block stating that the function produces an error
+   if the requested color is not defined, for example:
+   `::: error` / `Throw error if the *color* is not defined.` / `:::`.
+8. Termeh required modules must never be listed in a Dependencies section
+9. Check the finished page against the final checklist.
+   of the generated page.
 
 ## Frontmatter and introduction
 
@@ -101,9 +113,11 @@ list every API.
   Follow the reference style, for example:
 
   ```scss
-  @mixin define-gap($name, $value) {}
+  @mixin define-gap($name, $value) {
+  }
 
-  @function size($name) {}
+  @function size($name) {
+  }
   ```
 
 - Put parameter details in a table immediately after the signature.
@@ -170,6 +184,15 @@ list every API.
   documented module or palette dependencies. The implementation confirms
   these comments; it does not justify adding undocumented behavior.
 
+## Dependencies introduction
+
+Always start the Dependencies section with this sentence, placed right
+after its heading and before any dependency table:
+
+```markdown
+This module uses the following values. To customize it, change these values in your project configuration.
+```
+
 ## Dependency tables
 
 Group documented dependencies by the function used in `@require`. Give
@@ -183,7 +206,7 @@ Use these exact columns, in order:
 | Function | Table columns |
 | -- | -- |
 | `var()` | Component, Property, Usage |
-| `color()` | Palette, Variant, Usage |
+| `color()` | Palette, Usage |
 | `variant()` | Palette, Variant, Usage |
 | `variant-for()` | Component, Palette, Variant, Usage |
 
@@ -196,7 +219,7 @@ separately from these function-specific tables.
 For regular API sections, place dependency descriptions and tables in
 blockquotes inside the `::: signature` container, after the example, as
 in the mixin reference. For component pages, put them in the relevant
-`::: block dependencies` container, as in the button page. Use separate
+`:::::: block dependencies` container, as in the button page. Use separate
 tables and introductory sentences even when several functions appear in
 the same container.
 
@@ -210,8 +233,18 @@ omit optional sections when the component has no such feature.
 2. **Signature and example:** Show the untyped mixin signature, a
    parameter table with lowercase types, and a valid `termeh.` usage
    example.
-3. **Module tip:** Add a `::: tip` stating the exact name under which the
-   module is registered in the module system.
+3. **Module tip:** Add a `::: tip` right after the first signature block
+   (and its description). State the exact name under which the module is
+   registered in the module system, and the modules it requires. Use this
+   pattern:
+
+   ```markdown
+   ::: tip
+   This module is registered as `module-name` in the Termeh module system. It requires the `requirement1`, `requirement2` modules (or module for single requirement) to be included first.
+   :::
+   ```
+
+   If the module has no required modules, omit the second sentence.
 4. **Demo:** When the component has a demo, put it in a
    `::: block Demo` container. Include the VitePress preview and a
    fenced HTML source example for that preview inside the same block.
@@ -223,7 +256,7 @@ omit optional sections when the component has no such feature.
    modifiers, such as `$sizes` and `$colors`, in its own section. Explain
    the input, the resulting class pattern, and where the available
    values come from. When generated color modifiers depend on palette
-   variants, include a `::: block dependencies` container in that
+   variants, include a `:::::: block dependencies` container in that
    section, with function-specific tables listing the required variants
    and their uses.
 7. **Container:** If present, explain the container and list its
@@ -232,15 +265,25 @@ omit optional sections when the component has no such feature.
    supported modifiers in bullets. For example, document a grid's
    `column` child separately from the grid container.
 9. **Customization:** End with this section when the component has
-   `@require` tags. In `::: block dependencies`, list every documented
+   `@require` tags. In `:::::: block dependencies`, list every documented
    requirement and its purpose, grouped into separate module and
    function-specific dependency tables as applicable. Do not omit
    requirements or infer dependencies not documented in `@require`
    comments. Keep this section last.
+   Do not list fallback values that other values use, directly in the
+   dependency table. After the dependency tables, list them as `TODO:` items.
+   Do not repeat color-related palette variants in the Customization
+   dependency tables when they are already listed in the `:::::: block
+   dependencies` container of a generated color modifiers section.
 
 For modules that are not component styles, use the regular API format.
 Explain registration or dependencies only when they affect how a
 developer uses the API.
+
+Generated modifier inputs, such as `$colors` and `$sizes`, usually accept
+one of three types: _list\<string\>_, _"all"_, or _null_. Describe which
+values each type accepts and what modifiers it generates in the relevant
+generated modifiers section.
 
 ## Formatting markers
 

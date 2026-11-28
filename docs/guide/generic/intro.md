@@ -1,24 +1,25 @@
 ---
-aside: false
+description: Include the Termeh generic base, image, and table styles in a project with the use-generic mixin.
 ---
 
 # Introduction to the Generic Module
 
-The **Generic** module provides foundational styles for building consistent and visually coherent web applications. It includes a reset to normalize browser styles, base styles for all elements according to the `termeh` theme, and default heading styles for `h1` through `h6`.
+Termeh provides the __generic module__, a foundation of base styles for consistent web applications. It includes a *reset*, *theme-based element styles*, *default heading styles*, and *standardized image and table templates*.
 
-Additionally, it offers standardized templates for images and tables, ensuring proper alignment, spacing, and visual consistency. Tables include clear borders, alternating row colors, and hover effects, making data easy to read and visually integrated with the rest of the theme.
+## Use Generic
 
-By using the **Generic** module, developers can focus on content and functionality while relying on a polished, theme-consistent foundation.
+Include the generic styles with the `use-generic` mixin. Pass *image size* and *table color* names to generate their related modifier classes.
 
-::: definition
-
-**Signature:**
+::: signature
 
 ```scss
-@mixin use-generic($image-sizes: LIST = null, $table-colors: LIST = null);
+@mixin use-generic($image-sizes: null, $table-colors: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$image-sizes` | *list\<string\>*, *all*, *null* | Image size names to generate |
+| `$table-colors` | *list\<string\>*, *all*, *null* | Table color names to generate |
 
 ```scss
 @include termeh.use-generic();
@@ -27,8 +28,6 @@ By using the **Generic** module, developers can focus on content and functionali
 
 :::
 
-::: info
-
-The generic module can also be used independently, as explained in the following sections.
-
+::: tip
+The generic module can also be used __independently__, as explained in the following sections.
 :::
