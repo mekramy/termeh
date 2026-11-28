@@ -5,6 +5,8 @@ description: Style images with centering, rounded or circular borders, and size-
 
 # Image Module
 
+> __Sizes__{data-type="sizes" title="This module supports size modifiers"}
+
 Termeh styles `img` elements with modifier classes for *centering*, *rounded* or *circular* borders, and *widths* taken from your registered sizes.
 
 ## Use Image

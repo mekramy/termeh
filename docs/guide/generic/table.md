@@ -5,6 +5,8 @@ description: Style tables with colors, stripes, hover, sorting, alignment, and e
 
 # Table Module
 
+> __Palette__{data-type="palette" title="This module supports palette modifiers"}
+
 Termeh styles `table` elements with *separators*, *striped* and *hoverable* rows, *sortable headers*, *cell alignment*, *expandable rows*, and *color modifier classes* generated from your palettes.
 
 ## Use Table

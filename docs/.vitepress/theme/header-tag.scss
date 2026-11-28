@@ -56,7 +56,17 @@
                 }
             }
 
-            &[data-type="colorize"] {
+            &[data-type="responsive"] {
+                color: var(--ctp-latte-peach);
+                background-color: rgb(from var(--ctp-latte-peach) r g b / 0.1);
+
+                &:hover {
+                    color: var(--ctp-latte-peach);
+                    background-color: rgb(from var(--ctp-latte-peach) r g b / 0.25);
+                }
+            }
+
+            &[data-type="palette"] {
                 color: var(--ctp-latte-rosewater);
                 background-color: rgb(from var(--ctp-latte-rosewater) r g b / 0.1);
 

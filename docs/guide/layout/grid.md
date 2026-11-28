@@ -1,133 +1,150 @@
+---
+description: Build responsive column layouts with configurable gaps and alignment in Termeh.
+---
+
 # Grid Module
 
-The **Grid** module provides a flexible column-based layout system.
-It supports configurable gaps, responsive column sizing via registered units, alignment, and justification.
+> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
+> __Responsive__{data-type="responsive" title="This module supports responsive modifiers"}
 
-::: tabs
+Termeh provides a __flexible grid layout__ with `.column` and `.break` children that wrap across rows. Column width can be set by *unit* or *fitted to content*, and the grid supports alignment, distribution, gap, and responsive modifier classes.
 
-== Preview
+## Use Grid
+
+The `use-grid` mixin emits the *__grid class__* and modifier classes for *gaps* and *responsive layouts*.
+
+::: signature
+
+```scss
+@mixin use-grid($gaps: null, $breakpoints: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
+| `$breakpoints` | *list\<string\>*, *"all"*, *null* | Breakpoint names to generate modifier classes for |
+
+```scss
+@include termeh.use-grid("all", "all");
+```
+
+:::
+
+::: tip
+This module is registered as `grid` in the Termeh module system. It requires the `reset` module to be included first.
+:::
+
+::: block Demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview height="5rem">
   <div class="demo">
     <div class="grid">
-      <div class="column">
-        <div class="placeholder">Auto</div>
+      <div class="column is-half">
+        <div class="placeholder is-primary">Half-width column</div>
       </div>
       <div class="column">
-        <div class="placeholder">Auto</div>
+        <div class="placeholder is-shade">Automatic column</div>
       </div>
       <div class="break"></div>
       <div class="column">
-        <div class="placeholder">Auto</div>
+        <div class="placeholder is-shade">Automatic column</div>
       </div>
       <div class="column is-fit">
-        <div class="placeholder is-light">FIT</div>
+        <div class="placeholder is-primary">Fit to content</div>
       </div>
-      <div class="break"></div>
-      <div class="column is-1-of-4">
-        <div class="placeholder is-light">1-of-4</div>
-      </div>
-      <div class="column">
-        <div class="placeholder">Auto</div>
-      </div>
-      <div class="break"></div>
-      <div class="column is-half">
-        <div class="placeholder is-light">Half</div>
+      <div class="column is-full">
+        <div class="placeholder is-primary">Full column</div>
       </div>
       <div class="column">
-        <div class="placeholder">Auto</div>
-      </div>
-      <div class="break"></div>
-      <div class="column is-1-of-5">
-        <div class="placeholder is-light">1-of-5</div>
-      </div>
-      <div class="column is-1-of-5">
-        <div class="placeholder is-light">1-of-5</div>
-      </div>
-      <div class="column is-1-of-5">
-        <div class="placeholder is-light">1-of-5</div>
+        <div class="placeholder is-shade">Automatic column</div>
       </div>
       <div class="column">
-        <div class="placeholder">Auto</div>
+        <div class="placeholder is-shade">Automatic column</div>
+      </div>
+      <div class="column">
+        <div class="placeholder is-shade">Automatic column</div>
       </div>
     </div>
   </div>
 </Preview>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
 <div class="grid">
-  <div class="column">Auto</div>
-  <div class="column">Auto</div>
+  <div class="column is-half">Half-width column</div>
+  <div class="column">Automatic column</div>
   <div class="break"></div>
-  <div class="column">Auto</div>
-  <div class="column is-fit">FIT</div>
-  <div class="break"></div>
-  <div class="column is-1-of-4">1-of-4</div>
-  <div class="column">Auto</div>
-  <div class="break"></div>
-  <div class="column is-half">Half</div>
-  <div class="column">Auto</div>
-  <div class="break"></div>
-  <div class="column is-1-of-5">1-of-5</div>
-  <div class="column is-1-of-5">1-of-5</div>
-  <div class="column is-1-of-5">1-of-5</div>
-  <div class="column">Auto</div>
+  <div class="column">Automatic column</div>
+  <div class="column is-fit">Fit to content</div>
+  <div class="column is-full">Full column</div>
+  <div class="column">Automatic column</div>
+  <div class="column">Automatic column</div>
+  <div class="column">Automatic column</div>
 </div>
 ```
 
 :::
 
-::: definition
-
-**Signature:**
-
-```scss
-@mixin use-grid($gaps: (), $units: ());
-```
-
-**Example:**
-
-```scss
-@include termeh.use-grid(("small", "medium", "large"), ("1-2", "1-3", "1-4"));
-```
-
-**Module:**
-
-This module is registered as `grid` in the _presented modules_.
-
-:::
-
-::: dependencies
-
-Grid module uses the following Termeh global `var()`:
-
-| Component | Variable  | Type     | Usage                                         | Default |
-|-----------|-----------|----------|-----------------------------------------------|---------|
-| **gap**   | **macro** | _Number_ | Default spacing between grid rows and columns | `1.6em` |
-
-:::
-
 ## Modifiers
 
-- `.is-gapless` → removes spacing between columns
-- `.is-<gap>-gap` → applies a registered gap as spacing
-- `.is-<align>-align` → sets vertical alignment
-- `.is-<justify>-justify` → sets horizontal justification
-- `.is-<device>-<align>-align` → sets responsive vertical alignment
-- `.is-<device>-<justify>-justify` → sets responsive horizontal justification
+Add these modifier classes to the `.grid` element.
 
-## Child Elements
+- `is-gapless`: Removes spacing between columns.
+- `is-{name}-aligned`: Sets column alignment.
+- `is-{name}-justified`: Sets column distribution.
 
-- `.column` → defines a column inside the grid
-- `.break` → forces columns to wrap to the next line
+::: alert
+Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+:::
 
-## Column Modifiers
+::: alert
+Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+:::
 
-- `.is-<unit>` → sets column width using a registered unit
-- `.is-fit` → fits column width to its content
-- `.is-<device>-<unit>` → sets responsive column width
-- `.is-<device>-fit` → fits column width to its content responsively
+## Gaps
+
+The `$gaps` parameter generates `is-{gap}-gap` modifier classes from the gap names registered in your Termeh configuration. Each class sets the spacing between rows and columns.
+
+::: info
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+## Responsive Modifiers
+
+The `$breakpoints` parameter generates responsive alignment, justification, and column width modifier classes for selected breakpoints. Use `is-{breakpoint}-{name}-aligned` and `is-{breakpoint}-{name}-justified` on the grid, or responsive width classes on its columns.
+
+::: alert
+Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+:::
+
+## Children
+
+### Columns
+
+Add `.column` to each grid column. Columns share the available row space by default.
+
+- `is-half`: Sets the column width to half.
+- `is-full`: Sets the column width to the full row.
+- `is-fit`: Sizes the column to its content.
+- `is-{n}-of-{total}`: Sets a fraction of the row using a registered grid unit.
+- `is-{breakpoint}-half`, `is-{breakpoint}-full`, `is-{breakpoint}-fit`, and `is-{breakpoint}-{n}-of-{total}`: Apply the corresponding width at a selected breakpoint.
+
+### Break
+
+Add `.break` as a direct child to force the following columns onto a new row.
+
+## Customization
+
+This module uses the following values. To customize it, change these values in your project configuration.
+
+:::::: block dependencies
+
+- Grid module uses the following Termeh global `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap` | `macro` | Default space between rows and columns |
+| `grid` | `units` | Available column width units |
+
+::::::

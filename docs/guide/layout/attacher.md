@@ -1,76 +1,90 @@
+---
+description: Join child elements into a single row with the Termeh attacher layout.
+---
+
 # Attacher Module
 
-The **Attacher** module provides utility classes for arranging child elements in a flexible container. It handles alignment, justification, and optional dividers between elements, with full support for both LTR and RTL directions.
+Termeh provides an __attacher layout__ that joins its children into one connected row. Children lose their *inner border radii* and *margins*, so they appear attached.
 
-::: tabs
+## Use Attacher
 
-== Preview
-
-<!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <div class="attacher">
-      <div class="placeholder is-light">Child</div>
-      <div class="placeholder is-item filler">Filler</div>
-      <div class="placeholder is-light">Child</div>
-      <div class="placeholder is-light">Child</div>
-    </div>
-  </div>
-</Preview>
-<!-- markdownlint-enable MD033 -->
-
-== Source
-
-```html
-<div class="attacher">
-  <div>Child</div>
-  <div class="filler">Filler</div>
-  <div>Child</div>
-  <div>Child</div>
-</div>
-```
-
-:::
-
-::: definition
-
-**Signature:**
+The `use-attacher` mixin emits the *__attacher class__* and modifier classes for *alignment* and *justification*.
 
 ```scss
-@mixin use-attacher();
+@mixin use-attacher() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-attacher();
 ```
 
-**Module:**
-
-This module is registered as `attacher` in the _presented modules_.
-
+::: tip
+This module is registered as `attacher` in the Termeh module system. It requires the `reset` module to be included first.
 :::
 
-::: dependencies
+::: block Demo
 
-Attacher module uses the following Termeh global `var()`:
+<!-- markdownlint-disable MD033 -->
+<Preview height="3rem">
+  <div class="demo">
+    <div class="attacher">
+      <div class="placeholder is-primary">Child</div>
+      <div class="placeholder is-shade">Child</div>
+      <div class="placeholder filler">Filler</div>
+      <div class="divider"></div>
+      <div class="placeholder">Last Child</div>
+    </div>
+  </div>
+</Preview>
+<!-- markdownlint-enable MD033 -->
 
-| Component | Variable      | Type    | Usage                                    | Default |
-|-----------|---------------|---------|------------------------------------------|---------|
-| **base**  | **separator** | _Color_ | Background color for `.divider` elements | `null`  |
+```html
+<div class="attacher">
+  <div>Child</div>
+  <div>Child</div>
+  <div class="filler">Filler</div>
+  <div class="divider"></div>
+  <div>Last Child</div>
+</div>
+```
 
 :::
 
 ## Modifiers
 
-- `.is-<align>-align` → sets vertical alignment of children
-- `.is-<justify>-justify` → sets horizontal distribution of children
+Add these modifier classes to the `.attacher` element.
 
-## Child Elements
+- `is-{name}-aligned`: Sets the vertical alignment of children.
+- `is-{name}-justified`: Sets the horizontal distribution of children.
 
-- `.divider` → vertical separator line between child elements
+::: alert
+Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+:::
 
-## Child Modifiers
+::: alert
+Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+:::
 
-- `.filler` → stretches to occupy remaining space
+## Children
+
+### Filler
+
+Add `.filler` to a child to make it take the remaining space in the row.
+
+### Divider
+
+Add `.divider` to an empty child to render a vertical separator line between children.
+
+## Customization
+
+This module uses the following values. To customize it, change these values in your project configuration.
+
+:::::: block dependencies
+
+- Attacher module uses the following Termeh `variant()`:
+
+| Palette | Variant | Usage |
+| -- | -- | -- |
+| `base` | `separator` | Background color of `.divider` |
+
+::::::

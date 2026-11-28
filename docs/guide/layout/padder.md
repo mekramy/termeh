@@ -1,10 +1,38 @@
+---
+description: Wrap content with padding taken from registered gaps using the Termeh padder layout.
+---
+
 # Padder Module
 
-The **Padder** module provides a simple utility container that applies uniform padding using Termeh’s registered gap scale. Use it to wrap content and quickly switch padding density via semantic class names.
+> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
 
-::: tabs
+Termeh provides a __padder layout__, a block container that applies uniform padding from the registered gaps. Use it to wrap content and switch the padding size with a modifier class.
 
-== Preview
+## Use Padder
+
+The `use-padder` mixin emits the *__padder class__* and a *padding modifier class* for each selected gap.
+
+::: signature
+
+```scss
+@mixin use-padder($gaps: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
+
+```scss
+@include termeh.use-padder(("small", "large"));
+```
+
+:::
+
+::: tip
+This module is registered as `padder` in the Termeh module system. It requires the `reset` module to be included first.
+:::
+
+::: block Demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview height="8rem">
@@ -13,41 +41,27 @@ The **Padder** module provides a simple utility container that applies uniform p
       <div class="placeholder">Small padding</div>
     </div>
     <div class="padder is-large is-highlighted" style="margin-top: .5rem">
-      <div class="placeholder">Large Padding</div>
+      <div class="placeholder">Large padding</div>
     </div>
   </div>
 </Preview>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
-<div class="padder is-small">Small padding</div>
-<div class="padder is-large">Large Padding</div>
+<div class="padder is-small">
+  <div>Small padding</div>
+</div>
+<div class="padder is-large">
+  <div>Large padding</div>
+</div>
 ```
 
 :::
 
-::: definition
+## Gaps
 
-**Signature:**
+The `$gaps` parameter generates an `is-{gap}` modifier class for each selected gap, which sets the padding of the `.padder` element to that gap value.
 
-```scss
-@mixin use-padder($gaps: ());
-```
-
-**Example:**
-
-```scss
-@include termeh.use-padder();
-```
-
-**Module:**
-
-This module is registered as `padder` in the _presented modules_.
-
+::: info
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
-
-## Modifiers
-
-- `.is-<gap>` → applies a registered gap as spacing
