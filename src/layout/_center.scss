@@ -1,0 +1,19 @@
+@use "../core";
+
+/// Generates the `.center` class that centers its direct children using flexbox.
+///
+/// @output The `.center` class, which sets `display: flex` and centers each direct child with `margin: auto`
+///
+/// @require reset
+@mixin use-center() {
+    @include core.define-module("center", "reset") {
+        .center {
+            display: flex;
+            box-sizing: border-box;
+
+            > * {
+                margin: auto;
+            }
+        }
+    }
+}

@@ -1314,6 +1314,14 @@ table.is-maroon.is-hoverable > tbody > tr:hover {
   background-color: var(--p-26);
 }
 
+.center {
+  display: flex;
+  box-sizing: border-box;
+}
+.center > * {
+  margin: auto;
+}
+
 .container {
   display: block;
   position: relative;

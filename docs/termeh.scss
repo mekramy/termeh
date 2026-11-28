@@ -50,6 +50,7 @@
 @include termeh.use-attachment-helper();
 
 @include termeh.use-attacher();
+@include termeh.use-center();
 @include termeh.use-container($gaps: "all");
 @include termeh.use-gallery($gaps: "all");
 @include termeh.use-gaper($gaps: "all", $breakpoints: "all");
