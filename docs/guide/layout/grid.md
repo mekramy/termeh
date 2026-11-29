@@ -130,6 +130,10 @@ Add `.column` to each grid column. Columns share the available row space by defa
 - `is-{n}-of-{total}`: Sets a fraction of the row using a registered grid unit.
 - `is-{breakpoint}-half`, `is-{breakpoint}-full`, `is-{breakpoint}-fit`, and `is-{breakpoint}-{n}-of-{total}`: Apply the corresponding width at a selected breakpoint.
 
+::: tip
+By default, grid units are set to *5* and *12* (`termeh.define("grid", "units", (5, 12))`). This generates classes from `is-1-of-5` through `is-4-of-5`, and from `is-1-of-12` through `is-11-of-12`. Customize Termeh's global configuration with the units you need.
+:::
+
 ### Break
 
 Add `.break` as a direct child to force the following columns onto a new row.
