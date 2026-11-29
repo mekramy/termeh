@@ -3,7 +3,7 @@
     padding: 1rem;
     margin: 1rem 0;
     margin-top: 3rem;
-    font-size: 1rem;
+    font-weight: 450;
     border-top-left-radius: 0;
     border: 1px solid var(--vp-button-alt-text);
 
@@ -19,7 +19,7 @@
         border-bottom-right-radius: 0;
         transform: translateY(-100%);
 
-        font-weight: 900;
+        font-weight: 500;
         font-size: 0.65rem;
         letter-spacing: 2px;
         text-transform: uppercase;
@@ -34,5 +34,22 @@
         margin-bottom: 1rem;
         border-top-left-radius: inherit;
         border-top-right-radius: inherit;
+    }
+
+    > blockquote {
+        padding: 0;
+        border: none;
+
+        p > strong:first-child {
+            font-size: 0.875em;
+            font-weight: 400;
+            font-family: var(--font-base);
+            margin-inline-end: 0.65em;
+            color: var(--ctp-latte-sky);
+        }
+
+        &:first-of-type {
+            margin-top: 0;
+        }
     }
 }

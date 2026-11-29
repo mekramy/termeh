@@ -236,7 +236,7 @@
                 width: 100%;
             }
 
-            &.is-stripped > tbody > tr:nth-child(even) {
+            &.is-striped > tbody > tr:nth-child(even) {
                 background-color: $striped-background;
             }
 
@@ -329,7 +329,7 @@
                         border-top-color: $-section-separator;
                     }
 
-                    &.is-stripped > tbody > tr:nth-child(even) {
+                    &.is-striped > tbody > tr:nth-child(even) {
                         background-color: $-striped-background;
                     }
 

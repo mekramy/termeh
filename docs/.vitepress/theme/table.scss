@@ -1,0 +1,81 @@
+.vp-doc {
+    table {
+        display: table;
+        width: 100%;
+        table-layout: auto;
+        border: none;
+
+        code {
+            white-space: nowrap;
+        }
+
+        thead {
+            tr {
+                border-top: none;
+                background-color: transparent;
+
+                th {
+                    font-weight: 700;
+                    font-size: 0.825em;
+                    border-top: none;
+                    background-color: transparent;
+                    text-transform: capitalize;
+
+                    &:first-child {
+                        border-inline-start: none;
+                    }
+
+                    &:last-child {
+                        border-inline-end: none;
+                    }
+                }
+            }
+        }
+
+        tr {
+            background-color: transparent;
+
+            &:nth-child(2n) {
+                background-color: rgba(from var(--vp-c-bg-soft) r g b / 0.85);
+            }
+
+            td {
+                border-bottom: none;
+                background-color: transparent;
+
+                &:first-child {
+                    border-inline-start: none;
+                }
+
+                &:last-child {
+                    border-inline-end: none;
+                }
+
+                td:first-child {
+                    border-inline-start: none;
+                }
+
+                &.is-fallback {
+                    line-height: 2;
+                    background: var(--vp-c-bg);
+                    padding-inline-start: 2em;
+
+                    ins {
+                        display: block;
+                        font-size: 0.65em;
+                        font-weight: 600;
+                        font-family: var(--font-code);
+                        letter-spacing: 1px;
+                        text-decoration: none;
+                        text-transform: uppercase;
+                        color: var(--vp-c-text-3);
+                    }
+
+                    > :not(:first-child) {
+                        margin-inline-start: 8px;
+                    }
+                }
+            }
+        }
+    }
+}

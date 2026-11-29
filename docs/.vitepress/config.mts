@@ -1,3 +1,6 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import container from "markdown-it-container";
 import type { Highlighter } from "shiki";
 import { defineConfig } from "vitepress";
@@ -90,5 +93,29 @@ export default defineConfig({
             }),
             groupIconVitePlugin(),
         ],
+    },
+
+    async buildEnd({ outDir }) {
+        const stripAttrs = (s: string) =>
+            s
+                .replace(/(`[^`\n]+`)\{[^}\n]*\}/g, "$1")
+                .replace(
+                    /(?:\*\*_|_\*\*|\*\*\*|\*__|__\*)([^*_\n]+)(?:_\*\*|\*\*_|\*\*\*|__\*|\*__)/g,
+                    "**$1**",
+                );
+
+        const entries = await readdir(outDir, { recursive: true });
+        const targets = entries.filter(
+            (f) =>
+                f === "llms.txt" || f === "llms-full.txt" || f.endsWith(".md"),
+        );
+        await Promise.all(
+            targets.map(async (f) => {
+                const path = join(outDir, f);
+                const src = await readFile(path, "utf8");
+                const out = stripAttrs(src);
+                if (out !== src) await writeFile(path, out);
+            }),
+        );
     },
 });

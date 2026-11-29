@@ -579,7 +579,7 @@ table tfoot {
 table.is-fullwidth {
   width: 100%;
 }
-table.is-stripped > tbody > tr:nth-child(even) {
+table.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-43);
 }
 table.is-hoverable > tbody > tr:hover {
@@ -627,7 +627,7 @@ table.is-base tbody tr.is-even {
 table.is-base tfoot {
   border-top-color: var(--p-48);
 }
-table.is-base.is-stripped > tbody > tr:nth-child(even) {
+table.is-base.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-43);
 }
 table.is-base.is-hoverable > tbody > tr:hover {
@@ -675,7 +675,7 @@ table.is-shade tbody tr.is-even {
 table.is-shade tfoot {
   border-top-color: var(--p-63);
 }
-table.is-shade.is-stripped > tbody > tr:nth-child(even) {
+table.is-shade.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-59);
 }
 table.is-shade.is-hoverable > tbody > tr:hover {
@@ -723,7 +723,7 @@ table.is-error tbody tr.is-even {
 table.is-error tfoot {
   border-top-color: var(--p-73);
 }
-table.is-error.is-stripped > tbody > tr:nth-child(even) {
+table.is-error.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-69);
 }
 table.is-error.is-hoverable > tbody > tr:hover {
@@ -771,7 +771,7 @@ table.is-primary tbody tr.is-even {
 table.is-primary tfoot {
   border-top-color: var(--p-82);
 }
-table.is-primary.is-stripped > tbody > tr:nth-child(even) {
+table.is-primary.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-78);
 }
 table.is-primary.is-hoverable > tbody > tr:hover {
@@ -819,7 +819,7 @@ table.is-indigo tbody tr.is-even {
 table.is-indigo tfoot {
   border-top-color: var(--p-91);
 }
-table.is-indigo.is-stripped > tbody > tr:nth-child(even) {
+table.is-indigo.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-87);
 }
 table.is-indigo.is-hoverable > tbody > tr:hover {
@@ -867,7 +867,7 @@ table.is-green tbody tr.is-even {
 table.is-green tfoot {
   border-top-color: var(--p-101);
 }
-table.is-green.is-stripped > tbody > tr:nth-child(even) {
+table.is-green.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-97);
 }
 table.is-green.is-hoverable > tbody > tr:hover {
@@ -915,7 +915,7 @@ table.is-maroon tbody tr.is-even {
 table.is-maroon tfoot {
   border-top-color: var(--p-111);
 }
-table.is-maroon.is-stripped > tbody > tr:nth-child(even) {
+table.is-maroon.is-striped > tbody > tr:nth-child(even) {
   background-color: var(--p-107);
 }
 table.is-maroon.is-hoverable > tbody > tr:hover {
