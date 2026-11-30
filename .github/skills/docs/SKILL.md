@@ -139,13 +139,13 @@ list every API.
   the value rather than repeating the parameter name. Mention a default
   only when useful, using inline code for literal values.
 - Type information belongs in the table's `Type` column, not in
-  signatures or examples. Write every type name in lowercase and wrap it
-  in a single `*` pair, for example `*string*`, `*list\<string\>*`, or
-  `*\**`. For multiple accepted types, wrap each type separately and
-  separate them with commas, for example `*string*, *null*`.
+  signatures or examples. Write every type name in lowercase and use the
+  type marker, for example `*string*{t}`, `*list\<string\>*{t}`, or
+  `*\**{t}`. For multiple accepted types, mark each type separately and
+  separate them with commas, for example `*string*{t}, *null*{t}`.
 - Keep generic angle brackets escaped in table text, such as
-  `*map\<string, color\>*`. Use `*\**` for any Sass value and
-  `*arglist\<string\>*` for variadic string parameters.
+  `*map\<string, color\>*{t}`. Use `*\**{t}` for any Sass value and
+  `*arglist\<string\>*{t}` for variadic string parameters.
 - An API with parameters can use a `::: signature` container to group
   its signature, parameter table, and one example. Close the container
   with `:::`. For parameterless APIs, use a simple signature block or
@@ -170,8 +170,8 @@ list every API.
 - Use a `::: error` block only when the API can throw. State the
   conditions established by `@throw`, `@error`, assertions, or the
   implementation in one concise sentence beginning with "Throw error
-  if". Wrap a type named in an error sentence in `*`, such as
-  `*string*`. Do not repeat unrelated implementation details.
+  if". Format a type named in an error sentence with the type marker,
+  such as `*string*{t}`. Do not repeat unrelated implementation details.
 - Use VitePress containers such as `::: info`, `::: tip`, `::: warn`,
   and `::: alert` for useful supporting information. Keep warnings
   limited to real constraints; do not add decorative callouts.
@@ -263,6 +263,7 @@ omit optional sections when the component has no such feature.
    ```
 
    If the module has no required modules, omit the second sentence.
+
 4. **Demo:** When the component has a demo, put it in a
    `::: block Demo` container. Include the VitePress preview and a
    fenced HTML source example for that preview inside the same block.
@@ -299,7 +300,7 @@ Explain registration or dependencies only when they affect how a
 developer uses the API.
 
 Generated modifier inputs, such as `$colors` and `$sizes`, usually accept
-one of three types: _list\<string\>_, _"all"_, or _null_. Document these
+one of three types: `*list\<string\>*{t}`, `*"all"*{t}`, or `*null*{t}`. Document these
 types only in the input's row in the signature table, in its type column.
 Do not explain the three types again in generated modifiers sections, for
 example with bullets like "A list selects the registered names" or "`null`
@@ -308,20 +309,25 @@ modifiers that are generated and which values they come from.
 
 ## Formatting markers
 
-Only use the following inline emphasis forms. Do not use `=`, `_`, `~`,
-`@`, Markdown `**bold**`, or other custom inline markers to style text.
+Use only the following inline formatting forms for styling.
 
-| Form | Meaning | Example |
-| -- | -- | -- |
-| `__text__` | Bold | `__scheme__` |
-| `*text*` | Italic | `*fallback*` |
-| `*__text__*` | Blue bold italic | `*__CSS variables__*` |
-| `__*text*__` | Red bold italic for critical information | `__*only once*__` |
+| Form          | Meaning                                              | Example                |
+| ------------- | ---------------------------------------------------- | ---------------------- |
+| `__text__`    | Ordinary bold text                                   | `__scheme__`           |
+| `__text__{i}` | Important text, styled red                           | `__required__{i}`      |
+| `__text__{k}` | Keyed text, styled blue                              | `__CSS variables__{k}` |
+| `*text*`      | Ordinary italic text                                 | `*fallback*`           |
+| `*text*{u}`   | Underlined text                                      | `*optional*{u}`        |
+| `*text*{t}`   | Type name; use in every context where a type appears | `*string*{t}`          |
 
-Use these forms sparingly and consistently. Do not use red emphasis for
-ordinary terms or routine warnings. VitePress syntax such as admonitions,
-fenced-code language labels, and inline code remains valid; these are
-structural/code formatting, not emphasis markers.
+The `{i}`, `{k}`, `{u}`, and `{t}` suffixes are Markdown attributes and
+must immediately follow the corresponding emphasis. Use each style
+consistently: reserve important text for genuinely critical information,
+keyed text for key terms, underlining for explicitly underlined content,
+and the type marker for all type names, including in prose, tables, and
+error notices. Keep code formatting and VitePress syntax such as
+admonitions and fenced-code language labels unchanged; these are not
+emphasis markers.
 
 ## Writing style
 
@@ -348,8 +354,8 @@ structural/code formatting, not emphasis markers.
    lowercase, and each is wrapped in a single `*` pair.
 7. Errors are documented only when supported by the source and use one
    concise "Throw error if" sentence.
-8. Only the four documented emphasis forms are used; no `=`, `_`, `~`,
-   `@`, or Markdown `**` emphasis remains.
+8. Only the six documented formatting forms are used. Type names always
+   use `*text*{t}`.
 9. Tables use compact `| -- |` separators and escape literal pipes.
 10. The page is concise, accurate, and saved in the requested location,
     or shown in chat when no folder was supplied.

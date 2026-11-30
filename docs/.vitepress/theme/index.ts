@@ -9,6 +9,7 @@ import "./appendix.scss";
 import "./block.scss";
 import "./code.scss";
 import "./header-tag.scss";
+import "./inline.scss";
 import "./signature.scss";
 import "./style.scss";
 import "./table.scss";

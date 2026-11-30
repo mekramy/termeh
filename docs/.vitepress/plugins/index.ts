@@ -1,2 +1,2 @@
-export * from "./inline-code";
+export * from "./inline-token";
 export * from "./table-fallback";

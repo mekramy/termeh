@@ -1,0 +1,51 @@
+.vp-doc {
+    em {
+        font-weight: 450;
+        font-style: normal;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 0.65px;
+        text-decoration-color: var(--vp-c-border);
+
+        &.is-u {
+            text-decoration-thickness: 1px;
+            text-decoration-color: var(--vp-c-text-3);
+        }
+
+        &.is-t {
+            font-weight: 500;
+            font-size: 0.875em;
+            font-style: oblique;
+            font-family: var(--font-code);
+            text-decoration: none;
+            color: var(--ctp-latte-mauve);
+            filter: grayscale(0.75) brightness(150%);
+
+            @at-root {
+                html.dark & {
+                    filter: grayscale(0.75) brightness(200%);
+                }
+            }
+        }
+    }
+
+    strong {
+        font-weight: 600;
+
+        &.is-i,
+        &.is-k {
+            font-weight: 600;
+            font-size: 0.825em;
+            text-transform: capitalize;
+            font-family: var(--font-code);
+        }
+
+        &.is-k {
+            color: var(--ctp-latte-sky);
+        }
+
+        &.is-i {
+            color: var(--ctp-latte-flamingo);
+        }
+    }
+}

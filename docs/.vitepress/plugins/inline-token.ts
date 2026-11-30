@@ -3,26 +3,35 @@ import { Token } from "markdown-it";
 import type { Highlighter } from "shiki";
 import theme from "../theme";
 
-export function inlineCode(md: MarkdownIt, getHighlighter: () => Highlighter) {
+export function inlineTokens(
+    md: MarkdownIt,
+    getHighlighter: () => Highlighter,
+) {
+    md.renderer.rules.strong_open = (tokens, idx) => {
+        const token = tokens[idx];
+
+        const method = hasTag(token, "k", "i");
+        return method ? `<strong class="is-${method}">` : "<strong>";
+    };
+
+    md.renderer.rules.em_open = (tokens, idx) => {
+        const token = tokens[idx];
+
+        const method = hasTag(token, "u", "t");
+        return method ? `<em class="is-${method}">` : "<em>";
+    };
+
     md.renderer.rules.code_inline = (tokens, idx) => {
         const token = tokens[idx];
 
         // Handle arg code
-        const lang = isLang(
-            token,
-            "arg",
-            "val",
-            "var",
-            "mod",
-            "inline",
-            "iter",
-        );
+        const lang = hasTag(token, "a", "d", "v", "m", "-", "i");
         if (lang) {
             return `<code class="is-${lang}">${md.utils.escapeHtml(token.content)}</code>`;
         }
 
         // Handle scss
-        if (isLang(token, "scss")) {
+        if (hasTag(token, "scss")) {
             const html = getHighlighter().codeToHtml(token.content, {
                 lang: "sass",
                 themes: theme as never,
@@ -39,7 +48,7 @@ export function inlineCode(md: MarkdownIt, getHighlighter: () => Highlighter) {
     };
 }
 
-function isLang(tokens: Token, ...langs: string[]): string | null {
+function hasTag(tokens: Token, ...langs: string[]): string | null {
     const lang = tokens.attrs?.find(([key]) => langs.includes(key))?.[0];
     return lang ?? null;
 }

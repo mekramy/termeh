@@ -24,7 +24,7 @@ import Block from "./elements/block";
 import Appendix from "./elements/block.appendix";
 import Signature from "./elements/block.signature";
 
-import { inlineCode, tableFallbackPlugin } from "./plugins";
+import { inlineTokens, tableFallbackPlugin } from "./plugins";
 
 // https://vitepress.dev/reference/site-config
 let highlighter: Highlighter;
@@ -80,7 +80,7 @@ export default defineConfig({
             md.use(container as never, "signature", Signature);
 
             md.use(tableFallbackPlugin);
-            md.use(inlineCode as never, () => highlighter);
+            md.use(inlineTokens as never, () => highlighter);
         },
     },
     vite: {
@@ -100,8 +100,12 @@ export default defineConfig({
             s
                 .replace(/(`[^`\n]+`)\{[^}\n]*\}/g, "$1")
                 .replace(
-                    /(?:\*\*_|_\*\*|\*\*\*|\*__|__\*)([^*_\n]+)(?:_\*\*|\*\*_|\*\*\*|__\*|\*__)/g,
-                    "**$1**",
+                    /(\*\*[^*\n]+\*\*|__(?:[^_\n]|_(?!_))+__)\{[^}\n]*\}/g,
+                    "$1",
+                )
+                .replace(
+                    /(?<![\w*_])(\*[^*\n]+\*|_[^_\n]+_)\{[^}\n]*\}/g,
+                    "$1",
                 );
 
         const entries = await readdir(outDir, { recursive: true });

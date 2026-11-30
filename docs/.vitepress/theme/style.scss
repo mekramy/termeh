@@ -17,6 +17,7 @@
     --vp-c-brand-1: #2196f3;
     --vp-c-brand-2: #2191f3;
     --vp-c-brand-3: #2183f3;
+    --vp-code-bg: var(--vp-c-bg-elv);
 }
 
 html {
@@ -48,7 +49,6 @@ body {
 }
 
 .vp-doc {
-    // Headings
     h1,
     h2,
     h3,
@@ -75,7 +75,6 @@ body {
         font-size: 1rem;
     }
 
-    // Common
     a {
         text-underline-offset: 4px;
     }
@@ -84,55 +83,6 @@ body {
         line-height: 1.8;
     }
 
-    p,
-    ul,
-    ol,
-    table {
-        code {
-            font-weight: 500;
-            background-color: var(--vp-c-bg-elv);
-        }
-
-        em {
-            padding: 0 2px;
-            font-weight: 450;
-            font-style: normal;
-
-            text-decoration: underline;
-            text-underline-offset: 6px;
-            text-decoration-style: dashed;
-            text-decoration-thickness: 0.75px;
-            text-decoration-color: var(--vp-c-text-3);
-
-            &:has(> strong) {
-                text-decoration: none;
-            }
-
-            > strong {
-                color: var(--ctp-latte-sky);
-            }
-        }
-
-        strong {
-            font-weight: 600;
-
-            > em {
-                font-style: normal;
-                text-decoration: none;
-                color: var(--ctp-latte-flamingo);
-            }
-        }
-
-        em > strong,
-        strong > em {
-            font-weight: 600;
-            font-size: 0.825em;
-            text-transform: capitalize;
-            font-family: var(--font-code);
-        }
-    }
-
-    // Lists
     ul {
         list-style-type: square;
 
@@ -150,21 +100,6 @@ body {
                 font-size: 0.875em;
                 color: var(--ctp-latte-sky);
             }
-        }
-    }
-
-    // Type
-    ol,
-    ul,
-    table {
-        em {
-            font-weight: 500;
-            font-size: 0.875em;
-            font-style: oblique;
-            font-family: var(--font-code);
-            text-decoration: none;
-            color: var(--ctp-latte-yellow);
-            filter: grayscale(0.5);
         }
     }
 

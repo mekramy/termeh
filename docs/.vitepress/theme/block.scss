@@ -40,12 +40,8 @@
         padding: 0;
         border: none;
 
-        p > strong:first-child {
-            font-size: 0.875em;
-            font-weight: 400;
-            font-family: var(--font-base);
+        strong.is-k {
             margin-inline-end: 0.65em;
-            color: var(--ctp-latte-sky);
         }
 
         &:first-of-type {
