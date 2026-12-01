@@ -5,7 +5,7 @@ description: API reference for Termeh variables, including defining, overriding 
 
 # Variables
 
-Termeh provides a shared set of *__variables__* for every component. A variable is registered __*once*__ and read back as a *__CSS variable__*, so one value can change per theme without touching your styles.
+Termeh provides a shared set of __variables__{k} for every component. A variable is registered *once*{u} and read back as a __CSS variable__{k}, so one value can change per theme without touching your styles.
 
 ::: info
 See [Default Variables](/guide/config/variables) to learn about the variables Termeh registers by default.
@@ -13,7 +13,7 @@ See [Default Variables](/guide/config/variables) to learn about the variables Te
 
 ## Define
 
-__Sets__ or __replaces__ the value of a variable for a component property.
+*Sets* or *replaces* the value of a variable for a component property.
 
 ::: signature
 
@@ -23,9 +23,9 @@ __Sets__ or __replaces__ the value of a variable for a component property.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$component` | *string* | The component name |
-| `$property` | *string* | The property name |
-| `$value` | *\** | The property value |
+| `$component`{v} | *string*{t} | The component name |
+| `$property`{v} | *string*{t} | The property name |
+| `$value`{v} | *any*{t} | The property value |
 
 ```scss
 @include termeh.define("document", "direction", rtl);
@@ -35,12 +35,12 @@ __Sets__ or __replaces__ the value of a variable for a component property.
 :::
 
 ::: error
-Throw error if `$component` or `$property` is not a *string*.
+Throw error if `$component` or `$property` is not a *string*{t}.
 :::
 
 ## Override
 
-__Sets__ or __replaces__ the value of a component property for a specific __*scheme*__.
+*Sets* or *replaces* the value of a component property for a __specific scheme__.
 
 ::: signature
 
@@ -50,10 +50,10 @@ __Sets__ or __replaces__ the value of a component property for a specific __*sch
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$scheme` | *string* | The name of the scheme |
-| `$component` | *string* | The component name |
-| `$property` | *string* | The property name |
-| `$value` | *\** | The scheme-specific property value |
+| `$scheme`{v} | *string*{t} | The name of the scheme |
+| `$component`{v} | *string*{t} | The component name |
+| `$property`{v} | *string*{t} | The property name |
+| `$value`{v} | *any*{t} | The scheme-specific property value |
 
 ```scss
 @include termeh.override("compact", "padding", "control", 1.3em);
@@ -62,12 +62,12 @@ __Sets__ or __replaces__ the value of a component property for a specific __*sch
 :::
 
 ::: error
-Throw error if `$scheme`, `$component` or `$property` is not a *string*.
+Throw error if `$scheme`, `$component` or `$property` is not a *string*{t}.
 :::
 
 ## Var
 
-Returns the *__CSS variable__* of a component property, or a __fallback__ when no value is registered or the value is *falsy*. It also registers the __default value__ and all __scheme overrides__ in the __*scheme system*__. Use this *__getter__* in component styles so that the value follows the active scheme.
+Returns the __CSS variable__{k} of a component property, or a *fallback*{u} when *no value is registered* or the *value is falsy*. It also registers the *default value*{u} and *all scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles so that the value follows the active scheme.
 
 ::: signature
 
@@ -77,9 +77,9 @@ Returns the *__CSS variable__* of a component property, or a __fallback__ when n
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$component` | *string* | The component name |
-| `$property` | *string* | The property name |
-| `$fallback` | *\** | The fallback value when the property has no value |
+| `$component`{v} | *string*{t} | The component name |
+| `$property`{v} | *string*{t} | The property name |
+| `$fallback`{v} | *any*{t} | The fallback value when the property has no value |
 
 ```scss
 .button {
@@ -91,18 +91,18 @@ Returns the *__CSS variable__* of a component property, or a __fallback__ when n
 :::
 
 ::: error
-Throw error if `$component` or `$property` is not a *string*.
+Throw error if `$component` or `$property` is not a *string*{t}.
 :::
 
 :::::: appendix
 
 ## Appendix
 
-For __special use cases__, the following functions return the __raw values__ __*without*__ registering anything in the __*scheme system*__.
+For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__.
 
 ### Value
 
-Returns the *__raw value__* of a component property, or `null` when no value is registered.
+Returns the *raw value* of a component property, or `null`{d} when *no value is registered*.
 
 ```scss
 @function value($component, $property) {}
@@ -110,8 +110,8 @@ Returns the *__raw value__* of a component property, or `null` when no value is 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$component` | *string* | The component name |
-| `$property` | *string* | The property name |
+| `$component`{v} | *string*{t} | The component name |
+| `$property`{v} | *string*{t} | The property name |
 
 ```scss
 $grid-units: termeh.value("grid", "units");
@@ -119,12 +119,12 @@ $box-sizes: termeh.value("box", "sizes");
 ```
 
 ::: error
-Throw error if `$component` or `$property` is not a *string*.
+Throw error if `$component` or `$property` is not a *string*{t}.
 :::
 
 ### Scheme Value
 
-Returns a component property's __override value__ for a specific scheme, or `null` if the scheme has no override.
+Returns a component property's *override value* for a *specific scheme*{u}, or `null`{d} if the *scheme has no override*.
 
 ```scss
 @function scheme-value($scheme, $component, $property) {}
@@ -132,12 +132,12 @@ Returns a component property's __override value__ for a specific scheme, or `nul
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$scheme` | *string* | The name of the scheme |
-| `$component` | *string* | The component name |
-| `$property` | *string* | The property name |
+| `$scheme`{v} | *string*{t} | The name of the scheme |
+| `$component`{v} | *string*{t} | The component name |
+| `$property`{v} | *string*{t} | The property name |
 
 ::: error
-Throw error if `$scheme`, `$component` or `$property` is not a *string*.
+Throw error if `$scheme`, `$component` or `$property` is not a *string*{t}.
 :::
 
 ::::::

@@ -4,7 +4,7 @@ description: Define custom spin and shake keyframe animations that Termeh uses i
 
 # Animations
 
-Termeh provides the *__spin__* and *__shake__* keyframe animations. Components use __spin__ for *loading indicators* and __shake__ for *invalid inputs*. To change how these animations look, you can `define` your own versions.
+Termeh provides the __spin__{k} and __shake__{k} keyframe animations. Components use *spin*{u} for *loading indicators* and *shake*{u} for *invalid inputs*. To change how these animations look, you can *define* your own versions.
 
 ::: tip
 Define your keyframes __before__ including any component module. If a keyframe with the same name already exists, Termeh uses your version and skips its default.
@@ -12,7 +12,7 @@ Define your keyframes __before__ including any component module. If a keyframe w
 
 ## Define Spin
 
-__Defines__ the *__spin__* keyframes with your own rules.
+*Defines* the __spin__{k} keyframes with your own rules.
 
 ::: signature
 
@@ -38,7 +38,7 @@ Pass the keyframe rules as the content block.
 
 ## Define Shake
 
-__Defines__ the *__shake__* keyframes with your own rules.
+*Defines* the __shake__{k} keyframes with your own rules.
 
 ::: signature
 
@@ -66,7 +66,7 @@ Pass the keyframe rules as the content block.
 
 ## Spin
 
-__Emits__ the default *__spin__* keyframes, which rotate an element a full turn. If __spin__ is already defined with `define-spin`, this mixin emits nothing.
+Emits the default *spin*{u} keyframes, which rotate an element a full turn. If spin is already defined with `define-spin`, this mixin emits nothing.
 
 ```scss
 @mixin spin();
@@ -74,7 +74,7 @@ __Emits__ the default *__spin__* keyframes, which rotate an element a full turn.
 
 ## Shake
 
-__Emits__ the default *__shake__* keyframes, which move an element from side to side. If __shake__ is already defined with `define-shake`, this mixin emits nothing.
+Emits the default *shake*{u} keyframes, which move an element from side to side. If shake is already defined with `define-shake`, this mixin emits nothing.
 
 ```scss
 @mixin shake();

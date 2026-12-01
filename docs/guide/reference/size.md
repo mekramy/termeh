@@ -5,9 +5,13 @@ description: API reference for Termeh sizes, including defining named size value
 
 # Element Sizes
 
-> __Iteration__{data-type="iteration" title="This module provides iterator helper"}
+Termeh provides named __size values__{k} for consistent sizing in components, such as *text*, *headings*, and inline elements like *buttons*, *avatars*, and *icons*.
 
-Termeh provides named *__size values__* for consistent sizing in components, such as *text*, *headings*, and *inline elements* like *buttons*, *avatars*, and *icons*. A size is registered __*once*__ and read back as a *__CSS variable__*, so one value can change per theme without touching your styles.
+A size is registered *once*{u} and read back as a __CSS variable__{k}, so one value can change per theme without touching your styles.
+
+::: tip
+Register sizes in the `em` unit. Because `em` is relative to the parent font size, a size scales with each element, so size stays __balanced__ next to both *small* and *large* sizes.
+:::
 
 ::: info
 See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
@@ -15,7 +19,7 @@ See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registe
 
 ## Define Size
 
-__Sets__ or __replaces__ a named size.
+*Sets* or *replaces* a named size.
 
 ::: signature
 
@@ -25,8 +29,8 @@ __Sets__ or __replaces__ a named size.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The unique name for the size |
-| `$size` | *length* | The size value |
+| `$name`{v} | *string*{t} | The unique name for the size |
+| `$size`{v} | *length*{t} | The size value |
 
 ```scss
 @include termeh.define-size("small", 0.875rem);
@@ -37,12 +41,12 @@ __Sets__ or __replaces__ a named size.
 :::
 
 ::: error
-Throw error if `$name` is not a *string* or `$size` is not a *number*.
+Throw error if `$name` is not a *string*{t} or `$size` is not a *number*{t}.
 :::
 
 ## Override Size
 
-__Sets__ or __replaces__ the value of a __defined size__ for a specific __*scheme*__.
+*Sets* or *replaces* the value of a *defined size*{u} for a __specific scheme__.
 
 ::: signature
 
@@ -52,9 +56,9 @@ __Sets__ or __replaces__ the value of a __defined size__ for a specific __*schem
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$scheme` | *string* | The name of the scheme |
-| `$name` | *string* | The name of the defined size to override |
-| `$size` | *length* | The size value for the scheme |
+| `$scheme`{v} | *string*{t} | The name of the scheme |
+| `$name`{v} | *string*{t} | The name of the defined size to override |
+| `$size`{v} | *length*{t} | The size value for the scheme |
 
 ```scss
 @include termeh.override-size("compact", "medium", 0.9rem);
@@ -64,12 +68,14 @@ __Sets__ or __replaces__ the value of a __defined size__ for a specific __*schem
 :::
 
 ::: error
-Throw error if `$scheme` or `$name` is not a *string*, `$size` is not a *number*, or `$name` is not a defined size.
+Throw error if `$scheme` or `$name` is not a *string*{t}, `$size` is not a *number*, or `$name` *is not a defined size*.
 :::
 
 ## Size
 
-Returns the *__CSS variable__* of a defined size. It also registers the __default value__ and all __scheme overrides__ in the __*scheme system*__. Use this *__getter__* in component styles, so the size follows the active scheme.
+Returns the __CSS variable__{k} of a defined size.
+
+It also registers the *default value*{u} and all *scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles, so the size follows the active scheme.
 
 ::: signature
 
@@ -79,7 +85,7 @@ Returns the *__CSS variable__* of a defined size. It also registers the __defaul
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The name of a defined size |
+| `$name`{v} | *string*{t} | The name of a defined size |
 
 ```scss
 .button {
@@ -95,12 +101,14 @@ Returns the *__CSS variable__* of a defined size. It also registers the __defaul
 :::
 
 ::: error
-Throw error if `$name` is not a *string* or is not a defined size.
+Throw error if `$name` is not a *string*{t} or *is not a defined size*.
 :::
 
 ## Sizes
 
-Returns a map of size *__names__* and their *__CSS variables__*, *optionally filtered by name*. It registers each returned __size__ and its __scheme overrides__ in the __*scheme system*__, which makes it a good fit for generating __size modifiers__.
+Returns a map of __size names__{k} and their __CSS variables__{k}, *optionally filtered by name*.
+
+It registers each returned *size*{u} and its *scheme overrides*{u} in the __scheme system__, which makes it a good fit for generating __size modifiers__ such as `is-small`{d} or `is-large`{d}.
 
 ::: signature
 
@@ -110,8 +118,8 @@ Returns a map of size *__names__* and their *__CSS variables__*, *optionally fil
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Size names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Size names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Size names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Size names to exclude |
 
 ```scss
 .button {
@@ -135,18 +143,18 @@ Returns a map of size *__names__* and their *__CSS variables__*, *optionally fil
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 :::::: appendix
 
 ## Appendix
 
-For __special use cases__, the following functions return the __raw values__ __*without*__ registering anything in the __*scheme system*__. *Use them when Sass needs the actual size value for calculations*.
+For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__. *Use them when Sass needs the actual size value for calculations*.
 
 ### Size Value
 
-Returns the *__raw value__* of a defined size.
+Returns the *raw value* of a defined size.
 
 ```scss
 @function size-value($name) {}
@@ -154,15 +162,15 @@ Returns the *__raw value__* of a defined size.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The name of a defined size |
+| `$name`{v} | *string*{t} | The name of a defined size |
 
 ::: error
-Throw error if `$name` is not a *string* or is not a defined size.
+Throw error if `$name` is not a *string*{t} or *is not a defined size*.
 :::
 
 ### Scheme Size
 
-Returns a size's *__overridden value__* for a __specific scheme__, or `null` if the scheme does not override it.
+Returns a size's *overridden value* for a __specific scheme__, or `null`{d} if the scheme does not override it.
 
 ```scss
 @function scheme-size($scheme, $name) {}
@@ -170,11 +178,11 @@ Returns a size's *__overridden value__* for a __specific scheme__, or `null` if 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$scheme` | *string* | The name of the scheme |
-| `$name` | *string* | The name of a defined size |
+| `$scheme`{v} | *string*{t} | The name of the scheme |
+| `$name`{v} | *string*{t} | The name of a defined size |
 
 ::: error
-Throw error if `$scheme` or `$name` is not a *string*, or `$name` is not a defined size.
+Throw error if `$scheme` or `$name` is not a *string*{t}, or `$name` *is not a defined size*.
 :::
 
 ::::::

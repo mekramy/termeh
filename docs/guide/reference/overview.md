@@ -4,17 +4,17 @@ description: API reference for Termeh core building blocks, including schemes an
 
 # Overview
 
-> __Scheme__{data-type="scheme" title="This module provides color scheme functions"}
+Termeh provides the *core building blocks*{u} that every style and component relies on: a __scheme system__{i} for *theming* and a __module registry__{i}.
 
-Termeh provides the *__core building blocks__* that every style and component relies on: a __*scheme system*__ for theming and a __*module registry*__.
+__Schemes__{i} export the same set of __CSS variables__{k} for the *default theme*{u} or for any *named theme*{u}, such as `dark`{d}. Modules read their values through getters that return `var(--...)`{-} references and register the matching variables automatically.
 
-__*Schemes*__ export the same set of *__CSS variables__* for the __default theme__ or for any __named theme__, such as `"dark"`{scss}. Modules read their values through getters that return `var(--...)` references and register the matching variables automatically. Call `variables()`{scss} once, *after all Termeh modules are included*, so every registered value is written.
-
-__*Modules*__ ensure each piece of CSS is emitted *__only once__* and that its *dependencies are included first*.
+__Modules__{i} ensure each piece of CSS is emitted __only once__{k} and that its *dependencies are included first*{u}.
 
 ## Variables
 
-Writes the *__CSS variables__* of a scheme as *custom properties* in the current selector. Without a scheme, it outputs the __default scheme__.
+Writes the __CSS variables__{k} of a scheme as *custom properties*{u} in the current selector. Without a scheme, it outputs the *default scheme*{u}.
+
+Call `variables()` once, *after all Termeh modules are included*, so every registered value is written.
 
 ::: signature
 
@@ -24,7 +24,7 @@ Writes the *__CSS variables__* of a scheme as *custom properties* in the current
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$scheme` | *string*, *null* | The scheme name. Defaults to `null` for the default scheme |
+| `$scheme`{v} | *string*{t}, *null*{t} | The scheme name. Defaults to `null`{d} for the default scheme |
 
 ```scss
 @include termeh.use-button();
@@ -42,12 +42,12 @@ Writes the *__CSS variables__* of a scheme as *custom properties* in the current
 :::
 
 ::: error
-Throw error if `$scheme` is not a *string* or *null*, or is not a defined scheme.
+Throw error if `$scheme` is not a *string*{t} or *null*{t}, or is *not a defined scheme*.
 :::
 
 ## Define Module
 
-Registers a CSS-producing module and emits its content once at the __*root level*__. A duplicate registration *warns and outputs nothing*, and *missing requirements* stop the compilation.
+Registers a CSS-producing module and emits its content *once*{u} at the __root level__{i}. A duplicate registration *warns and outputs nothing*, and *missing requirements*{u} stop the compilation.
 
 ::: signature
 
@@ -57,8 +57,8 @@ Registers a CSS-producing module and emits its content once at the __*root level
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$module` | *string* | The unique name for the module |
-| `$requirements` | *arglist\<string\>* | Names of modules that must be registered first |
+| `$module`{v} | *string*{t} | The unique name for the module |
+| `$requirements`{v} | *...string*{t} | Names of modules that must be registered first |
 
 ```scss
 @include termeh.define-module("element") {
@@ -78,5 +78,5 @@ Registers a CSS-producing module and emits its content once at the __*root level
 :::
 
 ::: error
-Throw error if `$module` is not a *string* or any of the required modules is not registered.
+Throw error if `$module` is not a *string*{t} or any of the *required modules is not registered*.
 :::

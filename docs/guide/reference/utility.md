@@ -5,13 +5,15 @@ description: API reference for Termeh utility functions for colors, contrast, ca
 
 # Utility Functions
 
-> __Utility__{data-type="utils" title="This module provides utility functions"}
-
-Termeh provides reusable *__utility functions__* for color palettes and contrast, CSS calculations, shadows, and Sass value validation. Use them to keep component styles readable and consistent without repeating calculations.
+Termeh provides reusable __utility functions__{k} for *color palettes* and *contrast*, *CSS calculations*, *shadows*, and *Sass value validation*. Use them to keep component styles readable and consistent without repeating calculations.
 
 ## Palette
 
-Generates a named *__palette shade__* from a base color. Variant `500` returns the original color. Variants `50` through `400` mix the base color with a bright tone; variants `600` through `900` mix it with a dark tone.
+Generates a named __palette shade__{k} from a base color. Variant `500`{d} returns the original color.
+
+Variants `50`{d} through `400`{d} mix the base color with a *bright tone*.
+
+Variants `600`{d} through `900`{d} mix it with a *dark tone*.
 
 ```scss
 @function palette($color, $variant) {}
@@ -19,20 +21,20 @@ Generates a named *__palette shade__* from a base color. Variant `500` returns t
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *color* | The base color |
-| `$variant` | *string* | The shade name |
+| `$color`{v} | *color*{t} | The base color |
+| `$variant`{v} | *string*{t} | The shade name |
 
 ::: alert
 Available variants are `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, and `900`.
 :::
 
 ::: error
-Throw error if `$color` is not a *color*, `$variant` is not a *string*, or `$variant` is unknown.
+Throw error if `$color` is not a *color*{t}, `$variant` is not a *string*{t}, or `$variant` is *unknown*.
 :::
 
 ## Luminance
 
-Calculates the *__relative luminance__* of a color using the *__WCAG formula__*. The result ranges from `0` for the darkest possible color to `1` for the lightest possible color.
+Calculates the __relative luminance__{k} of a color using the __WCAG formula__{i}. The result ranges from `0`{d} for the darkest possible color to `1`{d} for the lightest possible color.
 
 ```scss
 @function luminance($color) {}
@@ -40,15 +42,15 @@ Calculates the *__relative luminance__* of a color using the *__WCAG formula__*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *color* | The color to measure |
+| `$color`{v} | *color*{t} | The color to measure |
 
 ::: error
-Throw error if `$color` is not a *color*.
+Throw error if `$color` is not a *color*{t}.
 :::
 
 ## Darkest
 
-Returns the __darker__ of two colors by comparing their *luminance*.
+Returns the __darker__{k} of two colors by comparing their *luminance*{u}.
 
 ```scss
 @function darkest($color1, $color2) {}
@@ -56,16 +58,16 @@ Returns the __darker__ of two colors by comparing their *luminance*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color1` | *color* | The first color |
-| `$color2` | *color* | The second color |
+| `$color1`{v} | *color*{t} | The first color |
+| `$color2`{v} | *color*{t} | The second color |
 
 ::: error
-Throw error if `$color1` or `$color2` is not a *color*.
+Throw error if `$color1` or `$color2` is not a *color*{t}.
 :::
 
 ## Lightest
 
-Returns the __lighter__ of two colors by comparing their *luminance*.
+Returns the __lighter__{k} of two colors by comparing their *luminance*{u}.
 
 ```scss
 @function lightest($color1, $color2) {}
@@ -73,19 +75,19 @@ Returns the __lighter__ of two colors by comparing their *luminance*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color1` | *color* | The first color |
-| `$color2` | *color* | The second color |
+| `$color1`{v} | *color*{t} | The first color |
+| `$color2`{v} | *color*{t} | The second color |
 
 ::: error
-Throw error if `$color1` or `$color2` is not a *color*.
+Throw error if `$color1` or `$color2` is not a *color*{t}.
 :::
 
 ## Contrast Ratio
 
-Calculates the *__WCAG contrast ratio__* between a background and foreground color. Higher values mean the colors are easier to distinguish. The result ranges from `1` to `21`.
+Calculates the __WCAG contrast ratio__{k} between a *background* and *foreground* color. Higher values mean the colors are *easier to distinguish*{u}. The result ranges from `1`{d} to `21`{d}.
 
 ::: tip
-For normal text, *__WCAG AA__* recommends a contrast ratio of at least `4.5`.
+For normal text, __WCAG AA__ recommends a contrast ratio of at least `4.5`.
 :::
 
 ```scss
@@ -94,16 +96,16 @@ For normal text, *__WCAG AA__* recommends a contrast ratio of at least `4.5`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$back` | *color* | The background color |
-| `$color` | *color* | The foreground color |
+| `$back`{v} | *color*{t} | The background color |
+| `$color`{v} | *color*{t} | The foreground color |
 
 ::: error
-Throw error if `$back` or `$color` is not a *color*.
+Throw error if `$back` or `$color` is not a *color*{t}.
 :::
 
 ## Tone
 
-Checks whether a color is __light__ or __dark__. This function returns `"light"`{scss} or `"dark"`{scss}.
+Checks whether a color is __light__{k} or __dark__{k}. This function returns `light`{d} or `dark`{d} string.
 
 ```scss
 @function tone($color) {}
@@ -111,15 +113,15 @@ Checks whether a color is __light__ or __dark__. This function returns `"light"`
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *color* | The color to check |
+| `$color`{v} | *color*{t} | The color to check |
 
 ::: error
-Throw error if `$color` is not a *color*.
+Throw error if `$color` is not a *color*{t}.
 :::
 
 ## Contrast
 
-Returns the option with the __higher contrast__ against the *base color*.
+Returns the option with the __higher contrast__{k} against the *base color*.
 
 ```scss
 @function contrast($base, $color1, $color2) {}
@@ -127,17 +129,17 @@ Returns the option with the __higher contrast__ against the *base color*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$base` | *color* | The base color against which both options are compared |
-| `$color1` | *color* | The first option |
-| `$color2` | *color* | The second option |
+| `$base`{v} | *color*{t} | The base color against which both options are compared |
+| `$color1`{v} | *color*{t} | The first option |
+| `$color2`{v} | *color*{t} | The second option |
 
 ::: error
-Throw error if `$base`, `$color1`, or `$color2` is not a *color*.
+Throw error if `$base`, `$color1`, or `$color2` is not a *color*{t}.
 :::
 
 ## Harmony
 
-Returns the option with the __lower contrast__ against the *base color*.
+Returns the option with the __lower contrast__{k} against the *base color*.
 
 ```scss
 @function harmony($base, $color1, $color2) {}
@@ -145,17 +147,17 @@ Returns the option with the __lower contrast__ against the *base color*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$base` | *color* | The base color against which both options are compared |
-| `$color1` | *color* | The first option |
-| `$color2` | *color* | The second option |
+| `$base`{v} | *color*{t} | The base color against which both options are compared |
+| `$color1`{v} | *color*{t} | The first option |
+| `$color2`{v} | *color*{t} | The second option |
 
 ::: error
-Throw error if `$base`, `$color1`, or `$color2` is not a *color*.
+Throw error if `$base`, `$color1`, or `$color2` is not a *color*{t}.
 :::
 
 ## Alpha
 
-Sets a color's *__opacity__* using CSS relative color syntax. It also supports values returned by __palette getters__.
+Sets a color's __opacity__{k} using *CSS relative color syntax*. It also supports values returned by __palette getters__{k}.
 
 ```scss
 @function alpha($value, $opacity) {}
@@ -163,12 +165,12 @@ Sets a color's *__opacity__* using CSS relative color syntax. It also supports v
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *var\<color\>*, *color* | The base color |
-| `$opacity` | *var\<number\>*, *number* | The opacity, from `0` (transparent) to `1` (opaque) |
+| `$value`{v} | *var\<color\>*{t}, *color*{t} | The base color |
+| `$opacity`{v} | *var\<number\>*{t}, *number*{t} | The opacity, from `0`{d} to `1`{d} |
 
 ## Mix
 
-Mixes two colors using a weight. The returned color keeps the alpha channel of `$color`.
+__Mixes__{k} two colors using a *weight*. The returned color __keeps__ the alpha channel of `$color`{v}.
 
 ```scss
 @function mix($color, $base, $weight) {}
@@ -176,17 +178,17 @@ Mixes two colors using a weight. The returned color keeps the alpha channel of `
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *color* | The main color |
-| `$base` | *color* | The color to mix with |
-| `$weight` | *number* | The mix weight, from `0` to `1` |
+| `$color`{v} | *color*{t} | The main color |
+| `$base`{v} | *color*{t} | The color to mix with |
+| `$weight`{v} | *number*{t} | The mix weight, from `0`{d} to `1`{d} |
 
 ::: error
-Throw error if `$color` or `$base` is not a *color*, or `$weight` is not a *number*.
+Throw error if `$color` or `$base` is not a *color*{d}, or `$weight` is not a *number*{d}.
 :::
 
 ## Iif
 
-Returns one of two values based on a __condition__. This is a compact alternative to an `@if` block inside a declaration.
+Returns one of two values based on a __condition__{k}. This is a compact alternative to an `@if`{scss} block inside a declaration.
 
 ```scss
 @function iif($condition, $truly, $falsy) {}
@@ -194,13 +196,13 @@ Returns one of two values based on a __condition__. This is a compact alternativ
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$condition` | *boolean* | The condition to check |
-| `$truly` | *\** | The value returned when the condition is true |
-| `$falsy` | *\** | The value returned when the condition is false |
+| `$condition`{v} | *boolean*{t} | The condition to check |
+| `$truly`{v} | *any*{t} | The value returned when the condition is `true`{d} |
+| `$falsy`{v} | *any*{t} | The value returned when the condition is `false`{d} |
 
 ## Important
 
-Marks a value with `!important`, or returns `null` if the value is *falsy*.
+Marks a value with `!important`{scss}, or returns `null`{d} if the value is *falsy*{u}.
 
 ```scss
 @function important($value) {}
@@ -208,11 +210,11 @@ Marks a value with `!important`, or returns `null` if the value is *falsy*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *\** | The value to mark as important |
+| `$value`{v} | *any*{t} | The value to mark as important |
 
 ## Negate
 
-Reverses the sign of a value using CSS `calc()`.
+__Reverses__{k} the *sign* of a value using CSS `calc()`.
 
 ```scss
 @function negate($value) {}
@@ -220,11 +222,11 @@ Reverses the sign of a value using CSS `calc()`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *var\<length\>*, *length* | The value to negate |
+| `$value`{v} | *var\<length\>*{t}, *length*{t} | The value to negate |
 
 ## Half
 
-Divides a value by two using CSS `calc()`.
+__Divides__{k} a value *by two* using CSS `calc()`.
 
 ```scss
 @function half($value) {}
@@ -232,11 +234,11 @@ Divides a value by two using CSS `calc()`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *var\<length\>*, *length* | The value to halve |
+| `$value`{v} | *var\<length\>*{t}, *length*{t} | The value to halve |
 
 ## Double
 
-Multiplies a value by two using CSS `calc()`.
+__Multiplies__{k} a value *by two* using CSS `calc()`.
 
 ```scss
 @function double($value) {}
@@ -244,11 +246,11 @@ Multiplies a value by two using CSS `calc()`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *var\<length\>*, *length* | The value to double |
+| `$value`{v} | *var\<length\>*{t}, *length*{t} | The value to double |
 
 ## Child Radius
 
-Calculates a child's *__border radius__* from the parent's radius and padding. The result keeps nested corners visually concentric.
+Calculates a child's __border radius__{k} from the *parent's radius* and *padding*. The result keeps nested corners visually concentric.
 
 ```scss
 @function child-radius($parent-radius, $padding) {}
@@ -256,12 +258,12 @@ Calculates a child's *__border radius__* from the parent's radius and padding. T
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$parent-radius` | *var\<length\>*, *length* | The parent's border radius |
-| `$padding` | *var\<length\>*, *length* | The space between the parent and child |
+| `$parent-radius`{v} | *var\<length\>*{t}, *length*{t} | The parent's border radius |
+| `$padding`{v} | *var\<length\>*{t}, *length*{t} | The space between the parent and child |
 
 ## Shadow
 
-Creates a standard *__box shadow__*. The blur is twice the depth, and the shadow color has `0.1` opacity.
+Creates a __standard box shadow__{k}. The *blur is twice the depth*, and the shadow color has `0.1` opacity.
 
 ```scss
 @function shadow($x, $y, $depth, $color) {}
@@ -269,14 +271,14 @@ Creates a standard *__box shadow__*. The blur is twice the depth, and the shadow
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$x` | *var\<length\>*, *length* | The horizontal offset |
-| `$y` | *var\<length\>*, *length* | The vertical offset |
-| `$depth` | *var\<length\>*, *length* | The shadow depth |
-| `$color` | *var\<color\>*, *color* | The shadow color |
+| `$x`{v} | *var\<length\>*{t}, *length*{t} | The horizontal offset |
+| `$y`{v} | *var\<length\>*{t}, *length*{t} | The vertical offset |
+| `$depth`{v} | *var\<length\>*{t}, *length*{t} | The shadow depth |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | The shadow color |
 
 ## Soft Shadow
 
-Creates a *__soft box shadow__*. The blur is three times the depth and the spread is negative depth. The shadow color has `0.1` opacity.
+Creates a __soft box shadow__{k}. The blur is *three times the depth* and the *spread is negative depth*. The shadow color has `0.1` opacity.
 
 ```scss
 @function soft-shadow($x, $y, $depth, $color) {}
@@ -284,14 +286,14 @@ Creates a *__soft box shadow__*. The blur is three times the depth and the sprea
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$x` | *var\<length\>*, *length* | The horizontal offset |
-| `$y` | *var\<length\>*, *length* | The vertical offset |
-| `$depth` | *var\<length\>*, *length* | The shadow depth |
-| `$color` | *var\<color\>*, *color* | The shadow color |
+| `$x`{v} | *var\<length\>*{t}, *length*{t} | The horizontal offset |
+| `$y`{v} | *var\<length\>*{t}, *length*{t} | The vertical offset |
+| `$depth`{v} | *var\<length\>*{t}, *length*{t} | The shadow depth |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | The shadow color |
 
 ## Flat Shadow
 
-Creates a *__flat box shadow__* with no offset or blur. The shadow grows the element by the given size in every direction and works well for outlines and focus rings. The shadow color has `0.1` opacity.
+Creates a __flat box shadow__{k} with *no offset or blur*. The shadow grows the element by the given size in every direction and works well for outlines and focus rings. The shadow color has `0.1` opacity.
 
 ```scss
 @function flat-shadow($size, $color) {}
@@ -299,18 +301,18 @@ Creates a *__flat box shadow__* with no offset or blur. The shadow grows the ele
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$size` | *var\<length\>*, *length* | The spread size |
-| `$color` | *var\<color\>*, *color* | The shadow color |
+| `$size`{v} | *var\<length\>*{t}, *length*{t} | The spread size |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | The shadow color |
 
 :::::: appendix
 
 ## Appendix
 
-For *__special use cases__*, the following helpers validate values and perform type checks.
+For __special use cases__, the following helpers *validate values*{u} and perform *type checks*{u}.
 
 ### Check Type
 
-Checks whether a value matches a specific Sass type and returns a boolean.
+Checks whether a value *matches a specific Sass type* and returns a boolean.
 
 ```scss
 @function is-bool($value) {}
@@ -324,11 +326,11 @@ Checks whether a value matches a specific Sass type and returns a boolean.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *\** | The value to check |
+| `$value`{v} | *any*{t} | The value to check |
 
 ### Check Nullable Type
 
-Checks whether a value is `null` or matches a specific Sass type.
+Checks whether a value is `null`{d} or *matches a specific Sass type*.
 
 ```scss
 @function is-nullable-bool($value) {}
@@ -342,11 +344,11 @@ Checks whether a value is `null` or matches a specific Sass type.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *\** | The value to check |
+| `$value`{v} | *any*{t} | The value to check |
 
 ### Assert Value
 
-Returns `$value` when it is valid. Otherwise, returns `$fallback` when the fallback is valid.
+Returns `$value`{v} when *it is valid*. Otherwise, returns `$fallback`{v} when the *fallback is valid*.
 
 ```scss
 @function assert-bool($value, $caller, $param, $fallback) {}
@@ -360,10 +362,10 @@ Returns `$value` when it is valid. Otherwise, returns `$fallback` when the fallb
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *\** | The value to validate |
-| `$caller` | *string* | The calling function, used in the error message |
-| `$param` | *string* | The parameter name, used in the error message |
-| `$fallback` | *\<T\>* | The value returned when `$value` is invalid |
+| `$value`{v} | *any*{t} | The value to validate |
+| `$caller`{v} | *string*{t} | The calling function, used in the error message |
+| `$param`{v} | *string*{t} | The parameter name, used in the error message |
+| `$fallback`{v} | *\<T\>*{t} | The value returned when `$value`{v} is invalid |
 
 ::: error
 Throw error if neither `$value` nor `$fallback` is valid.
@@ -371,7 +373,7 @@ Throw error if neither `$value` nor `$fallback` is valid.
 
 ### Assert Nullable Value
 
-Returns `$value` when it is valid or `null`. Otherwise, returns `$fallback` when the fallback is valid or `null`.
+Returns `$value`{v} when it *is valid* or `null`{d}. Otherwise, returns `$fallback`{v} when the fallback *is valid* or `null`{d}.
 
 ```scss
 @function assert-nullable-bool($value, $caller, $param, $fallback) {}
@@ -385,10 +387,10 @@ Returns `$value` when it is valid or `null`. Otherwise, returns `$fallback` when
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$value` | *\** | The value to validate |
-| `$caller` | *string* | The calling function, used in the error message |
-| `$param` | *string* | The parameter name, used in the error message |
-| `$fallback` | *\<T\>* | The value returned when `$value` is invalid or `null` |
+| `$value`{v} | *any*{t} | The value to validate |
+| `$caller`{v} | *string*{t} | The calling function, used in the error message |
+| `$param`{v} | *string*{t} | The parameter name, used in the error message |
+| `$fallback`{v} | *\<T\>*{t} | The value returned when `$value`{v} is invalid or `null`{d} |
 
 ::: error
 Throw error if neither `$value` nor `$fallback` is valid or `null`.

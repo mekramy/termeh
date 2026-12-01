@@ -5,15 +5,15 @@ description: API reference for Termeh UI mixins, including spacing, interaction 
 
 # UI Mixins
 
-> __Utility__{data-type="utils" title="This module provides interface mixins"}
+Termeh provides __UI mixins__{k} for the shared details of interface components, including *resetting controls*, *blocking interaction*, *showing loaders and overlays*, *handling focus and direction*, and *styling scrollbars*.
 
-Termeh provides *__UI mixins__* for the shared details of interface components, including __resetting controls__, __blocking interaction__, __showing loaders and overlays__, __handling focus and direction__, and __styling scrollbars__. Mixins are included inside component rules, so browser-specific declarations are written once and reused everywhere.
+Mixins are included inside component rules, so browser-specific declarations are written once and reused everywhere.
 
-Many mixins read __theme variables__, allowing components to adapt automatically to the active scheme, direction, and transition settings.
+Mixins read __theme variables__{k}, allowing components to adapt automatically to the *active scheme*, *direction*, and *transition* settings.
 
 ## Reset
 
-Removes the native appearance of an element and resets its *box styles*, *outline*, *margin*, *padding*, *shadow* and *background*. It also makes the element inherit its *font* and *text color*.
+Removes the __native appearance__ of an element and resets its *box styles*, *outline*, *margin*, *padding*, *shadow* and *background*. It also makes the element inherit its *font* and *text color*.
 
 ::: signature
 
@@ -32,7 +32,7 @@ Removes the native appearance of an element and resets its *box styles*, *outlin
 
 ## Control
 
-Creates a base style for interactive controls. It extends the __reset__, removes outlines and blocks interaction when the control is disabled.
+Creates a __base style__ for interactive controls. It extends the `reset`, *removes outlines* and *blocks interaction when the control is disabled*.
 
 ::: signature
 
@@ -51,7 +51,7 @@ Creates a base style for interactive controls. It extends the __reset__, removes
 
 ## Locked
 
-Blocks pointer events and text selection, and sets the default cursor. Use it when content remains visible but cannot be interacted with.
+Blocks *pointer events* and *text selection*, and *sets the default cursor*. Use it when content remains visible but cannot be interacted with.
 
 ::: signature
 
@@ -69,7 +69,7 @@ Blocks pointer events and text selection, and sets the default cursor. Use it wh
 
 ## Unselectable
 
-Prevents text selection in the element.
+Prevents *text selection* in the element.
 
 ::: signature
 
@@ -87,7 +87,7 @@ Prevents text selection in the element.
 
 ## Selectable
 
-Allows text selection in the element.
+Allows *auto text selection* on click in the element.
 
 ::: signature
 
@@ -96,7 +96,7 @@ Allows text selection in the element.
 ```
 
 ```scss
-.toolbar > .hint {
+.value {
   @include termeh.selectable();
 }
 ```
@@ -105,7 +105,7 @@ Allows text selection in the element.
 
 ## Overflow Touch
 
-Turns on momentum scrolling on iOS devices for a scrollable element.
+Turns on *momentum scrolling* on iOS devices for a scrollable element.
 
 ::: signature
 
@@ -134,7 +134,7 @@ Applies styles to every element except the `:last-child` and `.is-marginless`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$exclude` | *arglist\<string\>* | Extra selectors to exclude |
+| `$exclude`{v} | *...string*{t} | Extra selectors to exclude |
 
 ```scss
 .card {
@@ -158,7 +158,7 @@ Applies styles to every element that is not marked `.is-paddingless`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$exclude` | *arglist\<string\>* | Extra selectors to exclude |
+| `$exclude`{v} | *...string*{t} | Extra selectors to exclude |
 
 ```scss
 .panel {
@@ -182,7 +182,7 @@ Applies styles to every element that is not marked `.is-gapless`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$exclude` | *arglist\<string\>* | Extra selectors to exclude |
+| `$exclude`{v} | *...string*{t} | Extra selectors to exclude |
 
 ```scss
 .toolbar {
@@ -198,7 +198,7 @@ Applies styles to every element that is not marked `.is-gapless`.
 
 ## Scrollbar
 
-Styles the WebKit scrollbar, including its track and thumb.
+Styles the *WebKit scrollbar*, including its *track* and *thumb*.
 
 ::: signature
 
@@ -208,15 +208,17 @@ Styles the WebKit scrollbar, including its track and thumb.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$width` | *var\<length\>*, *length* | Scrollbar width |
-| `$track` | *var\<color\>*, *color*, *null* | Track color |
-| `$thumb` | *var\<color\>*, *color*, *null* | Thumb color |
-| `$thumb-hover` | *var\<color\>*, *color*, *null* | Thumb color on hover |
+| `$width`{v} | *var\<length\>*{t}, *length*{t} | Scrollbar width |
+| `$track`{v} | *var\<color\>*{t}, *color*{t} | Track color |
+| `$thumb`{v} | *var\<color\>*{t}, *color*{t} | Thumb color |
+| `$thumb-hover`{v} | *var\<color\>*{t}, *color*{t} | Thumb color on hover |
 
 ```scss
 .sidebar {
   overflow: auto;
-  @include termeh.scrollbar(6px, #f5f5f5, #b0b0b0, #808080);
+  @include termeh.scrollbar(
+    6px, #f5f5f5, #b0b0b0, termeh.color("primary")
+  );
 }
 ```
 
@@ -224,7 +226,7 @@ Styles the WebKit scrollbar, including its track and thumb.
 
 ## Scroll Color
 
-Sets the WebKit scrollbar thumb color on hover.
+Sets the WebKit scrollbar *thumb color* on hover.
 
 ::: signature
 
@@ -234,11 +236,11 @@ Sets the WebKit scrollbar thumb color on hover.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *var\<color\>*, *color* | Thumb color on hover |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Thumb color on hover |
 
 ```scss
-.sidebar.is-primary {
-  @include termeh.scroll-color(#4a6fa5);
+.sidebar.is-success {
+  @include termeh.scroll-color(termeh.color("success"));
 }
 ```
 
@@ -246,7 +248,7 @@ Sets the WebKit scrollbar thumb color on hover.
 
 ## Spinner
 
-Draws an absolutely positioned spinning circle using a border and the `spin` animation.
+Draws an absolutely positioned *spinning circle* using a border and the `spin` animation.
 
 ::: signature
 
@@ -256,13 +258,13 @@ Draws an absolutely positioned spinning circle using a border and the `spin` ani
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$size` | *var\<length\>*, *length* | Circle width and height |
-| `$color` | *var\<color\>*, *color* | Border color |
-| `$thickness` | *var\<length\>*, *length* | Border thickness |
+| `$size`{v} | *var\<length\>*{t}, *length*{t} | Circle width and height |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Border color |
+| `$thickness`{v} | *var\<length\>*{t}, *length*{t} | Border thickness |
 
 ```scss
 .page-loader {
-  @include termeh.spinner(2rem, #555555, 2px);
+  @include termeh.spinner(2rem, termeh.color("primary"), 2px);
 }
 ```
 
@@ -270,7 +272,7 @@ Draws an absolutely positioned spinning circle using a border and the `spin` ani
 
 ## Spinner Color
 
-Changes the visible border colors of a spinner created by `spinner`.
+Changes the *color* of a spinner created by `spinner`.
 
 ::: signature
 
@@ -280,11 +282,11 @@ Changes the visible border colors of a spinner created by `spinner`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *var\<color\>*, *color* | Spinner border color |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Spinner border color |
 
 ```scss
-.page-loader.is-danger {
-  @include termeh.spinner-color(#d32f2f);
+.page-loader.is-success {
+  @include termeh.spinner-color(termeh.color("success"));
 }
 ```
 
@@ -292,7 +294,7 @@ Changes the visible border colors of a spinner created by `spinner`.
 
 ## Loader
 
-Shows a centered spinner on the element's `::after` pseudo-element and establishes a relative positioning context.
+Shows a *centered spinner* on the element's `::after` pseudo-element and establishes a relative positioning context.
 
 ::: signature
 
@@ -302,13 +304,13 @@ Shows a centered spinner on the element's `::after` pseudo-element and establish
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$size` | *var\<length\>*, *length* | Spinner width and height |
-| `$color` | *var\<color\>*, *color* | Spinner border color |
-| `$thickness` | *var\<length\>*, *length* | Spinner border thickness |
+| `$size`{v} | *var\<length\>*{t}, *length*{t} | Spinner width and height |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Spinner border color |
+| `$thickness`{v} | *var\<length\>*{t}, *length*{t} | Spinner border thickness |
 
 ```scss
 .button.is-loading {
-  @include termeh.loader(1rem, #ffffff, 2px);
+  @include termeh.loader(1rem, white, 2px);
 }
 ```
 
@@ -316,7 +318,7 @@ Shows a centered spinner on the element's `::after` pseudo-element and establish
 
 ## Loader Color
 
-Changes the spinner color on the `::after` pseudo-element created by `loader`.
+Changes the *spinner color* on the `::after` pseudo-element created by `loader`.
 
 ::: signature
 
@@ -326,11 +328,11 @@ Changes the spinner color on the `::after` pseudo-element created by `loader`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *var\<color\>*, *color* | Spinner border color |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Spinner border color |
 
 ```scss
-.button.is-loading.is-warning {
-  @include termeh.loader-color(#f9a825);
+.button.is-loading.is-success {
+  @include termeh.loader-color(termeh.variant("success", "foreground"));
 }
 ```
 
@@ -338,7 +340,7 @@ Changes the spinner color on the `::after` pseudo-element created by `loader`.
 
 ## Overlay
 
-Covers the element with a translucent layer through its `::before` pseudo-element and applies a backdrop filter.
+Covers the element with a *translucent layer* through its `::before` pseudo-element and applies a *backdrop filter*.
 
 ::: signature
 
@@ -348,9 +350,9 @@ Covers the element with a translucent layer through its `::before` pseudo-elemen
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$background` | *var\<color\>*, *color* | Layer color |
-| `$opacity` | *var\<number\>*, *number* | Opacity from `0` (transparent) to `1` (opaque) |
-| `$filter` | *var\<filter\>*, *filter* | Backdrop filter |
+| `$background`{v} | *var\<color\>*{t}, *color*{t} | Layer color |
+| `$opacity`{v} | *var\<number\>*{t}, *number*{t} | Opacity from `0`{d} to `1`{d} |
+| `$filter`{v} | *var\<filter\>*{t}, *filter*{t} | Backdrop filter |
 
 ```scss
 .dimmer {
@@ -362,7 +364,7 @@ Covers the element with a translucent layer through its `::before` pseudo-elemen
 
 ## Is Ltr
 
-Applies styles when the document direction is `ltr`, and also inside elements marked `.is-ltr`.
+Applies styles when the *document direction* is `ltr`{d}, and also inside elements marked `.is-ltr`.
 
 ::: signature
 
@@ -378,17 +380,21 @@ Applies styles when the document direction is `ltr`, and also inside elements ma
 }
 ```
 
-> This mixin uses the following Termeh global `value()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `document` | `direction` | The text direction of the document |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `value()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `document`{a} | `direction`{d} | The text direction of the document |
+
+::::::
 
 ## Is Rtl
 
-Applies styles when the document direction is `rtl`, and also inside elements marked `.is-rtl`.
+Applies styles when the *document direction* is `rtl`{d}, and also inside elements marked `.is-rtl`.
 
 ::: signature
 
@@ -404,17 +410,21 @@ Applies styles when the document direction is `rtl`, and also inside elements ma
 }
 ```
 
-> This mixin uses the following Termeh global `value()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `document` | `direction` | The text direction of the document |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `value()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `document`{a} | `direction`{d} | The text direction of the document |
+
+::::::
 
 ## Is Invalid
 
-Applies styles when the element matches `:invalid` or `.is-failed`, or when it is inside an invalid *ancestor*.
+Applies styles when the element matches `:invalid` or `.is-failed`, or when it is inside an *invalid ancestor*{u}.
 
 ::: signature
 
@@ -434,7 +444,7 @@ Applies styles when the element matches `:invalid` or `.is-failed`, or when it i
 
 ## Is Disabled
 
-Applies styles when the element or one of its ancestors matches `:disabled` or `.is-disabled`.
+Applies styles when the element or one of *its ancestors*{u} matches `:disabled` or `.is-disabled`.
 
 ::: signature
 
@@ -454,7 +464,7 @@ Applies styles when the element or one of its ancestors matches `:disabled` or `
 
 ## Is Focused
 
-Applies styles for visible keyboard focus while the element and its ancestors are not __disabled__, __loading__ or __inert__.
+Applies styles for *visible keyboard focus* while the element and its ancestors are not *disabled*{u}, *loading*{u} or *inert*{u}.
 
 ::: signature
 
@@ -464,7 +474,7 @@ Applies styles for visible keyboard focus while the element and its ancestors ar
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$exclude` | *arglist\<string\>* | Extra selectors that must not match the element itself |
+| `$exclude`{v} | *...string*{t} | Extra selectors that must not match the element itself |
 
 ```scss
 .button {
@@ -478,7 +488,9 @@ Applies styles for visible keyboard focus while the element and its ancestors ar
 
 ## Is Field Focused
 
-Applies styles when a composite field or one of its descendants has *visible focus*, *focus-within*, or an *open picker*. It also excludes __disabled__, __loading__ and __inert__ states.
+Applies styles when a composite field or one of its descendants has *visible focus*{u}, *focus-within*{u}, or an *open picker*{u}.
+
+It also excludes *disabled*{u}, *loading*{u} or *inert*{u} states.
 
 ::: signature
 
@@ -488,7 +500,7 @@ Applies styles when a composite field or one of its descendants has *visible foc
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$exclude` | *arglist\<string\>* | Extra selectors that must not match the element itself |
+| `$exclude`{v} | *...string*{t} | Extra selectors that must not match the element itself |
 
 ```scss
 .input,
@@ -503,7 +515,7 @@ select {
 
 ## Control Padding
 
-Returns the component control padding as a __padding value__, with *vertical padding first* and *horizontal padding second*.
+Returns the component control padding as a __padding value pair__.
 
 ::: signature
 
@@ -517,14 +529,18 @@ Returns the component control padding as a __padding value__, with *vertical pad
 }
 ```
 
-> This function uses the following Termeh global `var()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `component` | `v-padding` | vertical padding |
-> | `component` | `h-padding` | horizontal padding |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `var()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `component`{a} | `v-padding`{d} | vertical padding |
+| `component`{a} | `h-padding`{d} | horizontal padding |
+
+::::::
 
 ## Inline Padding
 
@@ -543,17 +559,21 @@ Returns padding for inline elements: *half of the control's vertical padding* an
 }
 ```
 
-> This function uses the following Termeh global `var()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `padding` | `control` | padding value |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `var()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `padding`{a} | `control`{d} | padding value |
+
+::::::
 
 ## Transition
 
-Sets a transition for the given properties using the theme easing and duration.
+Sets a *transition*{u} for the given properties using the theme *easing* and *duration*.
 
 ::: signature
 
@@ -563,26 +583,30 @@ Sets a transition for the given properties using the theme easing and duration.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$fields` | *arglist\<string\>* | Properties to transition |
+| `$fields`{v} | *...string*{t} | Properties to transition |
 
 ```scss
 .button {
-  @include termeh.transition(background-color, color, box-shadow);
+  @include termeh.transition(background-color, color);
 }
 ```
 
-> This mixin uses the following Termeh global `var()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `transition` | `ease` | easing function |
-> | `transition` | `duration` | transition duration |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `var()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `transition`{a} | `ease`{d} | easing function |
+| `transition`{a} | `duration`{d} | transition duration |
+
+::::::
 
 ## Delayed Transition
 
-Sets a transition using the theme easing, duration and delay.
+Sets a *transition*{u} using the theme *easing*, *duration* and *delay*.
 
 ::: signature
 
@@ -592,7 +616,7 @@ Sets a transition using the theme easing, duration and delay.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$fields` | *arglist\<string\>* | Properties to transition |
+| `$fields`{v} | *...string*{t} | Properties to transition |
 
 ```scss
 .tooltip {
@@ -600,19 +624,23 @@ Sets a transition using the theme easing, duration and delay.
 }
 ```
 
-> This mixin uses the following Termeh global `var()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `transition` | `ease` | easing function |
-> | `transition` | `duration` | transition duration |
-> | `transition` | `delay` | transition delay |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `var()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `transition`{a} | `ease`{d} | easing function |
+| `transition`{a} | `duration`{d} | transition duration |
+| `transition`{a} | `delay`{d} | transition delay |
+
+::::::
 
 ## Disabled
 
-Styles an element as disabled. It blocks user selection and pointer events, and sets opacity, text, background and border colors.
+Styles an element as *disabled*{u}. It blocks *user selection* and *pointer events*, and sets *opacity*, *text*, *background* and *border* colors.
 
 ::: signature
 
@@ -622,14 +650,14 @@ Styles an element as disabled. It blocks user selection and pointer events, and 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *var\<color\>*, *color*, *null* | Disabled text color |
-| `$background` | *var\<color\>*, *color*, *null* | Disabled background color |
-| `$border` | *var\<color\>*, *color*, *null* | Disabled border color |
-| `$opacity` | *var\<number\>*, *number*, *null* | Disabled opacity |
+| `$color`{v} | *var\<color\>*{t}, *color*{t}, *null*{t} | Disabled text color |
+| `$background`{v} | *var\<color\>*{t}, *color*{t}, *null*{t} | Disabled background color |
+| `$border`{v} | *var\<color\>*{t}, *color*{t}, *null*{t} | Disabled border color |
+| `$opacity`{v} | *var\<number\>*{t}, *number*{t}, *null*{t} | Disabled opacity |
 
 ```scss
 .button:disabled {
-  @include termeh.disabled(#9e9e9e, #eeeeee, #d6d6d6, 0.7);
+  @include termeh.disabled(#9e9e9e, #eeeeee, null, 0.7);
 }
 ```
 
@@ -637,7 +665,7 @@ Styles an element as disabled. It blocks user selection and pointer events, and 
 
 ## Selection
 
-Styles selected text with the text and background colors of a __palette color__.
+Styles *selected text*{u} with the *text* and *background* colors of a __defined palette color__.
 
 ::: signature
 
@@ -647,7 +675,7 @@ Styles selected text with the text and background colors of a __palette color__.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | Palette color name |
+| `$name`{v} | *string*{t} | Palette color name |
 
 ```scss
 .article {
@@ -655,21 +683,31 @@ Styles selected text with the text and background colors of a __palette color__.
 }
 ```
 
-> This mixin uses the following Termeh `variant()`:
->
-> | Variant | Usage |
-> | -- | -- |
-> | `foreground` | Foreground color of selection area |
-
 :::
 
 ::: error
-Throw error if `$name` is not a *string* or not a defined palette.
+Throw error if `$name` is not a *string*{t} or *not a defined palette*.
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `color()`{i}:
+
+| Palette | Usage |
+| -- | -- |
+| `$name`{v} | Background color of selection area |
+
+__»__{k} This mixin uses the following Termeh `variant()`{i}:
+
+| Palette | Variant | Usage |
+| -- | -- | -- |
+| `$name`{v} | `foreground`{d} | Foreground color of selection area |
+
+::::::
 
 ## Scrollable
 
-Styles the WebKit scrollbar using theme values for width, track and thumb. The caller supplies the thumb hover color.
+Styles the WebKit scrollbar using theme values for *width*, *track* and *thumb*. The caller *supplies the thumb hover color*.
 
 ::: signature
 
@@ -679,28 +717,32 @@ Styles the WebKit scrollbar using theme values for width, track and thumb. The c
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$color` | *var\<color\>*, *color* | Thumb color on hover |
+| `$color`{v} | *var\<color\>*{t}, *color*{t} | Thumb color on hover |
 
 ```scss
 .sidebar {
   overflow: auto;
-  @include termeh.scrollable(#4a6fa5);
+  @include termeh.scrollable(termeh.color("primary"));
 }
 ```
 
-> This mixin uses the following Termeh global `var()`:
->
-> | Component | Property | Usage |
-> | -- | -- | -- |
-> | `document` | `scroll-width` | width of scroll |
->
-> This mixin uses the following Termeh `variant-for()`:
->
-> | Component | Palette | Variant | Usage |
-> | -- | -- | -- | -- |
-> | `scroll` | `base` | `track` | track background |
-> | ++ `variant("base", "surface")`{scss} | | | |
-> | `scroll` | `base` | `thumb` | thumb background |
-> | ++ `variant("base", "separator")`{scss} | | | |
-
 :::
+
+:::::: block dependencies
+
+__»__{k} This mixin uses the following Termeh `var()`{i}:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `document`{a} | `scroll-width`{d} | width of scroll |
+
+__»__{k} This mixin uses the following Termeh `variant-for()`{i}:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `scroll`{a} | `base`{a} | `track`{d} | track background |
+| ++ `variant("base", "surface")`{scss} | | | |
+| `scroll`{a} | `base`{a} | `thumb`{d} | thumb background |
+| ++ `variant("base", "separator")`{scss} | | | |
+
+::::::

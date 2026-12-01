@@ -4,7 +4,7 @@ description: Machine-readable Termeh docs for LLMs and AI coding tools using llm
 
 # AI & LLMs
 
-Termeh provides __machine-readable documentation__ for *__large language models__* and *__AI-powered coding tools__*. Use it to help an AI assistant find the right API and write correct Termeh code.
+Termeh provides *machine-readable documentation*{u} for __large language models__{k} and __AI-powered coding tools__{k}. Use it to help an AI assistant find the right API and write correct Termeh code.
 
 Our docs follow the [/llms.txt](llms.txt) convention, so AI tools can read them without parsing the website.
 

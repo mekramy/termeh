@@ -13,19 +13,15 @@
         }
 
         &.is-t {
+            padding: 0 2px;
+            display: inline-block;
             font-weight: 500;
             font-size: 0.875em;
             font-style: oblique;
             font-family: var(--font-code);
             text-decoration: none;
-            color: var(--ctp-latte-mauve);
-            filter: grayscale(0.75) brightness(150%);
-
-            @at-root {
-                html.dark & {
-                    filter: grayscale(0.75) brightness(200%);
-                }
-            }
+            color: var(--ctp-latte-yellow);
+            filter: grayscale(0.2);
         }
     }
 

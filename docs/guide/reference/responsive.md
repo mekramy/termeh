@@ -5,10 +5,9 @@ description: API reference for Termeh responsive styles, including screen breakp
 
 # Responsive Design
 
-> __Iteration__{data-type="iteration" title="This module provides iterator helper"}
-> __Responsive__{data-type="media-query" title="This module provides Responsive utilities"}
+Termeh provides a toolkit for __responsive styling__{k}, covering __screen sizes__, __device capabilities__, __user preferences__, and __printing__.
 
-Termeh provides a toolkit for *__responsive styling__*, covering __screen sizes__, __device capabilities__, __user preferences__, and __printing__. Every responsive mixin accepts a __content block__, so normal CSS can be written inside it and Termeh adds the appropriate __media query__.
+Every responsive mixin accepts a `@content`{scss} block, so normal CSS can be written inside it and Termeh adds the appropriate *media query*.
 
 ```scss
 .menu {
@@ -28,7 +27,7 @@ Termeh provides a toolkit for *__responsive styling__*, covering __screen sizes_
 
 ## Screen Size Mixins
 
-The screen size mixins make styles target __named breakpoints__ and the ranges around them.
+The screen size mixins make styles target *named breakpoints*{u} and the ranges around them.
 
 ### Mobile
 
@@ -120,11 +119,11 @@ Applies styles on __ultrawide screens and wider__.
 
 ## Device Capability Mixins
 
-Device capability mixins adapt styles to __hover support__, __pointer type__, __screen resolution__, and __orientation__.
+Device capability mixins adapt styles to *touch capability*{u}, *screen resolution*{u}, and *screen orientation*{u}.
 
 ### Touch
 
-Applies styles on devices that __do not support hover__, such as *phones* and *tablets*.
+Applies styles on __touch__ devices (*do not support hover*).
 
 ```scss
 @mixin touch() {}
@@ -132,7 +131,7 @@ Applies styles on devices that __do not support hover__, such as *phones* and *t
 
 ### Non Touch
 
-Applies styles on devices that __support hover__.
+Applies styles on __non-touch__ devices (*support hover*).
 
 ```scss
 @mixin non-touch() {}
@@ -140,7 +139,7 @@ Applies styles on devices that __support hover__.
 
 ### Retina
 
-Applies styles on __high-resolution__ screens with a resolution of at least `2dppx`.
+Applies styles on __high-resolution__ screens with a resolution of at least `2dppx`{d}.
 
 ```scss
 @mixin retina() {}
@@ -172,7 +171,7 @@ Applies styles on devices with a __fine pointer__, such as a *mouse* or *stylus*
 
 ### Pointer Coarse
 
-Applies styles on devices with a __coarse pointer__, such as *touch*, where larger targets are useful.
+Applies styles on devices with a __coarse pointer__, such as *touch*{u}, *where larger targets are useful*.
 
 ```scss
 @mixin pointer-coarse() {}
@@ -180,7 +179,7 @@ Applies styles on devices with a __coarse pointer__, such as *touch*, where larg
 
 ## User Preference Mixins
 
-User preference mixins respond to the options configured by the __visitor's operating system__ or __browser__.
+User preference mixins respond to the options configured by the *visitor's operating system*{u} or *browser*{u}.
 
 ### Prefers HDR
 
@@ -232,7 +231,7 @@ Applies styles when the user prefers __less contrast__.
 
 ## Print Mixins
 
-The print mixins allow you to apply styles specifically for printed documents or to hide elements when printing.
+The print mixins allow you to apply styles specifically for *printed documents*{u} or to *hide elements when printing*{u}.
 
 ### Print
 
@@ -252,7 +251,9 @@ Applies styles when __not printing__. Use it for screen-only elements.
 
 ## Media Queries
 
-Returns a map of *__media query names__* and their *__media query strings__*, *optionally filtered by name*. This is useful for generating responsive modifiers for many screen ranges.
+Returns a map of __media query names__ and their __media query strings__{k}, *optionally filtered by name*.
+
+This is useful for generating __responsive modifiers__ for many screen ranges.
 
 ::: alert
 Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -266,8 +267,8 @@ Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tab
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Query names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Query names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Query names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Query names to exclude |
 
 ```scss
 .grid {
@@ -284,18 +285,18 @@ Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tab
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 :::::: appendix
 
 ## Appendix
 
-For custom breakpoint logic, the following functions and mixins work with __raw breakpoint values__ and __media query strings__.
+For custom breakpoint logic, the following functions and mixins work with *raw breakpoint values*{u} and *media query strings*{u}.
 
 ### Breakpoint
 
-Returns the width of a __defined breakpoint__.
+Returns the width of a *defined breakpoint*.
 
 ::: alert
 Available breakpoints are `tablet`, `desktop`, `widescreen`, and `ultrawide`.
@@ -307,15 +308,17 @@ Available breakpoints are `tablet`, `desktop`, `widescreen`, and `ultrawide`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The name of a defined breakpoint |
+| `$name`{v} | *string*{t} | The name of a defined breakpoint |
 
 ::: error
-Throw error if `$name` is not a *string* or is not a defined breakpoint.
+Throw error if `$name` is not a *string*{t} or *is not a defined breakpoint*.
 :::
 
 ### From
 
-Applies styles from a __defined breakpoint and up__. The content is wrapped in a `min-width` media query for the breakpoint, making this the natural tool for a __mobile-first workflow__.
+Applies styles from a *defined breakpoint and up*{u}.
+
+The content is wrapped in a `min-width` media query for the breakpoint, making this the natural tool for a __mobile-first__{k} workflow.
 
 ```scss
 @mixin from($device) {}
@@ -323,15 +326,17 @@ Applies styles from a __defined breakpoint and up__. The content is wrapped in a
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$device` | *string* | The name of a defined breakpoint |
+| `$device`{v} | *string*{t} | The name of a defined breakpoint |
 
 ::: error
-Throw error if `$device` is not a *string* or is not a defined breakpoint.
+Throw error if `$device` is not a *string*{t} or *is not a defined breakpoint*.
 :::
 
 ### Until
 
-Applies styles __below__ a __defined breakpoint__. The content is wrapped in a `max-width` media query set `1px` below the breakpoint width, so it does not overlap with `from` for the same breakpoint.
+Applies styles *below a defined breakpoint*{u}.
+
+The content is wrapped in a `max-width` media query set `1px` below the breakpoint width, so it does not overlap with `from` for the same breakpoint.
 
 ```scss
 @mixin until($device) {}
@@ -339,15 +344,15 @@ Applies styles __below__ a __defined breakpoint__. The content is wrapped in a `
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$device` | *string* | The name of a defined breakpoint |
+| `$device`{v} | *string*{t} | The name of a defined breakpoint |
 
 ::: error
-Throw error if `$device` is not a *string* or is not a defined breakpoint.
+Throw error if `$device` is not a *string*{t} or *is not a defined breakpoint*.
 :::
 
 ### Breakpoints
 
-Returns a map of *__breakpoint names__* and their *__widths__*. Use it to loop over every defined screen size.
+Returns a map of __breakpoint names__ and their __widths__{k}. Use it to loop over every defined screen size.
 
 ```scss
 @function breakpoints() {}
@@ -355,7 +360,7 @@ Returns a map of *__breakpoint names__* and their *__widths__*. Use it to loop o
 
 ### Media Query
 
-Returns the __media query string__ for a [defined query name](#media-queries).
+Returns the *media query string*{u} for a [defined query name](#media-queries).
 
 ```scss
 @function media-query($name) {}
@@ -363,10 +368,10 @@ Returns the __media query string__ for a [defined query name](#media-queries).
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The name of a defined media query |
+| `$name`{v} | *string*{t} | The name of a defined media query |
 
 ::: error
-Throw error if `$name` is not a *string* or is not a defined media query.
+Throw error if `$name` is not a *string*{t} or *is not a defined media query*.
 :::
 
 ::::::

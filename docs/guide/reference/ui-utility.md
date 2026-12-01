@@ -5,13 +5,13 @@ description: API reference for Termeh UI utilities, including flex alignment, te
 
 # UI Utilities
 
-> __Iteration__{data-type="iteration" title="This module provides iterator helper"}
+Termeh provides named __UI utility values__{k} for building consistent *flex layouts*{u} and *typography*{u}.
 
-Termeh provides named *__UI utility values__* for building consistent *flex layouts* and *typography*. Each collection is returned as a __name-to-value map__, so you can loop over it to generate *__utility classes__* or *__modifiers__*. *Includes* and *excludes* let you keep only the names you need.
+Each collection is returned as a __name-to-value map__, so you can loop over it to generate *utility classes*{u} or *modifiers*{u}.need.
 
 ## Flex Aligns
 
-Returns the available *__align-items values__* for flex layouts, *optionally filtered by name*.
+Returns the available __align-items__{k} values for flex layouts, *optionally filtered by name*.
 
 ::: alert
 Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
@@ -25,8 +25,8 @@ Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Alignment names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Alignment names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
 
 ```scss
 .my-flex {
@@ -41,12 +41,12 @@ Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 ## Flex Justifies
 
-Returns the available *__justify-content values__* for flex layouts, *optionally filtered by name*.
+Returns the available __justify-content__{k} values for flex layouts, *optionally filtered by name*.
 
 ::: alert
 Available values are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
@@ -60,8 +60,8 @@ Available values are `start`, `end`, `center`, `space-between`, `space-around`, 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Justification names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Justification names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Justification names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Justification names to exclude |
 
 ```scss
 .my-flex {
@@ -77,12 +77,12 @@ Available values are `start`, `end`, `center`, `space-between`, `space-around`, 
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 ## Text Aligns
 
-Returns the available *__text alignment values__*, *optionally filtered by name*.
+Returns the available __text alignment__{k} values, *optionally filtered by name*.
 
 ::: alert
 Available values are `start`, `end`, `center`, and `justify`.
@@ -96,8 +96,8 @@ Available values are `start`, `end`, `center`, and `justify`.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Alignment names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Alignment names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
 
 ```scss
 p {
@@ -112,12 +112,12 @@ p {
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 ## Weights
 
-Returns a map of *__weight names__* and their *__font weight values__*, *optionally filtered by name*. It is useful for generating *__font weight modifiers__*.
+Returns a map of __font weight__{k} names and their values, *optionally filtered by name*.
 
 ::: alert
 Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
@@ -131,8 +131,8 @@ Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`,
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes` | *list\<string\>*, *"all"*, *null* | Weight names to include |
-| `$excludes` | *list\<string\>*, *"all"*, *null* | Weight names to exclude |
+| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Weight names to include |
+| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Weight names to exclude |
 
 ```scss
 span {
@@ -147,18 +147,18 @@ span {
 :::
 
 ::: error
-Throw error if `$includes` or `$excludes` is not *null*, *all*, or a *list*.
+Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
 
 :::::: appendix
 
 ## Appendix
 
-For *__special use cases__*, the following function provides direct access to a single font weight.
+For __special use cases__, the following function provides direct access to a *single font weight*.
 
 ### Weight
 
-Returns the *__font weight__* of a *defined weight name*.
+Returns the *font weight*{u} of a *defined weight name*.
 
 ::: alert
 Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
@@ -170,10 +170,10 @@ Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`,
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$name` | *string* | The name of a defined weight |
+| `$name`{v} | *string*{t} | The name of a defined weight |
 
 ::: error
-Throw error if `$name` is not a *string* or is not a defined weight.
+Throw error if `$name` is not a *string*{t} or *is not a defined weight*.
 :::
 
 ::::::

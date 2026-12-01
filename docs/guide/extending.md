@@ -2,10 +2,9 @@
 description: Extending Termeh with custom modules and components.
 ---
 
-
 # Extending
 
-You can *__extend__* Termeh by adding your own __*modules*__ and using its __styles and definitions__, such as *variables*, *palettes*, and *core functions*. Custom components are registered alongside the built-in ones, so *they follow the same theming and color schemes*.
+You can __extend__{k} Termeh by adding your own __modules__{i} and using its _styles and definitions_{u}, such as _variables_, _palettes_, and _core functions_. Custom components are registered alongside the built-in ones, so _they follow the same theming and color schemes_.
 
 ::: info
 For details on the __Termeh API__, see the [API Reference](/guide/reference/overview).

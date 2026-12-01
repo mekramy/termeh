@@ -36,16 +36,9 @@
         border-top-right-radius: inherit;
     }
 
-    > blockquote {
-        padding: 0;
-        border: none;
-
-        strong.is-k {
-            margin-inline-end: 0.65em;
-        }
-
-        &:first-of-type {
-            margin-top: 0;
-        }
+    strong.is-k {
+        font-size: 1em;
+        font-family: inherit;
+        margin-inline-end: 0.35em;
     }
 }

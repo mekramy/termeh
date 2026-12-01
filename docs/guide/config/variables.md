@@ -4,11 +4,13 @@ description: Default variables that Termeh registers for layout, typography and 
 
 # Default Variables
 
-*__Variables__* are the __general-purpose values__ that control how Termeh looks and behaves. Any value used in the UI, such as *text settings*, *border radius*, *transitions*, *container widths*, and *component options*, is read from a variable. Because components never hard-code these values, changing the __*scheme*__ restyles every component that uses it.
+__Variables__{k} are the *general-purpose values*{u} that control how Termeh looks and behaves. Any value used in the UI, such as *text settings*, *border radius*, *transitions*, *container widths*, and *component options*, is read from a variable.
 
-Termeh already defines a default value for every variable, so the framework looks consistent out of the box. You can __change__ any of these values to match your design.
+Because components never hard-code these values, changing the __scheme__{i} restyles every component that uses it.
 
-When a variable is set to `null` or not defined, Termeh ignores it and uses the __fallback__ value, if one is passed to the getter function.
+Termeh already defines a default value for every variable, so the framework looks consistent out of the box. You can *change*{u} any of these values to match your design.
+
+When a variable is set to `null`{d} or not defined, Termeh ignores it and uses the *fallback*{u} value, if one is passed to the *getter function*.
 
 The sections below list each group of variables with its default values and what each one does.
 
@@ -20,6 +22,20 @@ Define your variables __before__ you include any component module, so that compo
 See [Variables Reference](/guide/reference/variable) for advanced usage and complete reference.
 :::
 
+## Customize
+
+Use `define` to change a variable's value.
+
+```scss
+@include termeh.define("document", "direction", rtl);
+```
+
+Use or `override` to change it for a __specific scheme__.
+
+```scss
+@include termeh.override("global", "document", "direction", ltr);
+```
+
 ## Document
 
 ```scss
@@ -28,9 +44,9 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("document", "scroll-width", 0.75rem);
 ```
 
-- __direction__ *direction* - Text direction of the document.
-- __min-width__ *length* - Minimum page width.
-- __scroll-width__ *length* - Scrollbars width.
+- `direction`{m} *direction*{t} - Text direction of the document.
+- `min-width`{m} *length*{t} - Minimum page width.
+- `scroll-width`{m} *length*{t} - Scrollbars width.
 
 ## Spacing
 
@@ -39,8 +55,8 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("gap", "macro", 1.8rem);
 ```
 
-- __micro__ *length* - Small gap between related components.
-- __macro__ *length* - Large gap between layout sections.
+- `micro`{m} *length*{t} - Small gap between related components.
+- `macro`{m} *length*{t} - Large gap between layout sections.
 
 ## Padding
 
@@ -50,9 +66,9 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("padding", "section", 2.2em);
 ```
 
-- __control__ *length* - Padding for inline controls.
-- __container__ *length* - Padding for containers.
-- __section__ *length* - Padding for sections.
+- `control`{m} *length*{t} - Padding for inline controls.
+- `container`{m} *length*{t} - Padding for containers.
+- `section`{m} *length*{t} - Padding for sections.
 
 ## Border Radius
 
@@ -62,9 +78,9 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("radius", "rounded", 290486px);
 ```
 
-- __normal__ *length* - Default corner radius.
-- __circle__ *length* - Fully circular corners.
-- __rounded__ *length* - Pill-shaped corners.
+- `normal`{m} *length*{t} - Default corner radius.
+- `circle`{m} *length*{t} - Fully circular corners.
+- `rounded`{m} *length*{t} - Pill-shaped corners.
 
 ## Line Heights
 
@@ -74,9 +90,9 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("line-height", "large", 1.2em);
 ```
 
-- __normal__ *length* - Default line height for normal text.
-- __medium__ *length* - Line height for medium text.
-- __large__ *length* - Line height for large text.
+- `normal`{m} *length*{t} - Default line height for normal text.
+- `medium`{m} *length*{t} - Line height for medium text.
+- `large`{m} *length*{t} - Line height for large text.
 
 ## Text
 
@@ -93,16 +109,16 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("text", "decorated-weight", normal);
 ```
 
-- __font-family__ *string* - Main font family stack.
-- __font-size__ *length* - Main font size.
-- __font-weight__ *number* - Main font weight.
-- __mono-family__ *string* - Monospace font family stack.
-- __mono-size__ *length* - Monospace font size.
-- __mono-weight__ *number* - Monospace font weight.
-- __small-size__ *length* - Size of small text.
-- __small-weight__ *number* - Weight of small text.
-- __strong-weight__ *number* - Weight of strong text.
-- __decorated-weight__ *number* - Weight of decorated text.
+- `font-family`{m} *string*{t} - Main font family stack.
+- `font-size`{m} *length*{t} - Main font size.
+- `font-weight`{m} *number*{t} - Main font weight.
+- `mono-family`{m} *string*{t} - Monospace font family stack.
+- `mono-size`{m} *length*{t} - Monospace font size.
+- `mono-weight`{m} *number*{t} - Monospace font weight.
+- `small-size`{m} *length*{t} - Size of small text.
+- `small-weight`{m} *number*{t} - Weight of small text.
+- `strong-weight`{m} *number*{t} - Weight of strong text.
+- `decorated-weight`{m} *number*{t} - Weight of decorated text.
 
 ## Transitions
 
@@ -112,9 +128,9 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("transition", "delay", 100ms);
 ```
 
-- __ease__ *string* - Default easing function.
-- __duration__ *duration* - Default animation duration.
-- __delay__ *duration* - Delay for staggered animations.
+- `ease`{m} *string*{t} - Default easing function.
+- `duration`{m} *duration*{t} - Default animation duration.
+- `delay`{m} *duration*{t} - Delay for staggered animations.
 
 ## Decorators
 
@@ -123,8 +139,8 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("decorator", "spinner", 2em);
 ```
 
-- __thickness__ *length* - Thickness of decorative lines.
-- __spinner__ *length* - Size of overlaid loading spinners.
+- `thickness`{m} *length*{t} - Thickness of decorative lines.
+- `spinner`{m} *length*{t} - Size of overlaid loading spinners.
 
 ## Overlay
 
@@ -133,8 +149,8 @@ See [Variables Reference](/guide/reference/variable) for advanced usage and comp
 @include termeh.define("overlay", "filter", none);
 ```
 
-- __opacity__ *number* - Background opacity of overlays.
-- __filter__ *string* - Backdrop filter for overlays.
+- `opacity`{m} *number*{t} - Background opacity of overlays.
+- `filter`{m} *string*{t} - Backdrop filter for overlays.
 
 ## Containers
 
@@ -146,9 +162,9 @@ Maximum container widths at each breakpoint.
 @include termeh.define("container", "ultrawide", 1500px);
 ```
 
-- __desktop__ *length* - Maximum width on desktop.
-- __widescreen__ *length* - Maximum width on widescreen displays.
-- __ultrawide__ *length* - Maximum width on ultrawide displays.
+- `desktop`{m} *length*{t} - Maximum width on desktop.
+- `widescreen`{m} *length*{t} - Maximum width on widescreen displays.
+- `ultrawide`{m} *length*{t} - Maximum width on ultrawide displays.
 
 ## Gallery
 
@@ -160,9 +176,9 @@ Settings for image galleries and similar grid layouts.
 @include termeh.define("gallery", "height-mobile", 100px);
 ```
 
-- __height__ *length* - Default row height.
-- __height-tablet__ *length* - Row height on tablets.
-- __height-mobile__ *length* - Row height on mobile devices.
+- `height`{m} *length*{t} - Default row height.
+- `height-tablet`{m} *length*{t} - Row height on tablets.
+- `height-mobile`{m} *length*{t} - Row height on mobile devices.
 
 ## Grid
 
@@ -172,7 +188,7 @@ Settings for grid layouts, including column units.
 @include termeh.define("grid", "units", (5 12));
 ```
 
-- __units__ *list\<number\>* - Column units for the grid layout.
+- `units`{m} *list\<number\>*{t} - Column units for the grid layout.
 
 ## Inputs
 
@@ -188,13 +204,13 @@ Shared settings for form inputs, checkboxes, and related elements.
 @include termeh.define("input", "disabled-opacity", 0.45);
 ```
 
-- __height__ *length* - Height of input fields.
-- __checkbox__ *length* - Size of checkboxes and radio buttons.
-- __legend-size__ *length* - Font size of fieldset legends.
-- __legend-weight__ *number* - Font weight of fieldset legends.
-- __placeholder-size__ *length* - Font size of placeholder text.
-- __placeholder-weight__ *number* - Font weight of placeholder text.
-- __disabled-opacity__ *number* - Opacity of disabled inputs.
+- `height`{m} *length*{t} - Height of input fields.
+- `checkbox`{m} *length*{t} - Size of checkboxes and radio buttons.
+- `legend-size`{m} *length*{t} - Font size of fieldset legends.
+- `legend-weight`{m} *number*{t} - Font weight of fieldset legends.
+- `placeholder-size`{m} *length*{t} - Font size of placeholder text.
+- `placeholder-weight`{m} *number*{t} - Font weight of placeholder text.
+- `disabled-opacity`{m} *number*{t} - Opacity of disabled inputs.
 
 ## Components
 
@@ -216,19 +232,19 @@ Shared settings for buttons, links, badges, and similar components.
 @include termeh.define("component", "skeleton-ratios", ((4 3), (16 9)));
 ```
 
-- __weight__ *number* - Font weight.
-- __height__ *length* - Height.
-- __v-padding__ *length* - Vertical padding.
-- __h-padding__ *length* - Horizontal padding.
-- __meta-size__ *length* - Size of meta-like text (meta, tag, action, breadcrumb, ...).
-- __meta-weight__ *number* - Weight of meta-like text (meta, tag, action, breadcrumb, ...).
-- __light-opacity__ *number* - Opacity of tags.
-- __action-opacity__ *number* - Opacity of actions.
-- __button-opacity__ *number* - Opacity of buttons.
-- __skeleton-opacity__ *number* - Opacity of skeleton placeholders.
-- __outline-opacity__ *number* - Opacity of focused outlines.
-- __disabled-opacity__ *number* - Opacity of disabled components.
-- __skeleton-ratios__ *list\<tuple\>* - Aspect ratios of skeleton blocks, each defined as a tuple of width and height.
+- `weight`{m} *number*{t} - Font weight.
+- `height`{m} *length*{t} - Height.
+- `v-padding`{m} *length*{t} - Vertical padding.
+- `h-padding`{m} *length*{t} - Horizontal padding.
+- `meta-size`{m} *length*{t} - Size of meta-like text (meta, tag, action, breadcrumb, ...).
+- `meta-weight`{m} *number*{t} - Weight of meta-like text (meta, tag, action, breadcrumb, ...).
+- `light-opacity`{m} *number*{t} - Opacity of tags.
+- `action-opacity`{m} *number*{t} - Opacity of actions.
+- `button-opacity`{m} *number*{t} - Opacity of buttons.
+- `skeleton-opacity`{m} *number*{t} - Opacity of skeleton placeholders.
+- `outline-opacity`{m} *number*{t} - Opacity of focused outlines.
+- `disabled-opacity`{m} *number*{t} - Opacity of disabled components.
+- `skeleton-ratios`{m} *list\<tuple\>*{t} - Aspect ratios of skeleton blocks, each defined as a tuple of width and height.
 
 ## Boxes
 
@@ -255,9 +271,9 @@ Defaults for cards, modals, and other box-like components.
 );
 ```
 
-- __opacity__ *number* - Background opacity of boxes.
-- __backdrop-filter__ *string* - Backdrop filter of boxes.
-- __overlay-opacity__ *number* - Opacity of box overlays.
-- __overlay-filter__ *string* - Filter of box overlays.
-- __shadow__ *list* - Box-Shadow of boxes.
-- __sizes__ *list\<tuple\>* - Available box sizes, each defined as a tuple of name and size.
+- `opacity`{m} *number*{t} - Background opacity of boxes.
+- `backdrop-filter`{m} *string*{t} - Backdrop filter of boxes.
+- `overlay-opacity`{m} *number*{t} - Opacity of box overlays.
+- `overlay-filter`{m} *string*{t} - Filter of box overlays.
+- `shadow`{m} *list*{t} - Box-Shadow of boxes.
+- `sizes`{m} *list\<tuple\>*{t} - Available box sizes, each defined as a tuple of name and size.
