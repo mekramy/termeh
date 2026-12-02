@@ -17,11 +17,13 @@ import theme from "./theme";
 import Alert from "./elements/alert";
 import Error from "./elements/alert.error";
 import Info from "./elements/alert.info";
+import Module from "./elements/alert.mod";
 import Tip from "./elements/alert.tip";
 import Warn from "./elements/alert.warn";
 
 import Block from "./elements/block";
 import Appendix from "./elements/block.appendix";
+import Dependencies from "./elements/block.dependencies";
 import Signature from "./elements/block.signature";
 
 import { inlineTokens, tableFallbackPlugin } from "./plugins";
@@ -72,12 +74,14 @@ export default defineConfig({
             md.use(container as never, "alert", Alert);
             md.use(container as never, "tip", Tip);
             md.use(container as never, "info", Info);
+            md.use(container as never, "mod", Module);
             md.use(container as never, "warn", Warn);
             md.use(container as never, "error", Error);
 
             md.use(container as never, "block", Block);
             md.use(container as never, "appendix", Appendix);
             md.use(container as never, "signature", Signature);
+            md.use(container as never, "dependencies", Dependencies);
 
             md.use(tableFallbackPlugin);
             md.use(inlineTokens as never, () => highlighter);

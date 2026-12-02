@@ -5,11 +5,11 @@ description: Apply a minimal CSS reset and consistent base styles to a Termeh do
 
 # Reset Module
 
-Termeh provides a __minimal reset__, based on *minireset.css*, that removes default margins, paddings, and list styles. It sets `border-box` sizing, makes images and videos responsive, and styles text, links, rules, quotes, code, tables, and lists from your configured values.
+__Reset__{k} is a minimal stylesheet, based on *minireset.css*, that removes *browser defaults* and applies consistent base styles to the *document* and common HTML elements.
 
 ## Use Reset
 
-The `use-reset()` mixin emits the reset styles for the document and common HTML elements.
+The `use-reset()` mixin applies reset styles to the *document* and *common HTML elements*.
 
 ::: signature
 
@@ -23,69 +23,65 @@ The `use-reset()` mixin emits the reset styles for the document and common HTML 
 
 :::
 
-::: tip
-This module is registered as `reset` in the Termeh module system.
+::: mod
+This module is registered as `reset` in the Termeh *module system*.
 :::
 
 ::: warn
-Add this module as a prerequisite in the required modules list of every module you define.
+Add this module as a *prerequisite*{u} in the required modules list of every module you define.
 :::
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- The reset uses the following Termeh global `var()`:
+This module depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `document` | `direction` | Document text direction |
-| `document` | `min-width` | Document minimum width |
-| `gap` | `micro` | Space between list items |
-| `gap` | `macro` | Space between blocks |
-| `padding` | `control` | Padding for blockquote, code, and pre |
-| `radius` | `normal` | Border radius of blockquotes |
-| `line-height` | `normal` | Document line height |
-| `text` | `font-family` | Document font family |
-| `text` | `font-size` | Document font size |
-| `text` | `font-weight` | Document font weight |
-| `text` | `mono-family` | Font family of code and preformatted text |
-| `text` | `mono-size` | Font size of code and preformatted text |
-| `text` | `mono-weight` | Font weight of code and preformatted text |
-| `text` | `small-size` | Font size of `small`, `sub`, and `sup` |
-| `text` | `small-weight` | Font weight of `small`, `sub`, and `sup` |
-| `text` | `strong-weight` | Font weight of `strong`, `b`, and table headers |
-| `text` | `decorated-weight` | Font weight of `u`, `ins`, `s`, and `del` |
+| `document`{a} | `direction`{d} | Document text direction |
+| `document`{a} | `min-width`{d} | Document minimum width |
+| `gap`{a} | `micro`{d} | Space between list items |
+| `gap`{a} | `macro`{d} | Space between blocks |
+| `padding`{a} | `control`{d} | Padding for `<blockquote>`, `<code>`, and `<pre>` |
+| `radius`{a} | `normal`{d} | Border radius of `<blockquote>` |
+| `line-height`{a} | `normal`{d} | Document line height |
+| `text`{a} | `font-family`{d} | Document font family |
+| `text`{a} | `font-size`{d} | Document font size |
+| `text`{a} | `font-weight`{d} | Document font weight |
+| `text`{a} | `mono-family`{d} | Font family of `<code>` |
+| `text`{a} | `mono-size`{d} | Font size of `<code>` |
+| `text`{a} | `mono-weight`{d} | Font weight of `<code>` |
+| `text`{a} | `small-size`{d} | Font size of `<small>`, `<sub>`, and `<sup>` |
+| `text`{a} | `small-weight`{d} | Font weight of `<small>`, `<sub>`, and `<sup>` |
+| `text`{a} | `strong-weight`{d} | Font weight of `<strong>`, `<b>`, and table headers |
+| `text`{a} | `decorated-weight`{d} | Font weight of `<u>`, `<ins>`, `<s>`, and `<del>` |
 
-- The reset uses the following Termeh `color()`:
+This module depends on these `color()` values:
 
 | Palette | Usage |
 | -- | -- |
-| `primary` | Selection background, scrollbar, and checkbox and radio accent color |
+| `primary`{a} | Selection background, scrollbar, and checkbox and radio accent color |
 
-::: error
-Throw error if the *color* is not defined.
-:::
-
-- The reset uses the following Termeh `variant()`:
+This module depends on these `variant()` values:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
-| `primary` | `text` | Link color |
-| `primary` | `foreground` | Selection text color |
-| `base` | `foreground` | Document text color |
-| `base` | `background` | Document background color |
-| `base` | `surface` | Background of blockquotes, code, and preformatted text |
-| `base` | `separator` | Color of horizontal rules and list markers |
+| `primary`{a} | `text`{d} | Link color |
+| `primary`{a} | `foreground`{d} | Selection text color |
+| `base`{a} | `foreground`{d} | Document text color |
+| `base`{a} | `background`{d} | Document background color |
+| `base`{a} | `surface`{d} | Background of blockquotes, code, and preformatted text |
+| `base`{a} | `separator`{d} | Color of horizontal rules and list markers |
 
-- The reset uses the following Termeh `variant-for()`:
+This module depends on these `variant-for()` values:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |
-| `text` | `base` | `small-text` | Text color of `small`, `sub`, and `sup` |
-| `text` | `base` | `strong-text` | Text color of `strong`, `b`, and table headers |
-| `text` | `base` | `decorated-text` | Text color of `u`, `ins`, `s`, and `del` |
+| `text`{a} | `base`{a} | `small-text`{d} | Text color of `<small>`, `<sub>`, and `<sup>` |
+| `text`{a} | `base`{a} | `strong-text`{d} | Text color of `<strong>`, `<b>`, and table headers |
+| `text`{a} | `base`{a} | `decorated-text`{d} | Text color of `<u>`, `<ins>`, `<s>`, and `<del>` |
 
 ::::::

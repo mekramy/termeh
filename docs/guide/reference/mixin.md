@@ -382,9 +382,9 @@ Applies styles when the *document direction* is `ltr`{d}, and also inside elemen
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `value()`{i}:
+This mixin depends on these `value()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -412,9 +412,9 @@ Applies styles when the *document direction* is `rtl`{d}, and also inside elemen
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `value()`{i}:
+This mixin depends on these `value()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -531,9 +531,9 @@ Returns the component control padding as a __padding value pair__.
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `var()`{i}:
+This mixin depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -561,9 +561,9 @@ Returns padding for inline elements: *half of the control's vertical padding* an
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `var()`{i}:
+This mixin depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -593,9 +593,9 @@ Sets a *transition*{u} for the given properties using the theme *easing* and *du
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `var()`{i}:
+This mixin depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -626,9 +626,9 @@ Sets a *transition*{u} using the theme *easing*, *duration* and *delay*.
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `var()`{i}:
+This mixin depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -689,15 +689,15 @@ Styles *selected text*{u} with the *text* and *background* colors of a __defined
 Throw error if `$name` is not a *string*{t} or *not a defined palette*.
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `color()`{i}:
+This mixin depends on these `color()` values:
 
 | Palette | Usage |
 | -- | -- |
 | `$name`{v} | Background color of selection area |
 
-__»__{k} This mixin uses the following Termeh `variant()`{i}:
+This mixin depends on these `variant()` values:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
@@ -728,15 +728,15 @@ Styles the WebKit scrollbar using theme values for *width*, *track* and *thumb*.
 
 :::
 
-:::::: block dependencies
+:::::: dependencies
 
-__»__{k} This mixin uses the following Termeh `var()`{i}:
+This mixin depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
 | `document`{a} | `scroll-width`{d} | width of scroll |
 
-__»__{k} This mixin uses the following Termeh `variant-for()`{i}:
+This mixin depends on these `variant-for()` values:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

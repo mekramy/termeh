@@ -59,6 +59,11 @@
         --cb-accent: var(--ctp-latte-sky);
     }
 
+    &.mod {
+        --cb-border: var(--ctp-latte-lavender);
+        --cb-accent: var(--ctp-latte-lavender);
+    }
+
     &.warn {
         --cb-border: var(--ctp-latte-yellow);
         --cb-accent: var(--ctp-latte-yellow);

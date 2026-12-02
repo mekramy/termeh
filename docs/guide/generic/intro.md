@@ -4,11 +4,11 @@ description: Include the Termeh generic base, image, and table styles in a proje
 
 # Introduction to the Generic Module
 
-Termeh provides the __generic module__, a foundation of base styles for consistent web applications. It includes a *reset*, *theme-based element styles*, *default heading styles*, and *standardized image and table templates*.
+The __generic module__{k} provides base styles for consistent web applications, including a *reset* and styles for *headings*, *images*, and *tables*, along with *image sizes* and *table colors* modifier classes.
 
 ## Use Generic
 
-Include the generic styles with the `use-generic` mixin. Pass *image size* and *table color* names to generate their related modifier classes.
+The `use-generic` mixin emits the generic base styles along with modifier classes for selected *image sizes* and *table colors*.
 
 ::: signature
 
@@ -18,8 +18,8 @@ Include the generic styles with the `use-generic` mixin. Pass *image size* and *
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$image-sizes` | *list\<string\>*, *all*, *null* | Image size names to generate |
-| `$table-colors` | *list\<string\>*, *all*, *null* | Table color names to generate |
+| `$image-sizes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Image sizes to include in modifier classes |
+| `$table-colors`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Table colors to include in modifier classes |
 
 ```scss
 @include termeh.use-generic();
@@ -28,6 +28,6 @@ Include the generic styles with the `use-generic` mixin. Pass *image size* and *
 
 :::
 
-::: tip
-The generic module can also be used __independently__, as explained in the following sections.
+::: mod
+You can also use the generic module __independently__, as explained in the following sections.
 :::

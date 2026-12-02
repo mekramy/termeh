@@ -5,11 +5,11 @@ description: Apply consistent typographic styles to h1 to h6 headings in a Terme
 
 # Heading Module
 
-Termeh styles the `h1` to `h6` elements with *bold text*, a *font size* and *line height* for each level, and a *bottom margin*. Use it to get a clear heading hierarchy driven by your configured sizes.
+__Headings__{k} apply consistent typography to HTML headings from `<h1>`{-} to `<h6>`{-}, creating a clear visual hierarchy through *font size* and *line height*.
 
 ## Use Heading
 
-The `use-heading()` mixin emits the heading styles.
+The `use-heading()` mixin applies the *heading styles*{u}.
 
 ::: signature
 
@@ -23,8 +23,8 @@ The `use-heading()` mixin emits the heading styles.
 
 :::
 
-::: tip
-This module is registered as `base-heading` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `base-heading` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -55,28 +55,28 @@ This module is registered as `base-heading` in the Termeh module system. It requ
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- The heading module uses the following Termeh global `var()`:
+This module depends on these `var()` values:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `macro` | Bottom margin of headings |
-| `line-height` | `large` | Line height of `h1` and `h2` |
-| `line-height` | `medium` | Line height of `h3` and `h4` |
-| `line-height` | `normal` | Line height of `h5` and `h6` |
+| `gap`{a} | `macro`{d} | Bottom margin of headings |
+| `line-height`{a} | `large`{d} | Line height of `<h1>` and `<h2>` |
+| `line-height`{a} | `medium`{d} | Line height of `<h3>` and `<h4>` |
+| `line-height`{a} | `normal`{d} | Line height of `<h5>` and `<h6>` |
 
-- The heading module uses the following Termeh `size()`:
+This module depends on these `size()` values:
 
 | Size | Usage |
 | -- | -- |
-| `massive` | Font size of `h1` |
-| `huge` | Font size of `h2` |
-| `big` | Font size of `h3` |
-| `large` | Font size of `h4` |
-| `medium` | Font size of `h5` |
-| `normal` | Font size of `h6` |
+| `massive`{a} | Font size of `<h1>` |
+| `huge`{a} | Font size of `<h2>` |
+| `big`{a} | Font size of `<h3>` |
+| `large`{a} | Font size of `<h4>` |
+| `medium`{a} | Font size of `<h5>` |
+| `normal`{a} | Font size of `<h6>` |
 
 ::::::

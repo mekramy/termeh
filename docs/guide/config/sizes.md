@@ -34,7 +34,7 @@ The following sizes are defined by default. All of them use the `em`{d} unit, so
 @include termeh.define-size("massive", 3em);
 ```
 
-- `small`{m} - Default *font size* for `<h6>`{-}.
+- `normal`{m} - Default *font size* for `<h6>`{-}.
 - `medium`{m} - Default *font size* for `<h5>`{-}.
 - `large`{m} - Default *font size* for `<h4>`{-}.
 - `big`{m} - Default *font size* for `<h3>`{-}.

@@ -10,7 +10,7 @@
     .custom-block-title {
         display: block;
         position: absolute;
-        top: 1px;
+        top: 0;
         left: -1px;
         line-height: 1;
         padding: 0.5rem 1em;
@@ -21,6 +21,7 @@
 
         font-weight: 500;
         font-size: 0.65rem;
+        text-align: center;
         letter-spacing: 2px;
         text-transform: uppercase;
 
@@ -36,9 +37,38 @@
         border-top-right-radius: inherit;
     }
 
-    strong.is-k {
-        font-size: 1em;
-        font-family: inherit;
-        margin-inline-end: 0.35em;
+    &.dependencies {
+        border-radius: 2px;
+        border-top-left-radius: 0;
+        border-color: var(--vp-c-divider);
+
+        .custom-block-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--vp-c-text-1);
+            text-transform: capitalize;
+            background-color: var(--vp-c-divider);
+        }
+
+        > p:not(.custom-block-title) {
+            line-height: 2em;
+            font-weight: 500;
+            padding-inline-start: 1em;
+            margin-inline-start: calc(-1em - 3px);
+            border-inline-start: 2px solid var(--vp-c-brand-1);
+
+            > code {
+                background: none;
+            }
+
+            &:not(:first-child) {
+                margin-top: 2em;
+            }
+        }
+
+        table {
+            margin: 0;
+        }
     }
 }
