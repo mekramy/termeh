@@ -37,7 +37,7 @@ Customize this module by *overriding* the values below.
 
 :::::: dependencies
 
-This module depends on these `var()` values:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -59,13 +59,13 @@ This module depends on these `var()` values:
 | `text`{a} | `strong-weight`{d} | Font weight of `<strong>`, `<b>`, and table headers |
 | `text`{a} | `decorated-weight`{d} | Font weight of `<u>`, `<ins>`, `<s>`, and `<del>` |
 
-This module depends on these `color()` values:
+This module depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
 | `primary`{a} | Selection background, scrollbar, and checkbox and radio accent color |
 
-This module depends on these `variant()` values:
+This module depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
@@ -76,7 +76,7 @@ This module depends on these `variant()` values:
 | `base`{a} | `surface`{d} | Background of blockquotes, code, and preformatted text |
 | `base`{a} | `separator`{d} | Color of horizontal rules and list markers |
 
-This module depends on these `variant-for()` values:
+This module depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

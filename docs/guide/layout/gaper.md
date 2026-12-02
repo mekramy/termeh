@@ -4,14 +4,11 @@ description: Arrange Termeh layout children in flexible rows or columns with spa
 
 # Gaper Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-> __Responsive__{data-type="responsive" title="This module supports responsive modifiers"}
-
-Termeh provides a __gaper layout__ that places children in a row with space between them and can stack them in a column. It supports `.filler`, `.divider`, and `.gutter` children, alignment, distribution, gap, and responsive modifier classes.
+__Gaper__{k} is a layout class that arranges children in a row or column with consistent spacing, along with *gap* and *responsive* modifier classes.
 
 ## Use Gaper
 
-The `use-gaper` mixin emits the *__gaper class__* and its *gap* and *responsive modifier classes*.
+The `use-gaper` mixin emits the *gaper class*{u} along with modifier classes for *gaps* and *breakpoints*.
 
 ::: signature
 
@@ -21,8 +18,8 @@ The `use-gaper` mixin emits the *__gaper class__* and its *gap* and *responsive 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
-| `$breakpoints` | *list\<string\>*, *"all"*, *null* | Breakpoint names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-gaper();
@@ -30,8 +27,8 @@ The `use-gaper` mixin emits the *__gaper class__* and its *gap* and *responsive 
 
 :::
 
-::: tip
-This module is registered as `gaper` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `gaper` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -66,31 +63,31 @@ This module is registered as `gaper` in the Termeh module system. It requires th
 
 ## Modifiers
 
-Add these modifier classes to the `.gaper` element.
+Add these modifier classes to the `.gaper` element:
 
-- `is-auto`: Applies the layout gap property between children.
-- `is-gapless`: Removes the spacing between children.
-- `is-stacked`: Arranges children in a column.
-- `is-stacked-reverse`: Arranges children in a reversed column.
+- `is-auto`{m}: Applies the gap between children automatically.
+- `is-gapless`{m}: Removes the gap between children.
+- `is-stacked`{m}: Arranges children in a column.
+- `is-stacked-reverse`{m}: Arranges children in a reversed column.
 
 ## Alignment and Justification
 
-Use the following modifier class patterns to set alignment and distribution.
+Use these modifier class patterns to align and distribute children:
 
-- `is-{name}-aligned`: Sets the vertical alignment of children.
-- `is-{name}-justified`: Sets the horizontal distribution of children.
+- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+- `is-{name}-justified`{m}: Sets the horizontal distribution of children.
 
 ::: alert
-Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+Available alignments are `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
 ::: alert
-Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+Available justifications are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ## Gaps
 
-The `$gaps` parameter generates `is-{gap}-gap` modifier classes from the gap names registered in your Termeh configuration. With `is-auto`, the class sets the layout gap; otherwise, it sets the spacing around `.divider` and `.gutter` children.
+For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between children.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -98,7 +95,12 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ## Responsive Modifiers
 
-The `$breakpoints` parameter generates responsive modifier classes for selected breakpoints. Use `is-{breakpoint}-stacked` or `is-{breakpoint}-stacked-reverse` to change the direction, and `is-{breakpoint}-{name}-aligned` or `is-{breakpoint}-{name}-justified` to change alignment or distribution.
+For each breakpoint selected in `$breakpoints`{v}, *responsive modifier classes* are generated for the following modifiers:
+
+- `is-{breakpoint}-stacked`{m}: Stacks children vertically at the specified breakpoint.
+- `is-{breakpoint}-stacked-reverse`{m}: Stacks children vertically in reverse order at the specified breakpoint.
+- `is-{breakpoint}-{name}-aligned`{m}: Sets the vertical alignment of children at the specified breakpoint.
+- `is-{breakpoint}-{name}-justified`{m}: Sets the horizontal distribution of children at the specified breakpoint.
 
 ::: alert
 Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -108,7 +110,7 @@ Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`
 
 ### Filler
 
-Add `.filler` to a child to make it grow and fill the remaining space.
+Add `.filler` to a child to make it fill the remaining space.
 
 ### Divider
 
@@ -116,24 +118,24 @@ Add `.divider` to an empty child to render a separator line.
 
 ### Gutter
 
-Add `.gutter` to an empty child to create spacing without a visible separator. It is only available when `is-auto` is not used.
+Add `.gutter` to an empty child to add spacing without a visible separator. It is unavailable with `is-auto`.
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Gaper module uses the following Termeh global `var()`:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `micro` | Default space between items |
+| `gap`{a} | `micro`{d} | Default space between items |
 
-- Gaper module uses the following Termeh `variant()`:
+This module depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
-| `base` | `separator` | Background color of `.divider` |
+| `base`{a} | `separator`{d} | Background color of divider |
 
 ::::::

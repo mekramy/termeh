@@ -4,13 +4,11 @@ description: Arrange responsive gallery items with configurable gaps and mobile 
 
 # Gallery Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-
-Termeh provides a __responsive gallery layout__ that fills each row with `.item` children. Item height changes with screen size, items can use automatic height, and the gallery can stack its items on mobile screens. Use it to display images or other content with consistent heights and spacing.
+__Gallery__{k} is a responsive layout that arranges content in rows with consistent *item heights* and *spacing*, with options for *mobile stacking*, along with *gap* modifier classes.
 
 ## Use Gallery
 
-The `use-gallery` mixin emits the *__gallery class__* and *gap modifier classes*.
+The `use-gallery` mixin emits the *gallery class*{u} along with *gap modifier classes*.
 
 ::: signature
 
@@ -20,7 +18,7 @@ The `use-gallery` mixin emits the *__gallery class__* and *gap modifier classes*
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-gallery(("small", "medium"));
@@ -28,8 +26,8 @@ The `use-gallery` mixin emits the *__gallery class__* and *gap modifier classes*
 
 :::
 
-::: tip
-This module is registered as `gallery` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `gallery` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -97,14 +95,14 @@ This module is registered as `gallery` in the Termeh module system. It requires 
 
 ## Modifiers
 
-Add these modifier classes to the `.gallery` element.
+Add these modifier classes to the `.gallery` element:
 
-- `is-gapless`: Removes the gap between items.
-- `is-stackable`: Stacks items vertically on mobile screens.
+- `is-gapless`{m}: Removes the gaps between items.
+- `is-stackable`{m}: Stacks items vertically on mobile.
 
 ## Gaps
 
-The `$gaps` parameter generates an `is-{gap}-gap` modifier class for each selected gap.
+For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between gallery items.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -114,27 +112,27 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ### Items
 
-Add `.item` to each direct child to make it part of the gallery. Items fill each row and use responsive heights; nested images and `.thumbnail` elements fill and crop to the item.
+Add `.item` to each direct child to include it in the gallery. Items fill each row and use responsive heights.
 
-- `is-block`: Makes the item full-width with automatic height.
+- `is-block`{m}: Makes the item full-width with an automatic height.
 
 ### Thumbnails
 
-Use an image or a `.thumbnail` element inside an item for media content. It fills the item width and uses `object-fit: cover`.
+Place an image or a `.thumbnail` element inside an item. It fills the item and is cropped with `object-fit: cover`.
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Gallery module uses the following Termeh global `var()`:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `micro` | Default gap between items |
-| `gallery` | `height` | Item height on desktop |
-| `gallery` | `height-tablet` | Item height on tablet |
-| `gallery` | `height-mobile` | Item height on mobile |
+| `gap`{a} | `micro`{d} | Default gap between items |
+| `gallery`{a} | `height`{d} | Item height on desktop |
+| `gallery`{a} | `height-tablet`{d} | Item height on tablet |
+| `gallery`{a} | `height-mobile`{d} | Item height on mobile |
 
 ::::::

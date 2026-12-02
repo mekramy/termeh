@@ -4,14 +4,19 @@ description: Build responsive column layouts with configurable gaps and alignmen
 
 # Grid Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-> __Responsive__{data-type="responsive" title="This module supports responsive modifiers"}
+__Grid__{k} provides a flexible layout built from `.column`{-} and `.break`{-} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
 
-Termeh provides a __flexible grid layout__ with `.column` and `.break` children that wrap across rows. Column width can be set by *unit* or *fitted to content*, and the grid supports alignment, distribution, gap, and responsive modifier classes.
+::: tip Grid Units
+Column width classes are generated from the *grid units* in your Termeh configuration.
+
+By default, the units are `(5, 12)`, which generate classes from `is-1-of-5` to `is-4-of-5` and from `is-1-of-12` to `is-11-of-12`.
+
+Change the configured units to generate the column sizes your project needs.
+:::
 
 ## Use Grid
 
-The `use-grid` mixin emits the *__grid class__* and modifier classes for *gaps* and *responsive layouts*.
+The `use-grid` mixin emits the *grid class*{u} and modifier classes for *gaps* and *breakpoints*.
 
 ::: signature
 
@@ -21,8 +26,8 @@ The `use-grid` mixin emits the *__grid class__* and modifier classes for *gaps* 
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
-| `$breakpoints` | *list\<string\>*, *"all"*, *null* | Breakpoint names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-grid("all", "all");
@@ -30,8 +35,8 @@ The `use-grid` mixin emits the *__grid class__* and modifier classes for *gaps* 
 
 :::
 
-::: tip
-This module is registered as `grid` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `grid` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -88,23 +93,23 @@ This module is registered as `grid` in the Termeh module system. It requires the
 
 ## Modifiers
 
-Add these modifier classes to the `.grid` element.
+Add these modifier classes to the `.grid` element:
 
-- `is-gapless`: Removes spacing between columns.
-- `is-{name}-aligned`: Sets column alignment.
-- `is-{name}-justified`: Sets column distribution.
+- `is-gapless`{m}: Removes the spacing between columns.
+- `is-{name}-aligned`{m}: Sets the column alignment.
+- `is-{name}-justified`{m}: Sets the column distribution.
 
 ::: alert
-Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+Available alignments: `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
 ::: alert
-Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+Available justifications: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ## Gaps
 
-The `$gaps` parameter generates `is-{gap}-gap` modifier classes from the gap names registered in your Termeh configuration. Each class sets the spacing between rows and columns.
+For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between rows and columns.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -112,7 +117,11 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ## Responsive Modifiers
 
-The `$breakpoints` parameter generates responsive alignment, justification, and column width modifier classes for selected breakpoints. Use `is-{breakpoint}-{name}-aligned` and `is-{breakpoint}-{name}-justified` on the grid, or responsive width classes on its columns.
+For each breakpoint selected in `$breakpoints`{v}, *responsive modifier classes* are generated for the following modifiers:
+
+- `is-{breakpoint}-{name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
+- `is-{breakpoint}-{name}-justified`{m}: Sets the column distribution at the specified breakpoint.
+- `is-{breakpoint}-{name}-of-{total}`{m}: Sets the column width fraction at the specified breakpoint.
 
 ::: alert
 Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -122,17 +131,12 @@ Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`
 
 ### Columns
 
-Add `.column` to each grid column. Columns share the available row space by default.
+Add `.column` to each grid column. By default, *columns share the available row space equally*{u}.
 
-- `is-half`: Sets the column width to half.
-- `is-full`: Sets the column width to the full row.
-- `is-fit`: Sizes the column to its content.
-- `is-{n}-of-{total}`: Sets a fraction of the row using a registered grid unit.
-- `is-{breakpoint}-half`, `is-{breakpoint}-full`, `is-{breakpoint}-fit`, and `is-{breakpoint}-{n}-of-{total}`: Apply the corresponding width at a selected breakpoint.
-
-::: tip
-By default, grid units are set to *5* and *12* (`termeh.define("grid", "units", (5, 12))`). This generates classes from `is-1-of-5` through `is-4-of-5`, and from `is-1-of-12` through `is-11-of-12`. Customize Termeh's global configuration with the units you need.
-:::
+- `is-half`{m}: Sets the width to half the row.
+- `is-full`{m}: Sets the width to the full row.
+- `is-fit`{m}: Sizes the column to its content.
+- `is-{n}-of-{total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
 
 ### Break
 
@@ -140,15 +144,20 @@ Add `.break` as a direct child to force the following columns onto a new row.
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Grid module uses the following Termeh global `var()`:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `macro` | Default space between rows and columns |
-| `grid` | `units` | Available column width units |
+| `gap`{a} | `macro`{d} | Default space between rows and columns |
+
+This module depends on these `value()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `grid`{a} | `units`{d} | Available column width units |
 
 ::::::

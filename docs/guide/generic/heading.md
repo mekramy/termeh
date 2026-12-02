@@ -59,7 +59,7 @@ Customize this module by *overriding* the values below.
 
 :::::: dependencies
 
-This module depends on these `var()` values:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -68,7 +68,7 @@ This module depends on these `var()` values:
 | `line-height`{a} | `medium`{d} | Line height of `<h3>` and `<h4>` |
 | `line-height`{a} | `normal`{d} | Line height of `<h5>` and `<h6>` |
 
-This module depends on these `size()` values:
+This module depends on these `size()`:
 
 | Size | Usage |
 | -- | -- |

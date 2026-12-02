@@ -384,7 +384,7 @@ Applies styles when the *document direction* is `ltr`{d}, and also inside elemen
 
 :::::: dependencies
 
-This mixin depends on these `value()` values:
+This mixin depends on these `value()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -414,7 +414,7 @@ Applies styles when the *document direction* is `rtl`{d}, and also inside elemen
 
 :::::: dependencies
 
-This mixin depends on these `value()` values:
+This mixin depends on these `value()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -533,7 +533,7 @@ Returns the component control padding as a __padding value pair__.
 
 :::::: dependencies
 
-This mixin depends on these `var()` values:
+This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -563,7 +563,7 @@ Returns padding for inline elements: *half of the control's vertical padding* an
 
 :::::: dependencies
 
-This mixin depends on these `var()` values:
+This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -595,7 +595,7 @@ Sets a *transition*{u} for the given properties using the theme *easing* and *du
 
 :::::: dependencies
 
-This mixin depends on these `var()` values:
+This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -628,7 +628,7 @@ Sets a *transition*{u} using the theme *easing*, *duration* and *delay*.
 
 :::::: dependencies
 
-This mixin depends on these `var()` values:
+This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -691,13 +691,13 @@ Throw error if `$name` is not a *string*{t} or *not a defined palette*.
 
 :::::: dependencies
 
-This mixin depends on these `color()` values:
+This mixin depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
 | `$name`{v} | Background color of selection area |
 
-This mixin depends on these `variant()` values:
+This mixin depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
@@ -730,13 +730,13 @@ Styles the WebKit scrollbar using theme values for *width*, *track* and *thumb*.
 
 :::::: dependencies
 
-This mixin depends on these `var()` values:
+This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
 | `document`{a} | `scroll-width`{d} | width of scroll |
 
-This mixin depends on these `variant-for()` values:
+This mixin depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

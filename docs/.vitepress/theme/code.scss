@@ -69,17 +69,24 @@
         &.is-m {
             padding: 0;
             user-select: all;
-            font-style: italic;
+            font-weight: 400;
+            font-style: oblique;
+
+            text-decoration: underline;
+            text-decoration-style: dashed;
+            text-underline-offset: 6px;
+            text-decoration-color: var(--vp-c-border);
+
             background: none;
             color: var(--vp-c-brand-1);
-            filter: grayscale(0.35);
 
             &::before,
             &::after {
-                content: '"';
-                opacity: 0.75;
+                content: "'";
+                opacity: 0.65;
                 font-style: normal;
                 color: var(--vp-c-text-3);
+                text-decoration: none;
             }
 
             &::before {

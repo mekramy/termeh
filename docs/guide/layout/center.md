@@ -4,11 +4,11 @@ description: Center child elements with the Termeh center layout class.
 
 # Center Module
 
-Termeh provides a __center layout__ that centers its direct children inside a flex container. It sets `display: flex` on the container and centers each direct child with `margin: auto`, so you can center content horizontally and vertically without writing custom CSS.
+__Center__{k} is a layout class that centers its direct children *horizontally* and *vertically* within a flex container.
 
 ## Use Center
 
-The `use-center` mixin emits the *__center class__*.
+The `use-center()` mixin emits the *center class*{u}.
 
 ```scss
 @mixin use-center() {}
@@ -18,8 +18,8 @@ The `use-center` mixin emits the *__center class__*.
 @include termeh.use-center();
 ```
 
-::: tip
-This module is registered as `center` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `center` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo

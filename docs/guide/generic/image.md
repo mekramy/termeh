@@ -69,7 +69,7 @@ This module is registered as `base-image` in the Termeh *module system* and requ
 
 ## Sizes
 
-For each size selected in `$sizes`{v}, an `is-{size}` *modifier class* is generated to set the image *width*.
+For each size selected in `$sizes`{v}, an `is-{size}`{m} *modifier class* is generated to set the image *width*.
 
 ::: info
 See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
@@ -81,7 +81,7 @@ Customize this module by *overriding* the values below.
 
 :::::: dependencies
 
-This module depends on these `var()` values:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |

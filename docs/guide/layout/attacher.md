@@ -4,11 +4,11 @@ description: Join child elements into a single row with the Termeh attacher layo
 
 # Attacher Module
 
-Termeh provides an __attacher layout__ that joins its children into one connected row. Children lose their *inner border radii* and *margins*, so they appear attached.
+__Attacher__{k} is a layout class that joins its children into a single connected row with options for *alignment* and *justification*, along with a *filler* and a *divider* child.
 
 ## Use Attacher
 
-The `use-attacher` mixin emits the *__attacher class__* and modifier classes for *alignment* and *justification*.
+The `use-attacher` mixin emits the *attacher class*{u} along with modifier classes for *alignment* and *justification*.
 
 ```scss
 @mixin use-attacher() {}
@@ -18,8 +18,8 @@ The `use-attacher` mixin emits the *__attacher class__* and modifier classes for
 @include termeh.use-attacher();
 ```
 
-::: tip
-This module is registered as `attacher` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `attacher` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -52,39 +52,39 @@ This module is registered as `attacher` in the Termeh module system. It requires
 
 ## Modifiers
 
-Add these modifier classes to the `.attacher` element.
+Add these modifier classes to the `.attacher` element:
 
-- `is-{name}-aligned`: Sets the vertical alignment of children.
-- `is-{name}-justified`: Sets the horizontal distribution of children.
+- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+- `is-{name}-justified`{m}: Sets the horizontal justification of children.
 
 ::: alert
-Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+Available alignments are `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
 ::: alert
-Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+Available justifications are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ## Children
 
 ### Filler
 
-Add `.filler` to a child to make it take the remaining space in the row.
+Add `.filler` to a child to make it fill the remaining space in the row.
 
 ### Divider
 
-Add `.divider` to an empty child to render a vertical separator line between children.
+Add `.divider` to an empty child to render a vertical separator between its siblings.
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Attacher module uses the following Termeh `variant()`:
+This module depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
-| `base` | `separator` | Background color of `.divider` |
+| `base`{a} | `separator`{d} | Background color of divider |
 
 ::::::

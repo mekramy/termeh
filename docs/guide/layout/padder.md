@@ -4,13 +4,11 @@ description: Wrap content with padding taken from registered gaps using the Term
 
 # Padder Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-
-Termeh provides a __padder layout__, a block container that applies uniform padding from the registered gaps. Use it to wrap content and switch the padding size with a modifier class.
+__Padder__{k} is a block container layout that wraps content with uniform padding, with options for *gap* modifier classes.
 
 ## Use Padder
 
-The `use-padder` mixin emits the *__padder class__* and a *padding modifier class* for each selected gap.
+The `use-padder` mixin emits the *padder class*{u} along with *padding modifier classes*.
 
 ::: signature
 
@@ -20,7 +18,7 @@ The `use-padder` mixin emits the *__padder class__* and a *padding modifier clas
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-padder(("small", "large"));
@@ -28,8 +26,8 @@ The `use-padder` mixin emits the *__padder class__* and a *padding modifier clas
 
 :::
 
-::: tip
-This module is registered as `padder` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `padder` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -60,7 +58,7 @@ This module is registered as `padder` in the Termeh module system. It requires t
 
 ## Gaps
 
-The `$gaps` parameter generates an `is-{gap}` modifier class for each selected gap, which sets the padding of the `.padder` element to that gap value.
+For each gap selected in `$gaps`{v}, an `is-{gap}`{m} *modifier class* is generated to set the padding of the `.padder`{-} element.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.

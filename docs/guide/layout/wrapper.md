@@ -4,13 +4,11 @@ description: Wrap children into rows with gaps and justification using the Terme
 
 # Wrapper Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-
-Termeh provides a __wrapper layout__ that places children in a row and wraps them onto new rows when they run out of space. It supports a `.filler` child, gap modifier classes, and justification modifier classes.
+__Wrapper__{k} is a layout class that arranges children in a row and wraps them onto new rows when space runs out, with options for *horizontal justification* and *gaps* modifier classes.
 
 ## Use Wrapper
 
-The `use-wrapper` mixin emits the *__wrapper class__* and its *gap* and *justification modifier classes*.
+The `use-wrapper` mixin emits the *wrapper class*{u} along with *gap* and *justification modifier classes*.
 
 ::: signature
 
@@ -20,7 +18,7 @@ The `use-wrapper` mixin emits the *__wrapper class__* and its *gap* and *justifi
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-wrapper(("small", "medium"));
@@ -28,8 +26,8 @@ The `use-wrapper` mixin emits the *__wrapper class__* and its *gap* and *justifi
 
 :::
 
-::: tip
-This module is registered as `wrapper` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `wrapper` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -70,18 +68,18 @@ This module is registered as `wrapper` in the Termeh module system. It requires 
 
 ## Modifiers
 
-Add these modifier classes to the `.wrapper` element.
+Add these modifier classes to the `.wrapper` element:
 
-- `is-gapless`: Removes the spacing between children.
-- `is-{name}-justified`: Sets the horizontal distribution of children.
+- `is-gapless`{m}: Removes the spacing between children.
+- `is-{name}-justified`{m}: Sets the horizontal distribution of children.
 
 ::: alert
-Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+Available justifications are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ## Gaps
 
-The `$gaps` parameter generates `is-{gap}-gap` modifier classes from the gap names registered in your Termeh configuration. Each class sets the spacing between children.
+For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between children.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -91,18 +89,18 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ### Filler
 
-Add `.filler` to a child to make it grow and fill the remaining space in its row.
+Add `.filler` to a child to make it fill the remaining space in its row.
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Wrapper module uses the following Termeh global `var()`:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `micro` | Default space between items |
+| `gap`{a} | `micro`{d} | Default space between items |
 
 ::::::

@@ -28,7 +28,7 @@ The `use-table()` mixin emits the *table styles*{u} along with *color modifier c
 :::
 
 ::: mod
-This module is registered as `base-table` in the Termeh *module system*. It requires the `reset` module *to be included first*.
+This module is registered as `base-table` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -131,7 +131,7 @@ The `<table>` element supports the following modifier classes:
 
 ## Colors
 
-For each color selected in `$colors`{v}, an `is-{color}` *modifier class* is generated.
+For each color selected in `$colors`{v}, an `is-{color}`{m} *modifier class* is generated.
 
 ::: info
 See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
@@ -204,7 +204,7 @@ Customize this module by *overriding* the values below.
 
 :::::: dependencies
 
-This module depends on these `var()` values:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -216,7 +216,7 @@ __»__{k} This module uses the following Termeh `color()`{-}:
 | -- | -- |
 | `primary`{a} | Scrollbar color |
 
-This module depends on these `variant-for()` values:
+This module depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

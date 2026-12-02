@@ -4,14 +4,11 @@ description: Build scrollable rows with scroll snapping, gaps, and responsive al
 
 # Landscape Module
 
-> __Gaps__{data-type="gaps" title="This module supports gap modifiers"}
-> __Responsive__{data-type="responsive" title="This module supports responsive modifiers"}
-
-Termeh provides a __landscape layout__, a scrollable row with scroll snapping. It can be stacked into a vertical scroller, and supports snapping, alignment, distribution, gap, and responsive modifier classes.
+__Landscape__{k} is a layout class that provides a scrollable row with *scroll snapping*, which can also be stacked into a vertical direction, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
 
 ## Use Landscape
 
-The `use-landscape` mixin emits the *__landscape class__* and its *gap* and *responsive modifier classes*.
+The `use-landscape` mixin emits the *landscape class*{u} along with modifier classes for *gaps* and *breakpoints*.
 
 ::: signature
 
@@ -21,8 +18,8 @@ The `use-landscape` mixin emits the *__landscape class__* and its *gap* and *res
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps` | *list\<string\>*, *"all"*, *null* | Gap names to generate modifier classes for |
-| `$breakpoints` | *list\<string\>*, *"all"*, *null* | Breakpoint names to generate modifier classes for |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-landscape(("small", "medium"), "all");
@@ -30,8 +27,8 @@ The `use-landscape` mixin emits the *__landscape class__* and its *gap* and *res
 
 :::
 
-::: tip
-This module is registered as `landscape` in the Termeh module system. It requires the `reset` module to be included first.
+::: mod
+This module is registered as `landscape` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ::: block Demo
@@ -64,32 +61,27 @@ This module is registered as `landscape` in the Termeh module system. It require
 
 ## Modifiers
 
-Add these modifier classes to the `.landscape` element.
+Add these modifier classes to the `.landscape` element:
 
-- `is-gapless`: Removes the spacing between children.
-- `is-stacked`: Arranges children in a vertical scroller.
-- `is-mandatory`: Makes scrolling always stop at a snap point.
-- `is-center-snapped`: Snaps children to the center instead of the start.
-- `is-end-snapped`: Snaps children to the end instead of the start.
-
-## Alignment and Justification
-
-Use the following modifier class patterns to set alignment and distribution.
-
-- `is-{name}-aligned`: Sets the alignment of children across the scroll direction.
-- `is-{name}-justified`: Sets the distribution of children along the scroll direction.
+- `is-gapless`{m}: Removes gaps between children.
+- `is-stacked`{m}: Stacks children in a vertical scroller.
+- `is-mandatory`{m}: Always stops scrolling at a snap point.
+- `is-center-snapped`{m}: Snaps children to the center.
+- `is-end-snapped`{m}: Snaps children to the end.
+- `is-{name}-aligned`{m}: Aligns children across the scroll direction.
+- `is-{name}-justified`{m}: Distributes children along the scroll direction.
 
 ::: alert
-Available aligns are `stretch`, `start`, `end`, `center`, and `baseline`.
+Available alignments are `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
 ::: alert
-Available justifies are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+Available justifications are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ## Gaps
 
-The `$gaps` parameter generates `is-{gap}-gap` modifier classes from the gap names registered in your Termeh configuration. Each class sets the spacing between children.
+For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between children.
 
 ::: info
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -97,7 +89,11 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ## Responsive Modifiers
 
-The `$breakpoints` parameter generates responsive modifier classes for selected breakpoints. Use `is-{breakpoint}-stacked` to stack children at a breakpoint, and `is-{breakpoint}-{name}-aligned` or `is-{breakpoint}-{name}-justified` to change alignment or distribution.
+For each breakpoint selected in `$breakpoints`{v}, *responsive modifier classes* are generated for the following modifiers:
+
+- `is-{breakpoint}-stacked`{m}: Stacks children at the specified breakpoint.
+- `is-{breakpoint}-{name}-aligned`{m}: Aligns children across the scroll direction at the specified breakpoint.
+- `is-{breakpoint}-{name}-justified`{m}: Distributes children along the scroll direction at the specified breakpoint.
 
 ::: alert
 Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -105,24 +101,20 @@ Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`
 
 ## Customization
 
-This module uses the following values. To customize it, change these values in your project configuration.
+Customize this module by *overriding* the values below.
 
-:::::: block dependencies
+:::::: dependencies
 
-- Landscape module uses the following Termeh global `var()`:
+This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
-| `gap` | `micro` | Default space between items |
+| `gap`{a} | `micro`{d} | Default space between items |
 
-- Landscape module uses the following Termeh `color()`:
+This module depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
-| `primary` | Accent color of the scrollbar |
-
-::: error
-Throw error if the *color* is not defined.
-:::
+| `primary`{a} | Accent color of the scrollbar |
 
 ::::::
