@@ -5,9 +5,9 @@ description: Apply a minimal CSS reset and consistent base styles to a Termeh do
 
 # Reset Module
 
-__Reset__{k} is a minimal stylesheet, based on *minireset.css*, that removes *browser defaults* and applies consistent base styles to the *document* and common HTML elements.
+**Reset**{k} is a minimal stylesheet, based on *minireset.css*, that removes *browser defaults* and applies consistent base styles to the *document* and common HTML elements.
 
-## Use Reset
+## Usage
 
 The `use-reset()` mixin applies reset styles to the *document* and *common HTML elements*.
 
@@ -27,7 +27,7 @@ The `use-reset()` mixin applies reset styles to the *document* and *common HTML 
 This module is registered as `reset` in the Termeh *module system*.
 :::
 
-::: warn
+::: tip
 Add this module as a *prerequisite*{u} in the required modules list of every module you define.
 :::
 
@@ -35,9 +35,13 @@ Add this module as a *prerequisite*{u} in the required modules list of every mod
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -59,13 +63,13 @@ This module depends on these `var()`:
 | `text`{a} | `strong-weight`{d} | Font weight of `<strong>`, `<b>`, and table headers |
 | `text`{a} | `decorated-weight`{d} | Font weight of `<u>`, `<ins>`, `<s>`, and `<del>` |
 
-This module depends on these `color()`:
+> This module depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
-| `primary`{a} | Selection background, scrollbar, and checkbox and radio accent color |
+| `primary`{d} | Selection background, scrollbar, and checkbox and radio accent color |
 
-This module depends on these `variant()`:
+> This module depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
@@ -76,7 +80,7 @@ This module depends on these `variant()`:
 | `base`{a} | `surface`{d} | Background of blockquotes, code, and preformatted text |
 | `base`{a} | `separator`{d} | Color of horizontal rules and list markers |
 
-This module depends on these `variant-for()`:
+> This module depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

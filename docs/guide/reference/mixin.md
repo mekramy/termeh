@@ -382,9 +382,9 @@ Applies styles when the *document direction* is `ltr`{d}, and also inside elemen
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `value()`:
+> This mixin depends on these `value()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -412,9 +412,9 @@ Applies styles when the *document direction* is `rtl`{d}, and also inside elemen
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `value()`:
+> This mixin depends on these `value()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -531,9 +531,9 @@ Returns the component control padding as a **padding value pair**.
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `var()`:
+> This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -561,9 +561,9 @@ Returns padding for inline elements: *half of the control's vertical padding* an
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `var()`:
+> This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -593,9 +593,9 @@ Sets a *transition*{u} for the given properties using the theme *easing* and *du
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `var()`:
+> This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -626,9 +626,9 @@ Sets a *transition*{u} using the theme *easing*, *duration* and *delay*.
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `var()`:
+> This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -689,15 +689,15 @@ Styles *selected text*{u} with the *text* and *background* colors of a **defined
 Throw error if `$name` is not a *string*{t} or *not a defined palette*.
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `color()`:
+> This mixin depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
 | `$name`{v} | Background color of selection area |
 
-This mixin depends on these `variant()`:
+> This mixin depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |
@@ -728,15 +728,15 @@ Styles the WebKit scrollbar using theme values for *width*, *track* and *thumb*.
 
 :::
 
-:::::: dependencies
+:::::: block Dependencies
 
-This mixin depends on these `var()`:
+> This mixin depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
 | `document`{a} | `scroll-width`{d} | width of scroll |
 
-This mixin depends on these `variant-for()`:
+> This mixin depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

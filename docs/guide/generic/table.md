@@ -5,33 +5,13 @@ description: Style tables with colors, stripes, hover, sorting, alignment, and e
 
 # Table Module
 
-__Table__{k} applies consistent styling to `<table>`{-} elements with options for *stripes*, *hover highlighting*, *sortable headers*, *text alignment*, and *expandable rows*, along with *color* modifier classes.
+**Table**{k} applies consistent styling to `<table>`{-} elements with options for *stripes*, *hover highlighting*, *sortable headers*, *text alignment*, and *expandable rows*, along with *color* modifier classes.
 
-## Use Table
-
-The `use-table()` mixin emits the *table styles*{u} along with *color modifier classes*.
-
-::: signature
-
-```scss
-@mixin use-table($colors: null) {}
-```
-
-| Parameter | Type | Description |
-| -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Colors to include in modifier classes |
-
-```scss
-@include termeh.use-table(("primary", "error"));
-```
-
+::: tip
+Wrap the table in an element with the `.table-container` class to make it horizontally scrollable when the table overflows.
 :::
 
-::: mod
-This module is registered as `base-table` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview>
@@ -121,50 +101,39 @@ This module is registered as `base-table` in the Termeh *module system* and requ
 
 :::
 
+## Usage
+
+The `use-table()` mixin emits the *table styles*{u} along with *color modifier classes*.
+
+::: signature
+
+```scss
+@mixin use-table($colors: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Colors to include in modifier classes |
+
+```scss
+@include termeh.use-table(("primary", "error"));
+```
+
+:::
+
+::: mod
+This module is registered as `base-table` in the Termeh *module system* and requires the `reset` module *to be included first*.
+:::
+
 ## Modifiers
 
-The `<table>` element supports the following modifier classes:
+The `table`{h} element supports the following modifier classes:
 
 - `is-fullwidth`{m}: Makes the table fill the full width.
 - `is-striped`{m}: Applies a striped background to even rows.
 - `is-hoverable`{m}: Highlights body rows on hover.
 
-## Colors
-
-For each color selected in `$colors`{v}, an `is-{color}`{m} *modifier class* is generated.
-
-::: info
-See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
-:::
-
-:::::: dependencies
-
-Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
-
-| Component | Palette | Variant | Usage |
-| -- | -- | -- | -- |
-| `table`{a} | `$palette`{i} | `foreground`{d} | Text color |
-| `table`{a} | `$palette`{i} | `background`{d} | Row background |
-| `table`{a} | `$palette`{i} | `decorator`{d} | Color of the sort direction marks |
-| `table`{a} | `$palette`{i} | `sorted-text`{d} | Text color of sorted header cells |
-| `table`{a} | `$palette`{i} | `sorted-background`{d} | Background of sorted columns |
-| `table`{a} | `$palette`{i} | `striped-background`{d} | Background of even rows |
-| `table`{a} | `$palette`{i} | `hover-background`{d} | Background of hovered rows |
-| `table`{a} | `$palette`{i} | `row-separator`{d} | Row separator color |
-| `table`{a} | `$palette`{i} | `column-separator`{d} | Column separator color |
-| `table`{a} | `$palette`{i} | `section-separator`{d} | Header and footer separator color |
-
-::::::
-
-## Scrollable Container
-
-Wrap a table in an element with the `table-container` class to enable horizontal scrolling when the table overflows.
-
-## Children
-
-### Header
-
-Header rows go in `<thead>`{-}, using `<tr>`{-} rows and `<th>`{-} cells. The `<th>` element supports the following modifier classes:
+The `th`{h} element supports following modifier classes:
 
 - `is-center-align`{m}: Centers the text.
 - `is-start-align`{m}: Aligns the text to the start.
@@ -178,15 +147,21 @@ Header rows go in `<thead>`{-}, using `<tr>`{-} rows and `<th>`{-} cells. The `<
 - `is-asc`{m}: Marks a sorted column as ascending, with a decorator line on top.
 - `is-desc`{m}: Marks a sorted column as descending, with a decorator line below.
 
-### Body and Footer
+::: warn
+The `th` element should placed inside a `<tr>` row within the `<thead>` section of the table.
+:::
 
-Body rows go in `<tbody>`{-} and footer rows in `<tfoot>`{-}, using `<tr>`{-} rows and `<td>`{-} cells. Add the following modifier classes to a `<tr>` in `<tbody>`{-}.
+The `tr`{h} element supports following modifier classes:
 
 - `is-even`{m}: Applies the striped background to the row.
-- `extra`{m}: Marks a row as extra content that stays hidden until its parent row is expanded. Place an *extra row* __directly after its parent row__; it is shown only when the immediately preceding row has `is-expanded`{d}.
-- `is-expanded`{m}: Shows the `extra` content of the row. *Add it to the parent row, not to the extra row itself*{u}.
+- `extra`{m}: Marks a row as hidden extra content, revealed when its parent row is expanded. Place it **directly after its parent row**.
+- `is-expanded`{m}: Reveals the row's `extra` content. *Add it to the parent row, not the extra row*.
 
-Add the following modifier classes to a `<td>`.
+::: warn
+The `tr` modifier classes are only supported on `<tbody>` rows.
+:::
+
+The `td`{h} element supports following modifier classes:
 
 - `is-center-align`{m}: Centers the text.
 - `is-start-align`{m}: Aligns the text to the start.
@@ -198,25 +173,37 @@ Add the following modifier classes to a `<td>`.
 - `is-multiline`{m}: Allows the text to wrap onto multiple lines.
 - `is-sorted`{m}: Applies the sorted column background.
 
+::: block Color Modifiers
+
+For each color listed in `$colors`{v}, the following modifier class is generated for `table`{h}:
+
+- `is-{color}`{m}: Applies the color modifier class for the specified color.
+
+:::
+
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
 | `text`{a} | `strong-weight`{d} | Font weight of table headers |
 
-__»__{k} This module uses the following Termeh `color()`{-}:
+> This module depends on these `color()`:
 
 | Palette | Usage |
 | -- | -- |
-| `primary`{a} | Scrollbar color |
+| `primary`{d} | Scrollbar color |
 
-This module depends on these `variant-for()`:
+> This module depends on these `variant-for()`:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |
@@ -230,5 +217,20 @@ This module depends on these `variant-for()`:
 | `table`{a} | `base`{a} | `row-separator`{d} | Row separator color |
 | `table`{a} | `base`{a} | `column-separator`{d} | Column separator color |
 | `table`{a} | `base`{a} | `section-separator`{d} | Header and footer separator color |
+
+> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `table`{a} | `$palette`{i} | `foreground`{d} | Text color |
+| `table`{a} | `$palette`{i} | `background`{d} | Row background |
+| `table`{a} | `$palette`{i} | `decorator`{d} | Color of the sort direction marks |
+| `table`{a} | `$palette`{i} | `sorted-text`{d} | Text color of sorted header cells |
+| `table`{a} | `$palette`{i} | `sorted-background`{d} | Background of sorted columns |
+| `table`{a} | `$palette`{i} | `striped-background`{d} | Background of even rows |
+| `table`{a} | `$palette`{i} | `hover-background`{d} | Background of hovered rows |
+| `table`{a} | `$palette`{i} | `row-separator`{d} | Row separator color |
+| `table`{a} | `$palette`{i} | `column-separator`{d} | Column separator color |
+| `table`{a} | `$palette`{i} | `section-separator`{d} | Header and footer separator color |
 
 ::::::

@@ -5,33 +5,9 @@ description: Style images with centering, rounded or circular borders, and size-
 
 # Image Module
 
-__Images__{k} applies consistent styling to `<img>`{-} with options for *horizontal centering* and *rounded* or *circular* corners, along with *size* modifier classes.
+**Images**{k} applies consistent styling to `<img>`{-} with options for *horizontal centering* and *rounded* or *circular* corners, along with *size* modifier classes.
 
-## Use Image
-
-The `use-image()` mixin emits the *image styles*{u} along with *size modifier classes*.
-
-::: signature
-
-```scss
-@mixin use-image($sizes: null) {}
-```
-
-| Parameter | Type | Description |
-| -- | -- | -- |
-| `$sizes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Sizes to include in modifier classes |
-
-```scss
-@include termeh.use-image($sizes: "all");
-```
-
-:::
-
-::: mod
-This module is registered as `base-image` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview>
@@ -61,27 +37,57 @@ This module is registered as `base-image` in the Termeh *module system* and requ
 
 :::
 
+## Usage
+
+The `use-image()` mixin emits the *image styles*{u} along with *size modifier classes*.
+
+::: signature
+
+```scss
+@mixin use-image($sizes: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$sizes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Sizes to include in modifier classes |
+
+```scss
+@include termeh.use-image($sizes: "all");
+```
+
+:::
+
+::: mod
+This module is registered as `base-image` in the Termeh *module system* and requires the `reset` module *to be included first*.
+:::
+
 ## Modifiers
+
+The `img`{h} element supports the following modifier classes:
 
 - `is-centered`{m}: Centers the image horizontally.
 - `is-rounded`{m}: Applies the normal border radius.
 - `is-circular`{m}: Applies the circular border radius.
 
-## Sizes
+:::::: block Size Modifiers
 
-For each size selected in `$sizes`{v}, an `is-{size}`{m} *modifier class* is generated to set the image *width*.
+For each size listed in `$sizes`{v}, the following modifier class is generated:
 
-::: info
-See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
-:::
+- `is-{size}`{m}: Sets the image width for the given size.
+
+::::::
 
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |

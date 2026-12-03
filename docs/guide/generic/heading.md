@@ -5,29 +5,9 @@ description: Apply consistent typographic styles to h1 to h6 headings in a Terme
 
 # Heading Module
 
-__Headings__{k} apply consistent typography to HTML headings from `<h1>`{-} to `<h6>`{-}, creating a clear visual hierarchy through *font size* and *line height*.
+**Headings**{k} apply consistent typography to HTML headings from `<h1>`{-} to `<h6>`{-}, creating a clear visual hierarchy through *font size* and *line height*.
 
-## Use Heading
-
-The `use-heading()` mixin applies the *heading styles*{u}.
-
-::: signature
-
-```scss
-@mixin use-heading() {}
-```
-
-```scss
-@include termeh.use-heading();
-```
-
-:::
-
-::: mod
-This module is registered as `base-heading` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview>
@@ -53,13 +33,37 @@ This module is registered as `base-heading` in the Termeh *module system* and re
 
 :::
 
+## Usage
+
+The `use-heading()` mixin applies the *heading styles*{u}.
+
+::: signature
+
+```scss
+@mixin use-heading() {}
+```
+
+```scss
+@include termeh.use-heading();
+```
+
+:::
+
+::: mod
+This module is registered as `base-heading` in the Termeh *module system* and requires the `reset` module *to be included first*.
+:::
+
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
@@ -68,15 +72,15 @@ This module depends on these `var()`:
 | `line-height`{a} | `medium`{d} | Line height of `<h3>` and `<h4>` |
 | `line-height`{a} | `normal`{d} | Line height of `<h5>` and `<h6>` |
 
-This module depends on these `size()`:
+> This module depends on these `size()`:
 
 | Size | Usage |
 | -- | -- |
-| `massive`{a} | Font size of `<h1>` |
-| `huge`{a} | Font size of `<h2>` |
-| `big`{a} | Font size of `<h3>` |
-| `large`{a} | Font size of `<h4>` |
-| `medium`{a} | Font size of `<h5>` |
-| `normal`{a} | Font size of `<h6>` |
+| `massive`{d} | Font size of `<h1>` |
+| `huge`{d} | Font size of `<h2>` |
+| `big`{d} | Font size of `<h3>` |
+| `large`{d} | Font size of `<h4>` |
+| `medium`{d} | Font size of `<h5>` |
+| `normal`{d} | Font size of `<h6>` |
 
 ::::::

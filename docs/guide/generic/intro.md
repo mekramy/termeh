@@ -2,11 +2,11 @@
 description: Include the Termeh generic base, image, and table styles in a project with the use-generic mixin.
 ---
 
-# Introduction to the Generic Module
+# Generic Modules
 
-The __generic module__{k} provides base styles for consistent web applications, including a *reset* and styles for *headings*, *images*, and *tables*, along with *image sizes* and *table colors* modifier classes.
+The **generic module**{k} provides base styles for consistent web applications, including a *reset*{u} and styles for *headings*{u}, *images*{u}, and *tables*{u}, along with *image sizes* and *table colors* modifier classes.
 
-## Use Generic
+## Usage
 
 The `use-generic` mixin emits the generic base styles along with modifier classes for selected *image sizes* and *table colors*.
 
@@ -29,5 +29,5 @@ The `use-generic` mixin emits the generic base styles along with modifier classe
 :::
 
 ::: mod
-You can also use the generic module __independently__, as explained in the following sections.
+You can also use the generic module **independently**, as explained in the following sections.
 :::
