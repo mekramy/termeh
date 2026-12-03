@@ -23,7 +23,7 @@ import Warn from "./elements/alert.warn";
 
 import Block from "./elements/block";
 import Appendix from "./elements/block.appendix";
-import Dependencies from "./elements/block.dependencies";
+import Demo from "./elements/block.demo";
 import Signature from "./elements/block.signature";
 
 import { inlineTokens, tableFallbackPlugin } from "./plugins";
@@ -81,7 +81,7 @@ export default defineConfig({
             md.use(container as never, "block", Block);
             md.use(container as never, "appendix", Appendix);
             md.use(container as never, "signature", Signature);
-            md.use(container as never, "dependencies", Dependencies);
+            md.use(container as never, "demo", Demo);
 
             md.use(tableFallbackPlugin);
             md.use(inlineTokens as never, () => highlighter);
