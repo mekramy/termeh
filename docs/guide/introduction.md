@@ -5,7 +5,7 @@ description: Introduction to Termeh, a modern, responsive, and modular CSS frame
 
 # What Is Termeh?
 
-Termeh is a __modern__{k}, __responsive__{k}, and __modular__{k} CSS framework for building scalable user interfaces. Written entirely in __Sass__{i} with __no external dependencies__.
+Termeh is a **modern**{k}, **responsive**{k}, and **modular**{k} CSS framework for building scalable user interfaces. Written entirely in **Sass**{i} with **no external dependencies**.
 
 It offers *ready-to-use components*, *responsive design* utilities, *themes*, *palette and color* utilities, *modifier* helpers, and *utility functions* and *mixins*, so teams can build consistent interfaces without writing the same styles again and again.
 
@@ -29,7 +29,7 @@ pnpm add -D termeh
 
 ## Usage
 
-To get started, import Termeh into a __Sass__{k} file, *define your configuration*, *include the components* you need, and *output the CSS variables*.
+To get started, import Termeh into a **Sass**{k} file, *define your configuration*, *include the components* you need, and *output the CSS variables*.
 
 ```scss
 @use "termeh";
@@ -64,26 +64,26 @@ To get started, import Termeh into a __Sass__{k} file, *define your configuratio
 
 Termeh works in three steps:
 
-1. __Define__ your values.
-2. Include the __components__ you need.
-3. Output the __CSS variables__ for each scheme.
+1. **Define** your values.
+2. Include the **components** you need.
+3. Output the **CSS variables** for each scheme.
 
-Components never hard-code *variables*{u}, *colors*{u}, *spacing*{u}, or *sizes*{u}. Instead, they read these values as __CSS variables__{k}. As a result, *switching* to another scheme restyles every component without recompiling or changing your own styles.
+Components never hard-code *variables*{u}, *colors*{u}, *spacing*{u}, or *sizes*{u}. Instead, they read these values as **CSS variables**{k}. As a result, *switching* to another scheme restyles every component without recompiling or changing your own styles.
 
 ### Define Values
 
-Termeh stores your design system in four token groups: *variables*{u}, *palettes*{u}, *gaps*{u}, and *sizes*{u}. Each group has a `define-*` mixin to *set a value* and an `override-*` mixin to *replace it* for a specific __scheme__{i}.
+Termeh stores your design system in four token groups: *variables*{u}, *palettes*{u}, *gaps*{u}, and *sizes*{u}. Each group has a `define-*` mixin to *set a value* and an `override-*` mixin to *replace it* for a specific **scheme**{i}.
 
-A __scheme__ is a named theme, such as `dark`{d}. Values you define belong to the __default scheme__. A scheme only needs to override what is different, and everything else *falls back to the default value*{u}.
+A **scheme** is a named theme, such as `dark`{d}. Values you define belong to the **default scheme**. A scheme only needs to override what is different, and everything else *falls back to the default value*{u}.
 
-__Variables__{k} store *component-specific* values, such as a *font family* or a *border radius*. Each component has its own variables that control its appearance and behavior. *See the documentation of each component for the variables it uses*.
+**Variables**{k} store *component-specific* values, such as a *font family* or a *border radius*. Each component has its own variables that control its appearance and behavior. *See the documentation of each component for the variables it uses*.
 
 ```scss
 @mixin define($component, $property, $value);
 @mixin override($scheme, $component, $property, $value);
 ```
 
-__Palettes__{k} store the *colors* of your theme. Every theme needs a __base palette__{i}, which holds its main color and decides whether the theme is *light* or *dark*. Every other palette (*primary*, *success*, *error* and so on) is used to generate *modifiers*{u} such as `is-primary`{d}.
+**Palettes**{k} store the *colors* of your theme. Every theme needs a **base palette**{i}, which holds its main color and decides whether the theme is *light* or *dark*. Every other palette (*primary*, *success*, *error* and so on) is used to generate *modifiers*{u} such as `is-primary`{d}.
 
 ::: info
 See [Palette Reference](/guide/reference/palette) for more details.
@@ -94,7 +94,7 @@ See [Palette Reference](/guide/reference/palette) for more details.
 @mixin override-palette($scheme, $name, $color);
 ```
 
-Each palette can have __variants__{k}, such as a *hover*{u} or a *surface*{u} shade. Define a variant yourself, or leave it out and let __resolvers__{i} generate it from the palette color. A variant can also be limited to a single component:
+Each palette can have **variants**{k}, such as a *hover*{u} or a *surface*{u} shade. Define a variant yourself, or leave it out and let **resolvers**{i} generate it from the palette color. A variant can also be limited to a single component:
 
 ::: info
 See [Resolvers](/guide/reference/resolver) for more details.
@@ -112,14 +112,14 @@ See [Resolvers](/guide/reference/resolver) for more details.
 );
 ```
 
-__Gaps__{k} store *spacing values* shared by components, such as *padding*, *margin*, and *grid gaps*. Prefer the `em`{d} unit, so spacing scales with the font size of each component.
+**Gaps**{k} store *spacing values* shared by components, such as *padding*, *margin*, and *grid gaps*. Prefer the `em`{d} unit, so spacing scales with the font size of each component.
 
 ```scss
 @mixin define-gap($name, $value);
 @mixin override-gap($scheme, $name, $value);
 ```
 
-__Sizes__{k} store *dimension values* shared by elements, such as *text*, *button*, *avatar*, and *icon*.
+**Sizes**{k} store *dimension values* shared by elements, such as *text*, *button*, *avatar*, and *icon*.
 
 ```scss
 @mixin define-size($name, $value);

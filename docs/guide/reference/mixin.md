@@ -5,15 +5,15 @@ description: API reference for Termeh UI mixins, including spacing, interaction 
 
 # UI Mixins
 
-Termeh provides __UI mixins__{k} for the shared details of interface components, including *resetting controls*, *blocking interaction*, *showing loaders and overlays*, *handling focus and direction*, and *styling scrollbars*.
+Termeh provides **UI mixins**{k} for the shared details of interface components, including *resetting controls*, *blocking interaction*, *showing loaders and overlays*, *handling focus and direction*, and *styling scrollbars*.
 
 Mixins are included inside component rules, so browser-specific declarations are written once and reused everywhere.
 
-Mixins read __theme variables__{k}, allowing components to adapt automatically to the *active scheme*, *direction*, and *transition* settings.
+Mixins read **theme variables**{k}, allowing components to adapt automatically to the *active scheme*, *direction*, and *transition* settings.
 
 ## Reset
 
-Removes the __native appearance__ of an element and resets its *box styles*, *outline*, *margin*, *padding*, *shadow* and *background*. It also makes the element inherit its *font* and *text color*.
+Removes the **native appearance** of an element and resets its *box styles*, *outline*, *margin*, *padding*, *shadow* and *background*. It also makes the element inherit its *font* and *text color*.
 
 ::: signature
 
@@ -32,7 +32,7 @@ Removes the __native appearance__ of an element and resets its *box styles*, *ou
 
 ## Control
 
-Creates a __base style__ for interactive controls. It extends the `reset`, *removes outlines* and *blocks interaction when the control is disabled*.
+Creates a **base style** for interactive controls. It extends the `reset`, *removes outlines* and *blocks interaction when the control is disabled*.
 
 ::: signature
 
@@ -515,7 +515,7 @@ select {
 
 ## Control Padding
 
-Returns the component control padding as a __padding value pair__.
+Returns the component control padding as a **padding value pair**.
 
 ::: signature
 
@@ -665,7 +665,7 @@ Styles an element as *disabled*{u}. It blocks *user selection* and *pointer even
 
 ## Selection
 
-Styles *selected text*{u} with the *text* and *background* colors of a __defined palette color__.
+Styles *selected text*{u} with the *text* and *background* colors of a **defined palette color**.
 
 ::: signature
 

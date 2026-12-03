@@ -4,15 +4,15 @@ description: API reference for Termeh core building blocks, including schemes an
 
 # Overview
 
-Termeh provides the *core building blocks*{u} that every style and component relies on: a __scheme system__{i} for *theming* and a __module registry__{i}.
+Termeh provides the *core building blocks*{u} that every style and component relies on: a **scheme system**{i} for *theming* and a **module registry**{i}.
 
-__Schemes__{i} export the same set of __CSS variables__{k} for the *default theme*{u} or for any *named theme*{u}, such as `dark`{d}. Modules read their values through getters that return `var(--...)`{-} references and register the matching variables automatically.
+**Schemes**{i} export the same set of **CSS variables**{k} for the *default theme*{u} or for any *named theme*{u}, such as `dark`{d}. Modules read their values through getters that return `var(--...)`{-} references and register the matching variables automatically.
 
-__Modules__{i} ensure each piece of CSS is emitted __only once__{k} and that its *dependencies are included first*{u}.
+**Modules**{i} ensure each piece of CSS is emitted **only once**{k} and that its *dependencies are included first*{u}.
 
 ## Variables
 
-Writes the __CSS variables__{k} of a scheme as *custom properties*{u} in the current selector. Without a scheme, it outputs the *default scheme*{u}.
+Writes the **CSS variables**{k} of a scheme as *custom properties*{u} in the current selector. Without a scheme, it outputs the *default scheme*{u}.
 
 Call `variables()` once, *after all Termeh modules are included*, so every registered value is written.
 
@@ -47,7 +47,7 @@ Throw error if `$scheme` is not a *string*{t} or *null*{t}, or is *not a defined
 
 ## Define Module
 
-Registers a CSS-producing module and emits its content *once*{u} at the __root level__{i}. A duplicate registration *warns and outputs nothing*, and *missing requirements*{u} stop the compilation.
+Registers a CSS-producing module and emits its content *once*{u} at the **root level**{i}. A duplicate registration *warns and outputs nothing*, and *missing requirements*{u} stop the compilation.
 
 ::: signature
 

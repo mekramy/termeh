@@ -5,13 +5,13 @@ description: API reference for Termeh UI utilities, including flex alignment, te
 
 # UI Utilities
 
-Termeh provides named __UI utility values__{k} for building consistent *flex layouts*{u} and *typography*{u}.
+Termeh provides named **UI utility values**{k} for building consistent *flex layouts*{u} and *typography*{u}.
 
-Each collection is returned as a __name-to-value map__, so you can loop over it to generate *utility classes*{u} or *modifiers*{u}.need.
+Each collection is returned as a **name-to-value map**, so you can loop over it to generate *utility classes*{u} or *modifiers*{u}.need.
 
 ## Flex Aligns
 
-Returns the available __align-items__{k} values for flex layouts, *optionally filtered by name*.
+Returns the available **align-items**{k} values for flex layouts, *optionally filtered by name*.
 
 ::: alert
 Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
@@ -46,7 +46,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Flex Justifies
 
-Returns the available __justify-content__{k} values for flex layouts, *optionally filtered by name*.
+Returns the available **justify-content**{k} values for flex layouts, *optionally filtered by name*.
 
 ::: alert
 Available values are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
@@ -82,7 +82,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Text Aligns
 
-Returns the available __text alignment__{k} values, *optionally filtered by name*.
+Returns the available **text alignment**{k} values, *optionally filtered by name*.
 
 ::: alert
 Available values are `start`, `end`, `center`, and `justify`.
@@ -117,7 +117,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Weights
 
-Returns a map of __font weight__{k} names and their values, *optionally filtered by name*.
+Returns a map of **font weight**{k} names and their values, *optionally filtered by name*.
 
 ::: alert
 Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
@@ -154,7 +154,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Appendix
 
-For __special use cases__, the following function provides direct access to a *single font weight*.
+For **special use cases**, the following function provides direct access to a *single font weight*.
 
 ### Weight
 

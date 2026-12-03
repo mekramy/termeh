@@ -5,7 +5,7 @@ description: API reference for Termeh responsive styles, including screen breakp
 
 # Responsive Design
 
-Termeh provides a toolkit for __responsive styling__{k}, covering __screen sizes__, __device capabilities__, __user preferences__, and __printing__.
+Termeh provides a toolkit for **responsive styling**{k}, covering **screen sizes**, **device capabilities**, **user preferences**, and **printing**.
 
 Every responsive mixin accepts a `@content`{scss} block, so normal CSS can be written inside it and Termeh adds the appropriate *media query*.
 
@@ -31,7 +31,7 @@ The screen size mixins make styles target *named breakpoints*{u} and the ranges 
 
 ### Mobile
 
-Applies styles on __mobile__ screens.
+Applies styles on **mobile** screens.
 
 ```scss
 @mixin mobile() {}
@@ -39,7 +39,7 @@ Applies styles on __mobile__ screens.
 
 ### Tablet
 
-Applies styles on __tablet screens and wider__.
+Applies styles on **tablet screens and wider**.
 
 ```scss
 @mixin tablet() {}
@@ -47,7 +47,7 @@ Applies styles on __tablet screens and wider__.
 
 ### Tablet Only
 
-Applies styles on __tablet screens only__.
+Applies styles on **tablet screens only**.
 
 ```scss
 @mixin tablet-only() {}
@@ -55,7 +55,7 @@ Applies styles on __tablet screens only__.
 
 ### Until Desktop
 
-Applies styles on screens __narrower than desktop__.
+Applies styles on screens **narrower than desktop**.
 
 ```scss
 @mixin until-desktop() {}
@@ -63,7 +63,7 @@ Applies styles on screens __narrower than desktop__.
 
 ### Desktop
 
-Applies styles on __desktop screens and wider__.
+Applies styles on **desktop screens and wider**.
 
 ```scss
 @mixin desktop() {}
@@ -71,7 +71,7 @@ Applies styles on __desktop screens and wider__.
 
 ### Desktop Only
 
-Applies styles on __desktop screens only__.
+Applies styles on **desktop screens only**.
 
 ```scss
 @mixin desktop-only() {}
@@ -79,7 +79,7 @@ Applies styles on __desktop screens only__.
 
 ### Until Widescreen
 
-Applies styles on screens __narrower than widescreen__.
+Applies styles on screens **narrower than widescreen**.
 
 ```scss
 @mixin until-widescreen() {}
@@ -87,7 +87,7 @@ Applies styles on screens __narrower than widescreen__.
 
 ### Widescreen
 
-Applies styles on __widescreen screens and wider__.
+Applies styles on **widescreen screens and wider**.
 
 ```scss
 @mixin widescreen() {}
@@ -95,7 +95,7 @@ Applies styles on __widescreen screens and wider__.
 
 ### Widescreen Only
 
-Applies styles on __widescreen screens only__.
+Applies styles on **widescreen screens only**.
 
 ```scss
 @mixin widescreen-only() {}
@@ -103,7 +103,7 @@ Applies styles on __widescreen screens only__.
 
 ### Until Ultrawide
 
-Applies styles on screens __narrower than ultrawide__.
+Applies styles on screens **narrower than ultrawide**.
 
 ```scss
 @mixin until-ultrawide() {}
@@ -111,7 +111,7 @@ Applies styles on screens __narrower than ultrawide__.
 
 ### Ultrawide
 
-Applies styles on __ultrawide screens and wider__.
+Applies styles on **ultrawide screens and wider**.
 
 ```scss
 @mixin ultrawide() {}
@@ -123,7 +123,7 @@ Device capability mixins adapt styles to *touch capability*{u}, *screen resoluti
 
 ### Touch
 
-Applies styles on __touch__ devices (*do not support hover*).
+Applies styles on **touch** devices (*do not support hover*).
 
 ```scss
 @mixin touch() {}
@@ -131,7 +131,7 @@ Applies styles on __touch__ devices (*do not support hover*).
 
 ### Non Touch
 
-Applies styles on __non-touch__ devices (*support hover*).
+Applies styles on **non-touch** devices (*support hover*).
 
 ```scss
 @mixin non-touch() {}
@@ -139,7 +139,7 @@ Applies styles on __non-touch__ devices (*support hover*).
 
 ### Retina
 
-Applies styles on __high-resolution__ screens with a resolution of at least `2dppx`{d}.
+Applies styles on **high-resolution** screens with a resolution of at least `2dppx`{d}.
 
 ```scss
 @mixin retina() {}
@@ -147,7 +147,7 @@ Applies styles on __high-resolution__ screens with a resolution of at least `2dp
 
 ### Portrait
 
-Applies styles on screens in __portrait orientation__.
+Applies styles on screens in **portrait orientation**.
 
 ```scss
 @mixin portrait() {}
@@ -155,7 +155,7 @@ Applies styles on screens in __portrait orientation__.
 
 ### Landscape
 
-Applies styles on screens in __landscape orientation__.
+Applies styles on screens in **landscape orientation**.
 
 ```scss
 @mixin landscape() {}
@@ -163,7 +163,7 @@ Applies styles on screens in __landscape orientation__.
 
 ### Pointer Fine
 
-Applies styles on devices with a __fine pointer__, such as a *mouse* or *stylus*.
+Applies styles on devices with a **fine pointer**, such as a *mouse* or *stylus*.
 
 ```scss
 @mixin pointer-fine() {}
@@ -171,7 +171,7 @@ Applies styles on devices with a __fine pointer__, such as a *mouse* or *stylus*
 
 ### Pointer Coarse
 
-Applies styles on devices with a __coarse pointer__, such as *touch*{u}, *where larger targets are useful*.
+Applies styles on devices with a **coarse pointer**, such as *touch*{u}, *where larger targets are useful*.
 
 ```scss
 @mixin pointer-coarse() {}
@@ -183,7 +183,7 @@ User preference mixins respond to the options configured by the *visitor's opera
 
 ### Prefers HDR
 
-Applies styles on displays that support __high dynamic range__ (HDR).
+Applies styles on displays that support **high dynamic range** (HDR).
 
 ```scss
 @mixin prefers-hdr() {}
@@ -191,7 +191,7 @@ Applies styles on displays that support __high dynamic range__ (HDR).
 
 ### Prefers Dark
 
-Applies styles when the user prefers a __dark color scheme__.
+Applies styles when the user prefers a **dark color scheme**.
 
 ```scss
 @mixin prefers-dark() {}
@@ -199,7 +199,7 @@ Applies styles when the user prefers a __dark color scheme__.
 
 ### Prefers Light
 
-Applies styles when the user prefers a __light color scheme__.
+Applies styles when the user prefers a **light color scheme**.
 
 ```scss
 @mixin prefers-light() {}
@@ -207,7 +207,7 @@ Applies styles when the user prefers a __light color scheme__.
 
 ### Prefers Reduced Motion
 
-Applies styles when the user prefers __reduced motion__. Use it to disable animations and transitions.
+Applies styles when the user prefers **reduced motion**. Use it to disable animations and transitions.
 
 ```scss
 @mixin prefers-reduced-motion() {}
@@ -215,7 +215,7 @@ Applies styles when the user prefers __reduced motion__. Use it to disable anima
 
 ### Prefers More Contrast
 
-Applies styles when the user prefers __more contrast__.
+Applies styles when the user prefers **more contrast**.
 
 ```scss
 @mixin prefers-more-contrast() {}
@@ -223,7 +223,7 @@ Applies styles when the user prefers __more contrast__.
 
 ### Prefers Less Contrast
 
-Applies styles when the user prefers __less contrast__.
+Applies styles when the user prefers **less contrast**.
 
 ```scss
 @mixin prefers-less-contrast() {}
@@ -235,7 +235,7 @@ The print mixins allow you to apply styles specifically for *printed documents*{
 
 ### Print
 
-Applies styles when __printing__.
+Applies styles when **printing**.
 
 ```scss
 @mixin print() {}
@@ -243,7 +243,7 @@ Applies styles when __printing__.
 
 ### Not Print
 
-Applies styles when __not printing__. Use it for screen-only elements.
+Applies styles when **not printing**. Use it for screen-only elements.
 
 ```scss
 @mixin not-print() {}
@@ -251,9 +251,9 @@ Applies styles when __not printing__. Use it for screen-only elements.
 
 ## Media Queries
 
-Returns a map of __media query names__ and their __media query strings__{k}, *optionally filtered by name*.
+Returns a map of **media query names** and their **media query strings**{k}, *optionally filtered by name*.
 
-This is useful for generating __responsive modifiers__ for many screen ranges.
+This is useful for generating **responsive modifiers** for many screen ranges.
 
 ::: alert
 Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -318,7 +318,7 @@ Throw error if `$name` is not a *string*{t} or *is not a defined breakpoint*.
 
 Applies styles from a *defined breakpoint and up*{u}.
 
-The content is wrapped in a `min-width` media query for the breakpoint, making this the natural tool for a __mobile-first__{k} workflow.
+The content is wrapped in a `min-width` media query for the breakpoint, making this the natural tool for a **mobile-first**{k} workflow.
 
 ```scss
 @mixin from($device) {}
@@ -352,7 +352,7 @@ Throw error if `$device` is not a *string*{t} or *is not a defined breakpoint*.
 
 ### Breakpoints
 
-Returns a map of __breakpoint names__ and their __widths__{k}. Use it to loop over every defined screen size.
+Returns a map of **breakpoint names** and their **widths**{k}. Use it to loop over every defined screen size.
 
 ```scss
 @function breakpoints() {}

@@ -5,14 +5,14 @@ description: Default color palettes and variants that Termeh registers, how colo
 
 # Default Colors
 
-__Palettes__{k} are the *only source of color*{u} in Termeh. Every color the UI generates, such as *text*, *backgrounds*, *borders*, *hover states*, and modifiers like `is-primary`{d}, is created from a palette.
+**Palettes**{k} are the *only source of color*{u} in Termeh. Every color the UI generates, such as *text*, *backgrounds*, *borders*, *hover states*, and modifiers like `is-primary`{d}, is created from a palette.
 
-Because components never hard-code colors, changing the __scheme__{i} restyles every component that uses it.
+Because components never hard-code colors, changing the **scheme**{i} restyles every component that uses it.
 
-Termeh already defines a default set of *palettes*{u} and a default set of *variants*{u} (such as *hover*, *muted*, or *surface*) for them, so the framework looks consistent out of the box. You can *change* a palette color, *add* new palettes, *fix* a variant to a color you choose, or write your own __resolvers__{i} to change how variants are created.
+Termeh already defines a default set of *palettes*{u} and a default set of *variants*{u} (such as *hover*, *muted*, or *surface*) for them, so the framework looks consistent out of the box. You can *change* a palette color, *add* new palettes, *fix* a variant to a color you choose, or write your own **resolvers**{i} to change how variants are created.
 
 ::: tip
-Define your colors and resolvers __before__ you include any component module, so that components pick up your custom values.
+Define your colors and resolvers **before** you include any component module, so that components pick up your custom values.
 :::
 
 ::: warn Warning
@@ -25,26 +25,26 @@ See [Palette Reference](/guide/reference/palette) for advanced usage and complet
 
 ## How Colors Work
 
-A palette is a named base color, such as *primary*{u} or *error*{u}. The special `base`{d} palette is the main color of the theme: it is usually the *document background*, and it decides whether the theme is *light* or *dark*. All other palettes are __accent colors__.
+A palette is a named base color, such as *primary*{u} or *error*{u}. The special `base`{d} palette is the main color of the theme: it is usually the *document background*, and it decides whether the theme is *light* or *dark*. All other palettes are **accent colors**.
 
 All default variants are derived from the `base`{d} palette. Other palettes are mainly used for *color modifiers*{u}, such as `is-primary`{d}.
 
-A __variant__{k} is a color derived from a palette for a specific purpose, such as *hover*, *light*, or *foreground*. When a component asks for a variant, Termeh finds it in this order:
+A **variant**{k} is a color derived from a palette for a specific purpose, such as *hover*, *light*, or *foreground*. When a component asks for a variant, Termeh finds it in this order:
 
-1. An __explicitly defined__ variant color. If you defined one, it is used and no resolver runs.
-2. A color created by a __resolver__{i}.
-3. The __fallback__ value passed by the component to *getter functions*.
+1. An **explicitly defined** variant color. If you defined one, it is used and no resolver runs.
+2. A color created by a **resolver**{i}.
+3. The **fallback** value passed by the component to *getter functions*.
 
 ::: tip
-A __resolver__ is a function that builds a variant from the *palette color*{u} and the *base color*{u}. If it can build the variant, it returns a `color`; otherwise it returns `null`, and the next resolver is tried. The *first returned color wins*.
+A **resolver** is a function that builds a variant from the *palette color*{u} and the *base color*{u}. If it can build the variant, it returns a `color`; otherwise it returns `null`, and the next resolver is tried. The *first returned color wins*.
 :::
 
 ::: info
-The `palette` function generates shades of a color across __weights__ from *50*{u} to *900*{u}, where *500*{u} is the original color. The built-in resolvers choose different weights for light and dark themes, so variants keep good contrast in both.
+The `palette` function generates shades of a color across **weights** from *50*{u} to *900*{u}, where *500*{u} is the original color. The built-in resolvers choose different weights for light and dark themes, so variants keep good contrast in both.
 :::
 
 ::: warn
-Variants are resolved for a scheme only when that scheme overrides the __base palette__, because the base color decides whether the scheme is light or dark. When you add a scheme, override `base` for it as well.
+Variants are resolved for a scheme only when that scheme overrides the **base palette**, because the base color decides whether the scheme is light or dark. When you add a scheme, override `base` for it as well.
 :::
 
 ## Default Palettes
@@ -72,7 +72,7 @@ Use `define-palette` to *change* the color of a default palette or *add* a new p
 @include termeh.define-palette("success", #4caf50);
 ```
 
-Use `override-palette` to change a color only for a __specific scheme__. *Remember to override `base` for the scheme, so its variants are resolved*.
+Use `override-palette` to change a color only for a **specific scheme**. *Remember to override `base` for the scheme, so its variants are resolved*.
 
 ```scss
 @include termeh.override-palette("dark", "base", #0d1b2a);
@@ -136,7 +136,7 @@ All of them are registered with `fallback-resolver`, so a resolver you add with 
 
 ### Base Resolver
 
-This is a __general resolver__{k} for the `base`{d} palette. It *ignores all other palettes*.
+This is a **general resolver**{k} for the `base`{d} palette. It *ignores all other palettes*.
 
 ```scss
 @function base-resolver(
@@ -179,7 +179,7 @@ This is a __general resolver__{k} for the `base`{d} palette. It *ignores all oth
 
 ### Palette Resolver
 
-This is a __general resolver__{k} for the `non-base`{d} palettes. Light and dark themes *use different color weights*.
+This is a **general resolver**{k} for the `non-base`{d} palettes. Light and dark themes *use different color weights*.
 
 ```scss
 @function palette-resolver(

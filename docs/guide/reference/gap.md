@@ -5,12 +5,12 @@ description: API reference for Termeh gaps, including defining named spacing val
 
 # Spacing
 
-Termeh provides named __gap values__{k} for consistent spacing in components, such as *padding* and *space between elements*.
+Termeh provides named **gap values**{k} for consistent spacing in components, such as *padding* and *space between elements*.
 
-A gap is registered *once*{u} and read back as a __CSS variable__{k}, so one value can change per theme without touching your styles.
+A gap is registered *once*{u} and read back as a **CSS variable**{k}, so one value can change per theme without touching your styles.
 
 ::: tip
-Register gaps in the `em` unit. Because `em` is relative to the current font size, a gap scales with each element, so spacing stays __balanced__ next to both *small* and *large* sizes.
+Register gaps in the `em` unit. Because `em` is relative to the current font size, a gap scales with each element, so spacing stays **balanced** next to both *small* and *large* sizes.
 :::
 
 ::: info
@@ -46,7 +46,7 @@ Throw error if `$name` is not a *string*{t} or `$gap` is not a *number*{t}.
 
 ## Override Gap
 
-*Sets* or *replaces* the value of a *defined gap*{u} for a __specific scheme__.
+*Sets* or *replaces* the value of a *defined gap*{u} for a **specific scheme**.
 
 ::: signature
 
@@ -73,9 +73,9 @@ Throw error if `$scheme` or `$name` is not a *string*{t}, `$gap` is not a *numbe
 
 ## Gap
 
-Returns the __CSS variable__{k} of a defined gap.
+Returns the **CSS variable**{k} of a defined gap.
 
-It also registers *default value*{u} and all *scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles, so the gap follows the active scheme.
+It also registers *default value*{u} and all *scheme overrides*{u} in the **scheme system**. Use this **getter**{k} in component styles, so the gap follows the active scheme.
 
 ::: signature
 
@@ -102,9 +102,9 @@ Throw error if `$name` is not a *string*{t} or *is not a defined gap*.
 
 ## Gaps
 
-Returns a map of __gap names__ and their __CSS variables__{k}, *optionally filtered by name*.
+Returns a map of **gap names** and their **CSS variables**{k}, *optionally filtered by name*.
 
-It registers each returned *gap*{u} and its *scheme overrides*{u} in the __scheme system__, which makes it a good fit for generating __gap modifiers__ such as `is-small-gap`{d} or `is-large-gap`{d} .
+It registers each returned *gap*{u} and its *scheme overrides*{u} in the **scheme system**, which makes it a good fit for generating **gap modifiers** such as `is-small-gap`{d} or `is-large-gap`{d} .
 
 ::: signature
 
@@ -137,7 +137,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Appendix
 
-For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__. *Use them when Sass needs the actual gap value for calculations*.
+For **special use cases**, the following functions return the *raw values*{u} **without**{i} registering anything in the **scheme system**. *Use them when Sass needs the actual gap value for calculations*.
 
 ### Gap Value
 
@@ -157,7 +157,7 @@ Throw error if `$name` is not a *string*{t} or *is not a defined gap*.
 
 ### Scheme Gap
 
-Returns a gap's *overridden value* for a __specific scheme__, or `null`{d} if the scheme does not override it.
+Returns a gap's *overridden value* for a **specific scheme**, or `null`{d} if the scheme does not override it.
 
 ```scss
 @function scheme-gap($scheme, $name) {}

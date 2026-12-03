@@ -5,7 +5,7 @@ description: API reference for Termeh variables, including defining, overriding 
 
 # Variables
 
-Termeh provides a shared set of __variables__{k} for every component. A variable is registered *once*{u} and read back as a __CSS variable__{k}, so one value can change per theme without touching your styles.
+Termeh provides a shared set of **variables**{k} for every component. A variable is registered *once*{u} and read back as a **CSS variable**{k}, so one value can change per theme without touching your styles.
 
 ::: info
 See [Default Variables](/guide/config/variables) to learn about the variables Termeh registers by default.
@@ -40,7 +40,7 @@ Throw error if `$component` or `$property` is not a *string*{t}.
 
 ## Override
 
-*Sets* or *replaces* the value of a component property for a __specific scheme__.
+*Sets* or *replaces* the value of a component property for a **specific scheme**.
 
 ::: signature
 
@@ -67,7 +67,7 @@ Throw error if `$scheme`, `$component` or `$property` is not a *string*{t}.
 
 ## Var
 
-Returns the __CSS variable__{k} of a component property, or a *fallback*{u} when *no value is registered* or the *value is falsy*. It also registers the *default value*{u} and *all scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles so that the value follows the active scheme.
+Returns the **CSS variable**{k} of a component property, or a *fallback*{u} when *no value is registered* or the *value is falsy*. It also registers the *default value*{u} and *all scheme overrides*{u} in the **scheme system**. Use this **getter**{k} in component styles so that the value follows the active scheme.
 
 ::: signature
 
@@ -98,7 +98,7 @@ Throw error if `$component` or `$property` is not a *string*{t}.
 
 ## Appendix
 
-For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__.
+For **special use cases**, the following functions return the *raw values*{u} **without**{i} registering anything in the **scheme system**.
 
 ### Value
 

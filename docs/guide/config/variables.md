@@ -4,9 +4,9 @@ description: Default variables that Termeh registers for layout, typography and 
 
 # Default Variables
 
-__Variables__{k} are the *general-purpose values*{u} that control how Termeh looks and behaves. Any value used in the UI, such as *text settings*, *border radius*, *transitions*, *container widths*, and *component options*, is read from a variable.
+**Variables**{k} are the *general-purpose values*{u} that control how Termeh looks and behaves. Any value used in the UI, such as *text settings*, *border radius*, *transitions*, *container widths*, and *component options*, is read from a variable.
 
-Because components never hard-code these values, changing the __scheme__{i} restyles every component that uses it.
+Because components never hard-code these values, changing the **scheme**{i} restyles every component that uses it.
 
 Termeh already defines a default value for every variable, so the framework looks consistent out of the box. You can *change*{u} any of these values to match your design.
 
@@ -15,7 +15,7 @@ When a variable is set to `null`{d} or not defined, Termeh ignores it and uses t
 The sections below list each group of variables with its default values and what each one does.
 
 ::: tip
-Define your variables __before__ you include any component module, so that components pick up your custom values.
+Define your variables **before** you include any component module, so that components pick up your custom values.
 :::
 
 ::: info
@@ -30,7 +30,7 @@ Use `define` to change a variable's value.
 @include termeh.define("document", "direction", rtl);
 ```
 
-Use or `override` to change it for a __specific scheme__.
+Use or `override` to change it for a **specific scheme**.
 
 ```scss
 @include termeh.override("global", "document", "direction", ltr);

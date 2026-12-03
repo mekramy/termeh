@@ -5,11 +5,11 @@ description: API reference for Termeh utility functions for colors, contrast, ca
 
 # Utility Functions
 
-Termeh provides reusable __utility functions__{k} for *color palettes* and *contrast*, *CSS calculations*, *shadows*, and *Sass value validation*. Use them to keep component styles readable and consistent without repeating calculations.
+Termeh provides reusable **utility functions**{k} for *color palettes* and *contrast*, *CSS calculations*, *shadows*, and *Sass value validation*. Use them to keep component styles readable and consistent without repeating calculations.
 
 ## Palette
 
-Generates a named __palette shade__{k} from a base color. Variant `500`{d} returns the original color.
+Generates a named **palette shade**{k} from a base color. Variant `500`{d} returns the original color.
 
 Variants `50`{d} through `400`{d} mix the base color with a *bright tone*.
 
@@ -34,7 +34,7 @@ Throw error if `$color` is not a *color*{t}, `$variant` is not a *string*{t}, or
 
 ## Luminance
 
-Calculates the __relative luminance__{k} of a color using the __WCAG formula__{i}. The result ranges from `0`{d} for the darkest possible color to `1`{d} for the lightest possible color.
+Calculates the **relative luminance**{k} of a color using the **WCAG formula**{i}. The result ranges from `0`{d} for the darkest possible color to `1`{d} for the lightest possible color.
 
 ```scss
 @function luminance($color) {}
@@ -50,7 +50,7 @@ Throw error if `$color` is not a *color*{t}.
 
 ## Darkest
 
-Returns the __darker__{k} of two colors by comparing their *luminance*{u}.
+Returns the **darker**{k} of two colors by comparing their *luminance*{u}.
 
 ```scss
 @function darkest($color1, $color2) {}
@@ -67,7 +67,7 @@ Throw error if `$color1` or `$color2` is not a *color*{t}.
 
 ## Lightest
 
-Returns the __lighter__{k} of two colors by comparing their *luminance*{u}.
+Returns the **lighter**{k} of two colors by comparing their *luminance*{u}.
 
 ```scss
 @function lightest($color1, $color2) {}
@@ -84,10 +84,10 @@ Throw error if `$color1` or `$color2` is not a *color*{t}.
 
 ## Contrast Ratio
 
-Calculates the __WCAG contrast ratio__{k} between a *background* and *foreground* color. Higher values mean the colors are *easier to distinguish*{u}. The result ranges from `1`{d} to `21`{d}.
+Calculates the **WCAG contrast ratio**{k} between a *background* and *foreground* color. Higher values mean the colors are *easier to distinguish*{u}. The result ranges from `1`{d} to `21`{d}.
 
 ::: tip
-For normal text, __WCAG AA__ recommends a contrast ratio of at least `4.5`.
+For normal text, **WCAG AA** recommends a contrast ratio of at least `4.5`.
 :::
 
 ```scss
@@ -105,7 +105,7 @@ Throw error if `$back` or `$color` is not a *color*{t}.
 
 ## Tone
 
-Checks whether a color is __light__{k} or __dark__{k}. This function returns `light`{d} or `dark`{d} string.
+Checks whether a color is **light**{k} or **dark**{k}. This function returns `light`{d} or `dark`{d} string.
 
 ```scss
 @function tone($color) {}
@@ -121,7 +121,7 @@ Throw error if `$color` is not a *color*{t}.
 
 ## Contrast
 
-Returns the option with the __higher contrast__{k} against the *base color*.
+Returns the option with the **higher contrast**{k} against the *base color*.
 
 ```scss
 @function contrast($base, $color1, $color2) {}
@@ -139,7 +139,7 @@ Throw error if `$base`, `$color1`, or `$color2` is not a *color*{t}.
 
 ## Harmony
 
-Returns the option with the __lower contrast__{k} against the *base color*.
+Returns the option with the **lower contrast**{k} against the *base color*.
 
 ```scss
 @function harmony($base, $color1, $color2) {}
@@ -157,7 +157,7 @@ Throw error if `$base`, `$color1`, or `$color2` is not a *color*{t}.
 
 ## Alpha
 
-Sets a color's __opacity__{k} using *CSS relative color syntax*. It also supports values returned by __palette getters__{k}.
+Sets a color's **opacity**{k} using *CSS relative color syntax*. It also supports values returned by **palette getters**{k}.
 
 ```scss
 @function alpha($value, $opacity) {}
@@ -170,7 +170,7 @@ Sets a color's __opacity__{k} using *CSS relative color syntax*. It also support
 
 ## Mix
 
-__Mixes__{k} two colors using a *weight*. The returned color __keeps__ the alpha channel of `$color`{v}.
+**Mixes**{k} two colors using a *weight*. The returned color **keeps** the alpha channel of `$color`{v}.
 
 ```scss
 @function mix($color, $base, $weight) {}
@@ -188,7 +188,7 @@ Throw error if `$color` or `$base` is not a *color*{d}, or `$weight` is not a *n
 
 ## Iif
 
-Returns one of two values based on a __condition__{k}. This is a compact alternative to an `@if`{scss} block inside a declaration.
+Returns one of two values based on a **condition**{k}. This is a compact alternative to an `@if`{scss} block inside a declaration.
 
 ```scss
 @function iif($condition, $truly, $falsy) {}
@@ -214,7 +214,7 @@ Marks a value with `!important`{scss}, or returns `null`{d} if the value is *fal
 
 ## Negate
 
-__Reverses__{k} the *sign* of a value using CSS `calc()`.
+**Reverses**{k} the *sign* of a value using CSS `calc()`.
 
 ```scss
 @function negate($value) {}
@@ -226,7 +226,7 @@ __Reverses__{k} the *sign* of a value using CSS `calc()`.
 
 ## Half
 
-__Divides__{k} a value *by two* using CSS `calc()`.
+**Divides**{k} a value *by two* using CSS `calc()`.
 
 ```scss
 @function half($value) {}
@@ -238,7 +238,7 @@ __Divides__{k} a value *by two* using CSS `calc()`.
 
 ## Double
 
-__Multiplies__{k} a value *by two* using CSS `calc()`.
+**Multiplies**{k} a value *by two* using CSS `calc()`.
 
 ```scss
 @function double($value) {}
@@ -250,7 +250,7 @@ __Multiplies__{k} a value *by two* using CSS `calc()`.
 
 ## Child Radius
 
-Calculates a child's __border radius__{k} from the *parent's radius* and *padding*. The result keeps nested corners visually concentric.
+Calculates a child's **border radius**{k} from the *parent's radius* and *padding*. The result keeps nested corners visually concentric.
 
 ```scss
 @function child-radius($parent-radius, $padding) {}
@@ -263,7 +263,7 @@ Calculates a child's __border radius__{k} from the *parent's radius* and *paddin
 
 ## Shadow
 
-Creates a __standard box shadow__{k}. The *blur is twice the depth*, and the shadow color has `0.1` opacity.
+Creates a **standard box shadow**{k}. The *blur is twice the depth*, and the shadow color has `0.1` opacity.
 
 ```scss
 @function shadow($x, $y, $depth, $color) {}
@@ -278,7 +278,7 @@ Creates a __standard box shadow__{k}. The *blur is twice the depth*, and the sha
 
 ## Soft Shadow
 
-Creates a __soft box shadow__{k}. The blur is *three times the depth* and the *spread is negative depth*. The shadow color has `0.1` opacity.
+Creates a **soft box shadow**{k}. The blur is *three times the depth* and the *spread is negative depth*. The shadow color has `0.1` opacity.
 
 ```scss
 @function soft-shadow($x, $y, $depth, $color) {}
@@ -293,7 +293,7 @@ Creates a __soft box shadow__{k}. The blur is *three times the depth* and the *s
 
 ## Flat Shadow
 
-Creates a __flat box shadow__{k} with *no offset or blur*. The shadow grows the element by the given size in every direction and works well for outlines and focus rings. The shadow color has `0.1` opacity.
+Creates a **flat box shadow**{k} with *no offset or blur*. The shadow grows the element by the given size in every direction and works well for outlines and focus rings. The shadow color has `0.1` opacity.
 
 ```scss
 @function flat-shadow($size, $color) {}
@@ -308,7 +308,7 @@ Creates a __flat box shadow__{k} with *no offset or blur*. The shadow grows the 
 
 ## Appendix
 
-For __special use cases__, the following helpers *validate values*{u} and perform *type checks*{u}.
+For **special use cases**, the following helpers *validate values*{u} and perform *type checks*{u}.
 
 ### Check Type
 

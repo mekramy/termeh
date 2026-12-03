@@ -5,12 +5,12 @@ description: API reference for Termeh sizes, including defining named size value
 
 # Element Sizes
 
-Termeh provides named __size values__{k} for consistent sizing in components, such as *text*, *headings*, and inline elements like *buttons*, *avatars*, and *icons*.
+Termeh provides named **size values**{k} for consistent sizing in components, such as *text*, *headings*, and inline elements like *buttons*, *avatars*, and *icons*.
 
-A size is registered *once*{u} and read back as a __CSS variable__{k}, so one value can change per theme without touching your styles.
+A size is registered *once*{u} and read back as a **CSS variable**{k}, so one value can change per theme without touching your styles.
 
 ::: tip
-Register sizes in the `em` unit. Because `em` is relative to the parent font size, a size scales with each element, so size stays __balanced__ next to both *small* and *large* sizes.
+Register sizes in the `em` unit. Because `em` is relative to the parent font size, a size scales with each element, so size stays **balanced** next to both *small* and *large* sizes.
 :::
 
 ::: info
@@ -46,7 +46,7 @@ Throw error if `$name` is not a *string*{t} or `$size` is not a *number*{t}.
 
 ## Override Size
 
-*Sets* or *replaces* the value of a *defined size*{u} for a __specific scheme__.
+*Sets* or *replaces* the value of a *defined size*{u} for a **specific scheme**.
 
 ::: signature
 
@@ -73,9 +73,9 @@ Throw error if `$scheme` or `$name` is not a *string*{t}, `$size` is not a *numb
 
 ## Size
 
-Returns the __CSS variable__{k} of a defined size.
+Returns the **CSS variable**{k} of a defined size.
 
-It also registers the *default value*{u} and all *scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles, so the size follows the active scheme.
+It also registers the *default value*{u} and all *scheme overrides*{u} in the **scheme system**. Use this **getter**{k} in component styles, so the size follows the active scheme.
 
 ::: signature
 
@@ -106,9 +106,9 @@ Throw error if `$name` is not a *string*{t} or *is not a defined size*.
 
 ## Sizes
 
-Returns a map of __size names__{k} and their __CSS variables__{k}, *optionally filtered by name*.
+Returns a map of **size names**{k} and their **CSS variables**{k}, *optionally filtered by name*.
 
-It registers each returned *size*{u} and its *scheme overrides*{u} in the __scheme system__, which makes it a good fit for generating __size modifiers__ such as `is-small`{d} or `is-large`{d}.
+It registers each returned *size*{u} and its *scheme overrides*{u} in the **scheme system**, which makes it a good fit for generating **size modifiers** such as `is-small`{d} or `is-large`{d}.
 
 ::: signature
 
@@ -150,7 +150,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Appendix
 
-For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__. *Use them when Sass needs the actual size value for calculations*.
+For **special use cases**, the following functions return the *raw values*{u} **without**{i} registering anything in the **scheme system**. *Use them when Sass needs the actual size value for calculations*.
 
 ### Size Value
 
@@ -170,7 +170,7 @@ Throw error if `$name` is not a *string*{t} or *is not a defined size*.
 
 ### Scheme Size
 
-Returns a size's *overridden value* for a __specific scheme__, or `null`{d} if the scheme does not override it.
+Returns a size's *overridden value* for a **specific scheme**, or `null`{d} if the scheme does not override it.
 
 ```scss
 @function scheme-size($scheme, $name) {}

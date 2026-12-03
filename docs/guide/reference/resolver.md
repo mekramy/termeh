@@ -5,9 +5,9 @@ description: API reference for Termeh resolvers, including how variants are crea
 
 # Resolvers
 
-Termeh does not store every color your UI needs. Instead of asking you to define a *hover*, *light*, or *muted* shade for every palette, it creates them on demand with __resolvers__{i}.
+Termeh does not store every color your UI needs. Instead of asking you to define a *hover*, *light*, or *muted* shade for every palette, it creates them on demand with **resolvers**{i}.
 
-A resolver is a small Sass function that receives a *palette color*{u} and returns the color of a requested variant, so one rule can produce the same variant for __every palette__ and __every scheme__.
+A resolver is a small Sass function that receives a *palette color*{u} and returns the color of a requested variant, so one rule can produce the same variant for **every palette** and **every scheme**.
 
 This is what keeps a theme short. You define a few palettes, and Termeh creates the rest. When you need a different look, you do not edit Termeh. You *register your own resolver*, and it takes part in the same process.
 
@@ -23,11 +23,11 @@ Resolvers create a variant for a scheme only when that scheme overrides the `bas
 
 When you read a variant (*for example `termeh.variant("primary", "hover")`{scss}*), Termeh finds its color in this order:
 
-1. The __explicitly defined__ color, if you defined one with `define-variant` or one of its scheme and component versions. It is returned directly and no resolver runs.
-2. A color created by a __resolver__.
-3. The __fallback__ value passed by the component to *getter functions*.
+1. The **explicitly defined** color, if you defined one with `define-variant` or one of its scheme and component versions. It is returned directly and no resolver runs.
+2. A color created by a **resolver**.
+3. The **fallback** value passed by the component to *getter functions*.
 
-Resolvers are only asked about variants that *have no defined color*. This means a fixed color always wins over a rule, and a resolver is the right tool when you want a __rule__ instead of a list of colors.
+Resolvers are only asked about variants that *have no defined color*. This means a fixed color always wins over a rule, and a resolver is the right tool when you want a **rule** instead of a list of colors.
 
 ### Resolver Function
 
@@ -60,7 +60,7 @@ A resolver is a function with exactly *six parameters*{u}. It returns a `color`{
 ```
 
 ::: warn
-__Always__ end a resolver with `@return null;`{scss}. A resolver should only answer for the variants it knows and leave everything else to the others.
+**Always** end a resolver with `@return null;`{scss}. A resolver should only answer for the variants it knows and leave everything else to the others.
 :::
 
 ::: tip
@@ -69,20 +69,20 @@ The `$is-light` and `$base` arguments let one resolver work in both *light* and 
 
 ### General and Component Resolvers
 
-A resolver is registered either for the __general__{k} scope or for a __specific component__{k}.
+A resolver is registered either for the **general**{k} scope or for a **specific component**{k}.
 
-- A __general resolver__{i} is registered without a component name. It is used by the getters that do not take a component: `variant`, `variant-value`, and `scheme-variant`.
-- A __component resolver__{i} is registered with a component name, such as `button`{d} or `table`{d}. It is used only by the `*-for`{a} getters of that component: `variant-for`, `variant-value-for`, and `scheme-variant-for`.
+- A **general resolver**{i} is registered without a component name. It is used by the getters that do not take a component: `variant`, `variant-value`, and `scheme-variant`.
+- A **component resolver**{i} is registered with a component name, such as `button`{d} or `table`{d}. It is used only by the `*-for`{a} getters of that component: `variant-for`, `variant-value-for`, and `scheme-variant-for`.
 
-The two scopes are __separate__. A component never falls back to the general resolvers, and the general getters never see component resolvers. This is why a component resolver can safely use short, local variant names such as `column-separator`{d} without clashing with other components.
+The two scopes are **separate**. A component never falls back to the general resolvers, and the general getters never see component resolvers. This is why a component resolver can safely use short, local variant names such as `column-separator`{d} without clashing with other components.
 
 ### Resolution Order
 
-Resolvers of a scope are tried one by one until one of them returns a color. The __first color returned wins__, and the rest are not called.
+Resolvers of a scope are tried one by one until one of them returns a color. The **first color returned wins**, and the rest are not called.
 
 Resolvers are tried in two groups:
 
-1. Resolvers added with `define-resolver`, starting from the __latest__{k} one.
+1. Resolvers added with `define-resolver`, starting from the **latest**{k} one.
 2. Resolvers added with `fallback-resolver`, in the order they were added.
 
 Call `fallback-resolver` *once* to register a *default resolver*{u}, such as one supplied by Termeh or a custom component. The registered resolver can then run whenever a variant needs resolving. Use `define-resolver` for your own resolvers: they run first, so you can *override those defaults*.
@@ -125,7 +125,7 @@ Call `fallback-resolver` *once* to register a *default resolver*{u}, such as one
 :::
 
 ::: warn
-If your function arguments do not match the expected signature, __sass compiler__ will throw an error on compilation.
+If your function arguments do not match the expected signature, **sass compiler** will throw an error on compilation.
 :::
 
 ::: error
@@ -170,7 +170,7 @@ Call this mixin once to register a *default resolver* for its scope. The resolve
 :::
 
 ::: warn
-If your function arguments do not match the expected signature, __sass compiler__ will throw an error on compilation.
+If your function arguments do not match the expected signature, **sass compiler** will throw an error on compilation.
 :::
 
 ::: error

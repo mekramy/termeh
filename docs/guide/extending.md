@@ -4,10 +4,10 @@ description: Extending Termeh with custom modules and components.
 
 # Extending
 
-You can __extend__{k} Termeh by adding your own __modules__{i} and using its _styles and definitions_{u}, such as _variables_, _palettes_, and _core functions_. Custom components are registered alongside the built-in ones, so _they follow the same theming and color schemes_.
+You can **extend**{k} Termeh by adding your own **modules**{i} and using its _styles and definitions_{u}, such as _variables_, _palettes_, and _core functions_. Custom components are registered alongside the built-in ones, so _they follow the same theming and color schemes_.
 
 ::: info
-For details on the __Termeh API__, see the [API Reference](/guide/reference/overview).
+For details on the **Termeh API**, see the [API Reference](/guide/reference/overview).
 :::
 
 ```scss [pill.scss]

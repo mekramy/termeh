@@ -5,19 +5,19 @@ description: API reference for Termeh palettes, including defining colors and va
 
 # Color Palette
 
-Termeh provides a __palette system__{k} for defining the colors of your theme and reading them back as __CSS variables__{k}. A palette is a named color, such as *primary* or *error*.
+Termeh provides a **palette system**{k} for defining the colors of your theme and reading them back as **CSS variables**{k}. A palette is a named color, such as *primary* or *error*.
 
 The special `base`{d} palette is the *main color of the theme*{u}: it is usually the *document background*, and it decides whether the theme is *light* or *dark*.
 
-Each palette has __variants__{k}, which are colors derived from it for a specific purpose, such as *hover*, *light*, or *foreground*. A variant is found in this order:
+Each palette has **variants**{k}, which are colors derived from it for a specific purpose, such as *hover*, *light*, or *foreground*. A variant is found in this order:
 
-1. An __explicitly defined__ variant color. If you defined one, it is used and no resolver runs.
+1. An **explicitly defined** variant color. If you defined one, it is used and no resolver runs.
 2. A color created by a [resolver](/guide/reference/resolver).
-3. The __fallback__ value passed by the component to *getter functions*.
+3. The **fallback** value passed by the component to *getter functions*.
 
-A __resolver__{i} is a function that builds a variant from the *palette color*{u} and the *base color*{u}. You can __add as many resolvers as you need__, *globally*{u} or for a *single component*{u}, so every project and component can reshape its colors without touching Termeh itself. See [resolvers](/guide/reference/resolver) for the full explanation.
+A **resolver**{i} is a function that builds a variant from the *palette color*{u} and the *base color*{u}. You can **add as many resolvers as you need**, *globally*{u} or for a *single component*{u}, so every project and component can reshape its colors without touching Termeh itself. See [resolvers](/guide/reference/resolver) for the full explanation.
 
-All getters that return a __CSS variable__{k} also register the *base color*{u}, the *variant*{u}, and *every scheme overrides*{u}, so a color changes automatically when the active scheme changes.
+All getters that return a **CSS variable**{k} also register the *base color*{u}, the *variant*{u}, and *every scheme overrides*{u}, so a color changes automatically when the active scheme changes.
 
 ::: info
 See [Default Colors](/guide/config/colors) for the palettes, variants, and resolvers that Termeh registers by default.
@@ -29,7 +29,7 @@ Avoid the default sass color functions. Use `termeh.mix` to blend two colors and
 
 ## General Variants
 
-Termeh creates the following __general variants__{k} out of the box with its *default resolvers*, so you can read them with `variant()` right away. You can replace any of them with `define-variant()` or add new ones with your own __resolver__{i}.
+Termeh creates the following **general variants**{k} out of the box with its *default resolvers*, so you can read them with `variant()` right away. You can replace any of them with `define-variant()` or add new ones with your own **resolver**{i}.
 
 The `base`{d} palette has these variants:
 
@@ -42,7 +42,7 @@ The `base`{d} palette has these variants:
 - `disabled-foreground`{m} - The text color of disabled elements.
 - `disabled-background`{m} - The background color of disabled elements.
 
-Every __other palette__{k} has these variants:
+Every **other palette**{k} has these variants:
   
 - `text`{m} - The text color of the palette on a plain background.
 - `foreground`{m} - The text color used on top of the palette color.
@@ -82,7 +82,7 @@ Throw error if `$name` is not a *string*{t} or `$color` is not a *color*{t}.
 
 ## Override Palette
 
-*Sets* or *replaces* the color of a *defined palette*{u} for a __specific scheme__.
+*Sets* or *replaces* the color of a *defined palette*{u} for a **specific scheme**.
 
 ::: signature
 
@@ -141,7 +141,7 @@ Throw error if `$name` or `$variant` is not a *string*{t}, `$color` is not a *co
 
 ## Override Variant
 
-*Sets a variant color* of a *defined palette*{u} for a __specific scheme__.
+*Sets a variant color* of a *defined palette*{u} for a **specific scheme**.
 
 ::: signature
 
@@ -168,7 +168,7 @@ Throw error if `$scheme`, `$name` or `$variant` is not a *string*{t}, `$color` i
 
 ## Define Component Variant
 
-*Sets a variant color* of a *defined palette*{u} that is used by __specific component__.
+*Sets a variant color* of a *defined palette*{u} that is used by **specific component**.
 
 ::: signature
 
@@ -197,7 +197,7 @@ Throw error if `$component`, `$name` or `$variant` is not a *string*{t}, `$color
 
 ## Override Component Variant
 
-*Sets a variant color* of a *defined palette*{u} for __specific component__ in __specific scheme__.
+*Sets a variant color* of a *defined palette*{u} for **specific component** in **specific scheme**.
 
 ::: signature
 
@@ -229,7 +229,7 @@ Throw error if `$scheme`, `$component`, `$name` or `$variant` is not a *string*{
 
 ## Color
 
-Returns the __CSS variable__{k} of a palette color. It also registers the *palette color*{u} and all *scheme overrides*{u} in the __scheme system__. Use this __getter__{k} in component styles, so the color follows the active scheme.
+Returns the **CSS variable**{k} of a palette color. It also registers the *palette color*{u} and all *scheme overrides*{u} in the **scheme system**. Use this **getter**{k} in component styles, so the color follows the active scheme.
 
 ::: signature
 
@@ -256,7 +256,7 @@ Throw error if `$name` is not a *string*{t} or is *not a defined palette*.
 
 ## Variant
 
-Returns the __CSS variable__{k} of a palette variant. It also registers the *variant*{u} and all *scheme overrides*{u} in the __scheme system__.
+Returns the **CSS variable**{k} of a palette variant. It also registers the *variant*{u} and all *scheme overrides*{u} in the **scheme system**.
 
 A variant that is not defined is *created by the resolvers*{u}, or taken from the *fallback*{u} when they cannot create it.
 
@@ -292,7 +292,7 @@ Throw error if `$name` or `$variant` is not a *string*{t}.
 
 ## Variant For
 
-Returns the __CSS variable__{k} of a palette variant for __specific component__. It uses the variants and resolvers of that component, and registers the *variant*{u} and all *scheme overrides*{u} in the __scheme system__.
+Returns the **CSS variable**{k} of a palette variant for **specific component**. It uses the variants and resolvers of that component, and registers the *variant*{u} and all *scheme overrides*{u} in the **scheme system**.
 
 A variant that is not defined is *created by the resolvers*{u}, or taken from the *fallback*{u} when they cannot create it.
 
@@ -330,9 +330,9 @@ Throw error if `$component`, `$name` or `$variant` is not a *string*{t}.
 
 ## Colors
 
-Returns a map of __palette names__ and their __CSS variables__{k}, *optionally filtered by name*.
+Returns a map of **palette names** and their **CSS variables**{k}, *optionally filtered by name*.
 
-It registers each returned *color*{u} and its *scheme overrides*{u} in the __scheme system__, which makes it a good fit for generating __color modifiers__{k} such as `is-primary`{d} or `is-error`{d}.
+It registers each returned *color*{u} and its *scheme overrides*{u} in the **scheme system**, which makes it a good fit for generating **color modifiers**{k} such as `is-primary`{d} or `is-error`{d}.
 
 ::: signature
 
@@ -373,7 +373,7 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 
 ## Appendix
 
-For __special use cases__, the following functions return the *raw values*{u} __without__{i} registering anything in the __scheme system__. *Use them when Sass needs the actual color for calculations*.
+For **special use cases**, the following functions return the *raw values*{u} **without**{i} registering anything in the **scheme system**. *Use them when Sass needs the actual color for calculations*.
 
 ### Color Value
 
@@ -393,7 +393,7 @@ Throw error if `$name` is not a *string*{t} or is *not a defined palette*.
 
 ### Scheme Color
 
-Returns a palette's *overridden color* for a __specific scheme__, or `null`{d} if the scheme does not override it.
+Returns a palette's *overridden color* for a **specific scheme**, or `null`{d} if the scheme does not override it.
 
 ```scss
 @function scheme-color($scheme, $name) {}
@@ -427,7 +427,7 @@ Throw error if `$name` or `$variant` is not a *string*{t}.
 
 ### Variant Value For
 
-Returns the *raw color* of a variant for __specific component__, or `null`{d} if variant is not defined or cannot be resolved.
+Returns the *raw color* of a variant for **specific component**, or `null`{d} if variant is not defined or cannot be resolved.
 
 ```scss
 @function variant-value-for($component, $name, $variant) {}
@@ -445,7 +445,7 @@ Throw error if `$component`, `$name` or `$variant` is not a *string*{t}.
 
 ### Scheme Variant
 
-Returns a palette's *overridden variant color* for a __specific scheme__, or `null`{d} if the scheme does not override it or cannot be resolved.
+Returns a palette's *overridden variant color* for a **specific scheme**, or `null`{d} if the scheme does not override it or cannot be resolved.
 
 ```scss
 @function scheme-variant($scheme, $name, $variant) {}
@@ -463,7 +463,7 @@ Throw error if `$scheme`, `$name` or `$variant` is not a *string*{t}.
 
 ### Scheme Variant For
 
-Returns the *overridden variant color* for a palette in a __specific scheme__ and __component__, or `null`{d} if the scheme does not override it or cannot be resolved.
+Returns the *overridden variant color* for a palette in a **specific scheme** and **component**, or `null`{d} if the scheme does not override it or cannot be resolved.
 
 ```scss
 @function scheme-variant-for($scheme, $component, $name, $variant) {}

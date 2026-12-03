@@ -2,18 +2,18 @@
 description: Default text size scale that Termeh registers for headings, text helpers and component size modifiers, and how to change it.
 ---
 
-# Default Text Sizes
+# Default Sizes
 
-__Sizes__{k} are the *dimension values*{u} shared by elements and components. They control the *font size*{u} of *headings* and *text helpers*, and the *dimensions*{u} of components such as *buttons*, *tags*, *icons*, and *avatars*. Termeh generates modifiers like `is-small`{d} from them.
+**Sizes**{k} are the *dimension values*{u} shared by elements and components. They control the *font size*{u} of *headings* and *text helpers*, and the *dimensions*{u} of components such as *buttons*, *tags*, *icons*, and *avatars*. Termeh generates modifiers like `is-small`{d} from them.
 
 Using one shared scale keeps element sizes consistent across your whole interface.
 
-Because components never hard-code size values, changing the __scheme__{i} restyles every component that uses it.
+Because components never hard-code size values, changing the **scheme**{i} restyles every component that uses it.
 
 Termeh already defines a default size scale from *small*{u} to *massive*{u}, so you can start without any setup. You can *change* any of these values or *add* your own sizes to match your design.
 
 ::: tip
-Define your sizes __before__ you include any component module, so that components pick up your custom values.
+Define your sizes **before** you include any component module, so that components pick up your custom values.
 :::
 
 ::: info
@@ -50,7 +50,7 @@ Use `define-size` to *change* the value of a default size or *add* a new one.
 @include termeh.define-size("giant", 4em);
 ```
 
-Use `override-size` to *change* a value only for a __specific scheme__.
+Use `override-size` to *change* a value only for a **specific scheme**.
 
 ```scss
 @include termeh.override-size("compact", "normal", 0.9em);
