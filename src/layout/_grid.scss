@@ -13,7 +13,7 @@
 /// @output The `.grid` class and its variation classes
 ///
 /// @require {Variable<Length>} var("gap", "macro") - Default space between rows and columns
-/// @require {Variable<List<Length>>} var("grid", "units") - Grid column units
+/// @require {Variable<List<Length>>} values("grid", "units") - Grid column units
 ///
 /// @require reset
 @mixin use-grid($gaps: null, $breakpoints: null) {

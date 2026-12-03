@@ -17,7 +17,7 @@
 ///
 /// @require {Variable<Length>} var("padding", "container") - Card padding
 ///
-/// @require {List<List<String | Length>>} value("card", "sizes") [value("box", "sizes")] - List of size names and widths
+/// @require {List<List<String Length>>} value("card", "sizes") [value("box", "sizes")] - List of size names and widths
 /// @require {Variable<Number>} var("card", "opacity") [var("box", "opacity")] - Background opacity
 /// @require {Variable<Filter>} var("card", "backdrop-filter") [var("box", "backdrop-filter")] - Backdrop filter
 /// @require {Variable<BoxShadow>} var("card", "shadow") [var("box", "shadow")] - Card shadow
