@@ -9,7 +9,6 @@
     border-radius: 4px;
     border-top-left-radius: 0;
 
-    font-weight: 500;
     color: var(--vp-c-text-1);
     border: 1px solid var(--vp-c-border);
     box-shadow:
@@ -52,13 +51,19 @@
             background: none;
         }
 
-        &:not(:first-child) {
+        &:not(:first-of-type) {
             margin-top: 2em;
         }
     }
 
     > .alert {
         box-shadow: none;
+        margin-inline-end: calc(-1em - 3px);
+        margin-inline-start: calc(-1em - 3px);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
     }
 
     &.demo {

@@ -173,13 +173,17 @@ The `td`{h} element supports following modifier classes:
 - `is-multiline`{m}: Allows the text to wrap onto multiple lines.
 - `is-sorted`{m}: Applies the sorted column background.
 
-::: block Color Modifiers
+:::::: block Color Modifiers
 
-For each color listed in `$colors`{v}, the following modifier class is generated for `table`{h}:
+For each color in the `$colors`{v} parameter, the following modifier class is generated for `table`{h}:
 
 - `is-{color}`{m}: Applies the color modifier class for the specified color.
 
+::: alert
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
 :::
+
+::::::
 
 ## Customization
 
