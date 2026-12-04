@@ -44,7 +44,7 @@
             }
 
             > * {
-                @include core.marged(".help", ".error") {
+                @include core.marged() {
                     margin-bottom: $gap-micro;
                 }
             }

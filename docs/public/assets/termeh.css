@@ -472,11 +472,11 @@ table thead tr th.is-start-align {
 table thead tr th.is-end-align {
   text-align: end;
 }
-table thead tr th.is-right-align {
-  text-align: right;
-}
 table thead tr th.is-left-align {
   text-align: left;
+}
+table thead tr th.is-right-align {
+  text-align: right;
 }
 table thead tr th.is-ellipsis {
   max-width: 1px;
@@ -536,13 +536,13 @@ table tbody tr td.is-end-align,
 table tfoot tr td.is-end-align {
   text-align: end;
 }
-table tbody tr td.is-right-align,
-table tfoot tr td.is-right-align {
-  text-align: right;
-}
 table tbody tr td.is-left-align,
 table tfoot tr td.is-left-align {
   text-align: left;
+}
+table tbody tr td.is-right-align,
+table tfoot tr td.is-right-align {
+  text-align: right;
 }
 table tbody tr td.is-ellipsis,
 table tfoot tr td.is-ellipsis {
@@ -4296,7 +4296,7 @@ label.checkbox:is(:disabled, .is-disabled) input[type=checkbox]::after, :is(:dis
 .field:not(:last-child, .is-marginless) {
   margin-bottom: var(--v-5);
 }
-.field > *:not(:last-child, .is-marginless, .help, .error) {
+.field > *:not(:last-child, .is-marginless) {
   margin-bottom: var(--v-4);
 }
 .field > label,
