@@ -68,7 +68,7 @@ This module is registered as `wrapper` in the Termeh *module system* and require
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the Wrapper:
+You can add these *classes* to the *direct children*{u} of the *wrapper*:
 
 - `filler`{m}: Expands to fill the remaining space in the row.
 

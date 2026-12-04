@@ -61,7 +61,7 @@ This module is registered as `gaper` in the Termeh *module system* and requires 
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the Gaper:
+You can add these *classes* to the *direct children*{u} of the *gaper*:
 
 - `filler`{m}: Expands to fill the remaining space in the row or column.
 - `divider`{m}: Renders a separator between siblings.

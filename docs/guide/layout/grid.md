@@ -93,7 +93,7 @@ This module is registered as `grid` in the Termeh *module system* and requires t
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the Grid:
+You can add these *classes* to the *direct children*{u} of the *grid*:
 
 - `column`{m}: A grid column. By default, columns share the available row space equally.
 - `break`{m}: Forces the following columns onto a new row.

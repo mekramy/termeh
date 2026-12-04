@@ -9,7 +9,7 @@ description: Apply a minimal CSS reset and consistent base styles to a Termeh do
 
 ## Usage
 
-The `use-reset()` mixin applies reset styles to the *document* and *common HTML elements*.
+The `use-reset` mixin applies reset styles to the *document* and *common HTML elements*.
 
 ::: signature
 

@@ -35,7 +35,7 @@ description: Apply consistent typographic styles to h1 to h6 headings in a Terme
 
 ## Usage
 
-The `use-heading()` mixin applies the *heading styles*{u}.
+The `use-heading` mixin applies the *heading styles*{u}.
 
 ::: signature
 

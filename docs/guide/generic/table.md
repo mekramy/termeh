@@ -103,7 +103,7 @@ Wrap the table in an element with the `.table-container` class to make it horizo
 
 ## Usage
 
-The `use-table()` mixin emits the *table styles*{u} along with *color modifier classes*.
+The `use-table` mixin emits the *table styles*{u} along with *color modifier classes*.
 
 ::: signature
 

@@ -39,7 +39,7 @@ description: Style images with centering, rounded or circular borders, and size-
 
 ## Usage
 
-The `use-image()` mixin emits the *image styles*{u} along with *size modifier classes*.
+The `use-image` mixin emits the *image styles*{u} along with *size modifier classes*.
 
 ::: signature
 

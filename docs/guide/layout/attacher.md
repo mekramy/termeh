@@ -52,7 +52,7 @@ This module is registered as `attacher` in the Termeh *module system* and requir
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the Attacher:
+You can add these *classes* to the *direct children*{u} of the *attacher*:
 
 - `.filler`{m}: Expands to fill the remaining space in the row.
 - `.divider`{m}: Renders a vertical separator between siblings.
