@@ -71,7 +71,7 @@ The `img`{h} element supports the following modifier classes:
 
 :::::: block Size Modifiers
 
-For each size in the `$sizes`{v} parameter, the following modifier class is generated for `img`{h}:
+For each size passed to the `$sizes`{v} parameter, the following modifier class is generated for `img`{h}:
 
 - `is-{size}`{m}: Sets the image width for the given size.
 

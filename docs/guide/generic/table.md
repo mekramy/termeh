@@ -175,7 +175,7 @@ The `td`{h} element supports following modifier classes:
 
 :::::: block Color Modifiers
 
-For each color in the `$colors`{v} parameter, the following modifier class is generated for `table`{h}:
+For each color passed to the `$colors`{v} parameter, the following modifier class is generated for `table`{h}:
 
 - `is-{color}`{m}: Applies the color modifier class for the specified color.
 
