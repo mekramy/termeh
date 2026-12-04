@@ -14,32 +14,7 @@ By default, the units are `(5, 12)`, which generate classes from `is-1-of-5` to 
 Change the configured units to generate the column sizes your project needs.
 :::
 
-## Use Grid
-
-The `use-grid` mixin emits the *grid class*{u} and modifier classes for *gaps* and *breakpoints*.
-
-::: signature
-
-```scss
-@mixin use-grid($gaps: null, $breakpoints: null) {}
-```
-
-| Parameter | Type | Description |
-| -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
-| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
-
-```scss
-@include termeh.use-grid("all", "all");
-```
-
-:::
-
-::: mod
-This module is registered as `grid` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview height="5rem">
@@ -91,70 +66,118 @@ This module is registered as `grid` in the Termeh *module system* and requires t
 
 :::
 
-## Modifiers
+## Usage
 
-Add these modifier classes to the `.grid` element:
+The `use-grid` mixin emits the *grid class*{u} and modifier classes for *gaps* and *breakpoints*.
 
-- `is-gapless`{m}: Removes the spacing between columns.
-- `is-{name}-aligned`{m}: Sets the column alignment.
-- `is-{name}-justified`{m}: Sets the column distribution.
+::: signature
 
-::: alert
-Available alignments: `stretch`, `start`, `end`, `center`, and `baseline`.
+```scss
+@mixin use-grid($gaps: null, $breakpoints: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
+
+```scss
+@include termeh.use-grid("all", "all");
+```
+
 :::
 
-::: alert
-Available justifications: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
-:::
-
-## Gaps
-
-For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between rows and columns.
-
-::: info
-See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
-:::
-
-## Responsive Modifiers
-
-For each breakpoint selected in `$breakpoints`{v}, *responsive modifier classes* are generated for the following modifiers:
-
-- `is-{breakpoint}-{name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
-- `is-{breakpoint}-{name}-justified`{m}: Sets the column distribution at the specified breakpoint.
-- `is-{breakpoint}-{name}-of-{total}`{m}: Sets the column width fraction at the specified breakpoint.
-
-::: alert
-Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+::: mod
+This module is registered as `grid` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ## Children
 
-### Columns
+You can add these *classes* to the *direct children*{u} of the Grid:
 
-Add `.column` to each grid column. By default, *columns share the available row space equally*{u}.
+- `column`{m}: A grid column. By default, columns share the available row space equally.
+- `break`{m}: Forces the following columns onto a new row.
+
+## Modifiers
+
+The `.grid`{c} element supports these modifier classes:
+
+- `is-gapless`{m}: Removes the spacing between columns.
+
+The `.column`{c} element supports these modifier classes:
 
 - `is-half`{m}: Sets the width to half the row.
 - `is-full`{m}: Sets the width to the full row.
 - `is-fit`{m}: Sizes the column to its content.
 - `is-{n}-of-{total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
 
-### Break
+:::::: block Alignment Modifiers
 
-Add `.break` as a direct child to force the following columns onto a new row.
+For each available `align-items` option, the following modifier class is generated for `.grid`{c}:
+
+- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+
+::: alert
+Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
+:::
+
+::::::
+
+:::::: block Justification Modifiers
+
+For each available `justify-content` option, the following modifier class is generated for `.grid`{c}:
+
+- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+
+::: alert
+Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+:::
+
+::::::
+
+:::::: block Gap Modifiers
+
+For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.grid`{c}:
+
+- `is-{gap}-gap`{m}: Sets the gap between rows and columns to the specified value.
+
+::: alert
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
+
+:::::: block Responsive Modifiers
+
+For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.grid`{c}:
+
+- `is-{breakpoint}-{name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
+- `is-{breakpoint}-{name}-justified`{m}: Sets the column distribution
+- `is-{breakpoint}-{name}-of-{total}`{m}: Sets the column width fraction at the specified breakpoint.
+
+::: alert
+Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+:::
+
+::::::
 
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that __relies on them__!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
 | `gap`{a} | `macro`{d} | Default space between rows and columns |
 
-This module depends on these `value()`:
+> This module depends on these `value()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |

@@ -4,33 +4,9 @@ description: Arrange responsive gallery items with configurable gaps and mobile 
 
 # Gallery Module
 
-__Gallery__{k} is a responsive layout that arranges content in rows with consistent *item heights* and *spacing*, with options for *mobile stacking*, along with *gap* modifier classes.
+**Gallery**{k} is a responsive layout that arranges content in rows with consistent *item heights* and *spacing*, with options for *mobile stacking*, along with *gap* modifier classes.
 
-## Use Gallery
-
-The `use-gallery` mixin emits the *gallery class*{u} along with *gap modifier classes*.
-
-::: signature
-
-```scss
-@mixin use-gallery($gaps: null) {}
-```
-
-| Parameter | Type | Description |
-| -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
-
-```scss
-@include termeh.use-gallery(("small", "medium"));
-```
-
-:::
-
-::: mod
-This module is registered as `gallery` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview height="2rem">
@@ -93,40 +69,72 @@ This module is registered as `gallery` in the Termeh *module system* and require
 
 :::
 
-## Modifiers
+## Usage
 
-Add these modifier classes to the `.gallery` element:
+The `use-gallery` mixin emits the *gallery class*{u} along with *gap modifier classes*.
 
-- `is-gapless`{m}: Removes the gaps between items.
-- `is-stackable`{m}: Stacks items vertically on mobile.
+::: signature
 
-## Gaps
+```scss
+@mixin use-gallery($gaps: null) {}
+```
 
-For each gap selected in `$gaps`{v}, an `is-{gap}-gap`{m} *modifier class* is generated to set the spacing between gallery items.
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
-::: info
-See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+```scss
+@include termeh.use-gallery(("small", "medium"));
+```
+
+:::
+
+::: mod
+This module is registered as `gallery` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ## Children
 
-### Items
+The gallery supports these direct children:
 
-Add `.item` to each direct child to include it in the gallery. Items fill each row and use responsive heights.
+- `.item`{m}: A single gallery item. It should contain one of the following:
+  - `img`{h}: An image that fills the item.
+  - `.thumbnail`{c}: A thumbnail that fills the item.
+
+## Modifiers
+
+The `.gallery`{c} element supports these modifier classes:
+
+- `is-gapless`{m}: Removes the gaps between items.
+- `is-stackable`{m}: Stacks items vertically on mobile.
+
+The `.item`{c} element supports these modifier classes:
 
 - `is-block`{m}: Makes the item full-width with an automatic height.
 
-### Thumbnails
+:::::: block Gap Modifiers
 
-Place an image or a `.thumbnail` element inside an item. It fills the item and is cropped with `object-fit: cover`.
+For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.gallery`{c}:
+
+- `is-{gap}-gap`{m}: Sets the gap between gallery items to the specified value.
+
+::: alert
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
 
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |

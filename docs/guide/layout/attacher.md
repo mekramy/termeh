@@ -4,25 +4,9 @@ description: Join child elements into a single row with the Termeh attacher layo
 
 # Attacher Module
 
-__Attacher__{k} is a layout class that joins its children into a single connected row with options for *alignment* and *justification*, along with a *filler* and a *divider* child.
+**Attacher**{k} is a layout class that joins its children into a single connected row with options for *alignment* and *justification*, along with a *filler* and a *divider* child.
 
-## Use Attacher
-
-The `use-attacher` mixin emits the *attacher class*{u} along with modifier classes for *alignment* and *justification*.
-
-```scss
-@mixin use-attacher() {}
-```
-
-```scss
-@include termeh.use-attacher();
-```
-
-::: mod
-This module is registered as `attacher` in the Termeh *module system* and requires the `reset` module *to be included first*.
-:::
-
-::: block Demo
+::: demo
 
 <!-- markdownlint-disable MD033 -->
 <Preview height="3rem">
@@ -50,38 +34,68 @@ This module is registered as `attacher` in the Termeh *module system* and requir
 
 :::
 
-## Modifiers
+## Usage
 
-Add these modifier classes to the `.attacher` element:
+The `use-attacher` mixin emits the *attacher class*{u} along with modifier classes for *alignment* and *justification*.
 
-- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
-- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+```scss
+@mixin use-attacher() {}
+```
 
-::: alert
-Available alignments are `stretch`, `start`, `end`, `center`, and `baseline`.
-:::
+```scss
+@include termeh.use-attacher();
+```
 
-::: alert
-Available justifications are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+::: mod
+This module is registered as `attacher` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
 ## Children
 
-### Filler
+You can add these *classes* to the *direct children*{u} of the Attacher:
 
-Add `.filler` to a child to make it fill the remaining space in the row.
+- `.filler`{m}: Expands to fill the remaining space in the row.
+- `.divider`{m}: Renders a vertical separator between siblings.
 
-### Divider
+## Modifiers
 
-Add `.divider` to an empty child to render a vertical separator between its siblings.
+The `.attacher`{c} element supports these modifier classes:
+
+:::::: block Alignment Modifiers
+
+For each available `align-items` option, the following modifier class is generated for `.attacher`{c}:
+
+- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+
+::: alert
+Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
+:::
+
+::::::
+
+:::::: block Justification Modifiers
+
+For each available `justify-content` option, the following modifier class is generated for `.attacher`{c}:
+
+- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+
+::: alert
+Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+:::
+
+::::::
 
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `variant()`:
+:::::: block Dependencies
+
+> This module depends on these `variant()`:
 
 | Palette | Variant | Usage |
 | -- | -- | -- |

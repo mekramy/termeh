@@ -4,9 +4,29 @@ description: Limit content width per breakpoint and add padding with the Termeh 
 
 # Container Module
 
-__Container__{k} is a layout class that limits content width at the *desktop*, *widescreen*, and *ultrawide* breakpoints and centers it on the page, with options for *padding* modifier classes.
+**Container**{k} is a layout class that limits content width at the *desktop*, *widescreen*, and *ultrawide* breakpoints and centers it on the page, with options for *padding* modifier classes.
 
-## Use Container
+::: demo
+
+<!-- markdownlint-disable MD033 -->
+<Preview height="4rem">
+  <div class="demo">
+    <div class="container is-highlighted">
+      <div class="placeholder is-primary">Container content</div>
+    </div>
+  </div>
+</Preview>
+<!-- markdownlint-enable MD033 -->
+
+```html
+<div class="container">
+  <div>Container content</div>
+</div>
+```
+
+:::
+
+## Usage
 
 The `use-container` mixin emits the *container class*{u} and *padding modifier classes*.
 
@@ -30,49 +50,37 @@ The `use-container` mixin emits the *container class*{u} and *padding modifier c
 This module is registered as `container` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
-::: block Demo
-
-<!-- markdownlint-disable MD033 -->
-<Preview height="4rem">
-  <div class="demo">
-    <div class="container is-highlighted">
-      <div class="placeholder is-primary">Container content</div>
-    </div>
-  </div>
-</Preview>
-<!-- markdownlint-enable MD033 -->
-
-```html
-<div class="container">
-  <div>Container content</div>
-</div>
-```
-
-:::
-
 ## Modifiers
 
-Add these modifier classes to the `.container` element:
+The `.container`{c} element supports these modifier classes:
 
 - `is-fullwidth`{m}: Removes the maximum width.
 - `is-marginless`{m}: Removes the bottom margin.
 - `is-paddingless`{m}: Removes the padding.
 
-## Gaps
+:::::: block Gap Modifiers
 
-For each gap selected in `$gaps`{v}, an `is-{gap}-padded`{m} *modifier class* is generated to set the container's padding.
+For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.container`{c}:
 
-::: info
+- `is-{gap}-padded`{m}: Sets the container's padding for the given gap.
+
+::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
+
+::::::
 
 ## Customization
 
 Customize this module by *overriding* the values below.
 
-:::::: dependencies
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
 
-This module depends on these `var()`:
+:::::: block Dependencies
+
+> This module depends on these `var()`:
 
 | Component | Property | Usage |
 | -- | -- | -- |
