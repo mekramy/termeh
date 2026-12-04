@@ -4,7 +4,7 @@ description: Build responsive column layouts with configurable gaps and alignmen
 
 # Grid Module
 
-__Grid__{k} provides a flexible layout built from `.column`{-} and `.break`{-} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
+**Grid**{k} provides a flexible layout built from `.column`{-} and `.break`{-} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
 
 ::: tip Grid Units
 Column width classes are generated from the *grid units* in your Termeh configuration.
@@ -109,13 +109,13 @@ The `.column`{c} element supports these modifier classes:
 - `is-half`{m}: Sets the width to half the row.
 - `is-full`{m}: Sets the width to the full row.
 - `is-fit`{m}: Sizes the column to its content.
-- `is-{n}-of-{total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
+- `is-{$n}-of-{$total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
 
 :::::: block Alignment Modifiers
 
 For each available `align-items` option, the following modifier class is generated for `.grid`{c}:
 
-- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+- `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
 ::: alert
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
@@ -127,7 +127,7 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 For each available `justify-content` option, the following modifier class is generated for `.grid`{c}:
 
-- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+- `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
 ::: alert
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
@@ -139,7 +139,7 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.grid`{c}:
 
-- `is-{gap}-gap`{m}: Sets the gap between rows and columns to the specified value.
+- `is-{$gap}-gap`{m}: Sets the gap between rows and columns to the specified value.
 
 ::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -151,9 +151,9 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.grid`{c}:
 
-- `is-{breakpoint}-{name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
-- `is-{breakpoint}-{name}-justified`{m}: Sets the column distribution
-- `is-{breakpoint}-{name}-of-{total}`{m}: Sets the column width fraction at the specified breakpoint.
+- `is-{$breakpoint}-{$name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
+- `is-{$breakpoint}-{$name}-justified`{m}: Sets the column distribution
+- `is-{$breakpoint}-{$name}-of-{$total}`{m}: Sets the column width fraction at the specified breakpoint.
 
 ::: alert
 Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
@@ -166,7 +166,7 @@ Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`
 Customize this module by *overriding* the values below.
 
 ::: warn
-Overriding *global configuration* values *affects*{u} every component that __relies on them__!
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
 :::
 
 :::::: block Dependencies

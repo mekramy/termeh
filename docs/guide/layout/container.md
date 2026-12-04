@@ -62,7 +62,7 @@ The `.container`{c} element supports these modifier classes:
 
 For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.container`{c}:
 
-- `is-{gap}-padded`{m}: Sets the container's padding for the given gap.
+- `is-{$gap}-padded`{m}: Sets the container's padding for the given gap.
 
 ::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.

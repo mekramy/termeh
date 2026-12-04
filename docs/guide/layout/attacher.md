@@ -65,7 +65,7 @@ The `.attacher`{c} element supports these modifier classes:
 
 For each available `align-items` option, the following modifier class is generated for `.attacher`{c}:
 
-- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+- `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
 ::: alert
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
@@ -77,7 +77,7 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 For each available `justify-content` option, the following modifier class is generated for `.attacher`{c}:
 
-- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+- `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
 ::: alert
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.

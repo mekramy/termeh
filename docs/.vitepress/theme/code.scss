@@ -3,6 +3,10 @@
         font-weight: 500;
         font-variation-settings: "MONO" 1;
 
+        .tkp {
+            margin: 0 2px;
+        }
+
         &.is-a {
             padding: 0;
             text-decoration: underline;
@@ -95,6 +99,10 @@
 
             &::after {
                 margin-inline-start: 2px;
+            }
+
+            .tkp {
+                color: var(--ctp-latte-flamingo);
             }
         }
 

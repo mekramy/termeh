@@ -27,7 +27,7 @@ export function inlineTokens(
         // Handle arg code
         const lang = hasTag(token, "a", "d", "v", "m", "-", "i", "c", "h");
         if (lang) {
-            return `<code class="is-${lang}">${md.utils.escapeHtml(token.content)}</code>`;
+            return `<code class="is-${lang}">${highlightPlaceholders(md, token.content)}</code>`;
         }
 
         // Handle scss
@@ -51,4 +51,20 @@ export function inlineTokens(
 function hasTag(tokens: Token, ...langs: string[]): string | null {
     const lang = tokens.attrs?.find(([key]) => langs.includes(key))?.[0];
     return lang ?? null;
+}
+
+function highlightPlaceholders(md: MarkdownIt, content: string): string {
+    const PLACEHOLDER = /\{\$[\w-]+\}/g;
+    const esc = md.utils.escapeHtml;
+    let html = "";
+    let last = 0;
+
+    for (const match of content.matchAll(PLACEHOLDER)) {
+        const index = match.index ?? 0;
+        html += esc(content.slice(last, index));
+        html += `<span class="tkp">${esc(match[0])}</span>`;
+        last = index + match[0].length;
+    }
+
+    return html + esc(content.slice(last));
 }

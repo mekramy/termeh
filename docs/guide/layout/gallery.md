@@ -116,7 +116,7 @@ The `.item`{c} element supports these modifier classes:
 
 For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.gallery`{c}:
 
-- `is-{gap}-gap`{m}: Sets the gap between gallery items to the specified value.
+- `is-{$gap}-gap`{m}: Sets the gap between gallery items to the specified value.
 
 ::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.

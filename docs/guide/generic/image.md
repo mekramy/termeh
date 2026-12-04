@@ -73,7 +73,7 @@ The `img`{h} element supports the following modifier classes:
 
 For each size passed to the `$sizes`{v} parameter, the following modifier class is generated for `img`{h}:
 
-- `is-{size}`{m}: Sets the image width for the given size.
+- `is-{$size}`{m}: Sets the image width for the given size.
 
 ::: alert
 See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.

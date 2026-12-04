@@ -73,7 +73,7 @@ The `.landscape`{c} element supports these modifier classes:
 
 For each available `align-items` option, the following modifier class is generated for `.landscape`{c}:
 
-- `is-{name}-aligned`{m}: Sets the vertical alignment of children.
+- `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
 ::: alert
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
@@ -85,7 +85,7 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 For each available `justify-content` option, the following modifier class is generated for `.landscape`{c}:
 
-- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+- `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
 ::: alert
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
@@ -97,7 +97,7 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.landscape`{c}:
 
-- `is-{gap}-gap`{m}: Sets the gap between children to the specified value.
+- `is-{$gap}-gap`{m}: Sets the gap between children to the specified value.
 
 ::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
@@ -109,9 +109,9 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.landscape`{c}:
 
-- `is-{breakpoint}-stacked`{m}: Stacks children vertically at the specified breakpoint.
-- `is-{breakpoint}-{name}-aligned`{m}: Sets the vertical alignment of children at the specified breakpoint.
-- `is-{breakpoint}-{name}-justified`{m}: Sets the horizontal distribution of children at the specified breakpoint.
+- `is-{$breakpoint}-stacked`{m}: Stacks children vertically at the specified breakpoint.
+- `is-{$breakpoint}-{$name}-aligned`{m}: Sets the vertical alignment of children at the specified breakpoint.
+- `is-{$breakpoint}-{$name}-justified`{m}: Sets the horizontal distribution of children at the specified breakpoint.
 
 ::: alert
 Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.

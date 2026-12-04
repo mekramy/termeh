@@ -177,7 +177,7 @@ The `td`{h} element supports following modifier classes:
 
 For each color passed to the `$colors`{v} parameter, the following modifier class is generated for `table`{h}:
 
-- `is-{color}`{m}: Applies the color modifier class for the specified color.
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
 
 ::: alert
 See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.

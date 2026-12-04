@@ -82,7 +82,7 @@ The `.wrapper`{c} element supports these modifier classes:
 
 For each available `justify-content` option, the following modifier class is generated for `.wrapper`{c}:
 
-- `is-{name}-justified`{m}: Sets the horizontal justification of children.
+- `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
 ::: alert
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
@@ -94,7 +94,7 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.wrapper`{c}:
 
-- `is-{gap}-gap`{m}: Sets the gap between wrapper children to the specified value.
+- `is-{$gap}-gap`{m}: Sets the gap between wrapper children to the specified value.
 
 ::: alert
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
