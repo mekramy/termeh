@@ -5,7 +5,7 @@ description: Style tables with colors, stripes, hover, sorting, alignment, and e
 
 # Table Module
 
-**Table**{k} applies consistent styling to `<table>`{-} elements with options for *stripes*, *hover highlighting*, *sortable headers*, *text alignment*, and *expandable rows*, along with *color* modifier classes.
+**Table**{k} applies consistent styling to HTML table elements with options for *stripes*, *hover highlighting*, *sortable headers*, *text alignment*, and *expandable rows*, along with *color* modifier classes.
 
 ::: tip
 Wrap the table in an element with the `.table-container` class to make it horizontally scrollable when the table overflows.
@@ -14,48 +14,50 @@ Wrap the table in an element with the `.table-container` class to make it horizo
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview>
-  <div class="demo">
-    <table class="is-fullwidth is-hoverable is-striped">
-      <thead>
-        <tr>
-          <th class="is-left-align is-filler is-sortable">Name</th>
-          <th class="is-center-align is-sortable is-sorted is-asc">Age</th>
-          <th class="is-right-align">Balance</th>
-          <th class="is-sortable">Email</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="is-left-align is-filler is-ellipsis">John Doe</td>
-          <td class="is-center-align is-sorted">20</td>
-          <td class="is-right-align">0$</td>
-          <td>john@example.com</td>
-        </tr>
-        <tr>
-          <td class="is-left-align is-filler is-ellipsis">Jane Smith</td>
-          <td class="is-center-align is-sorted">25</td>
-          <td class="is-right-align">100$</td>
-          <td>jane.smith@example.com</td>
-        </tr>
-        <tr>
-          <td class="is-left-align is-filler is-ellipsis">Jack Ma</td>
-          <td class="is-center-align is-sorted">39</td>
-          <td class="is-right-align">43$</td>
-          <td>jack.ma@example.com</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <td class="is-filler"></td>
-          <td class="is-center-align is-sorted">AVG: 28</td>
-          <td class="is-right-align">143$</td>
-          <td></td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-</Preview>
+<llm-exclude>
+  <Preview>
+    <div class="demo">
+      <table class="is-fullwidth is-hoverable is-striped">
+        <thead>
+          <tr>
+            <th class="is-left-align is-filler is-sortable">Name</th>
+            <th class="is-center-align is-sortable is-sorted is-asc">Age</th>
+            <th class="is-right-align">Balance</th>
+            <th class="is-sortable">Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="is-left-align is-filler is-ellipsis">John Doe</td>
+            <td class="is-center-align is-sorted">20</td>
+            <td class="is-right-align">0$</td>
+            <td>john@example.com</td>
+          </tr>
+          <tr>
+            <td class="is-left-align is-filler is-ellipsis">Jane Smith</td>
+            <td class="is-center-align is-sorted">25</td>
+            <td class="is-right-align">100$</td>
+            <td>jane.smith@example.com</td>
+          </tr>
+          <tr>
+            <td class="is-left-align is-filler is-ellipsis">Jack Ma</td>
+            <td class="is-center-align is-sorted">39</td>
+            <td class="is-right-align">43$</td>
+            <td>jack.ma@example.com</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="is-filler"></td>
+            <td class="is-center-align is-sorted">AVG: 28</td>
+            <td class="is-right-align">143$</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -103,7 +105,7 @@ Wrap the table in an element with the `.table-container` class to make it horizo
 
 ## Usage
 
-The `use-table` mixin emits the *table styles*{u} along with *color modifier classes*.
+The `use-table` mixin emits the *table*{u} styles along with its *modifiers*.
 
 ::: signature
 
@@ -127,13 +129,25 @@ This module is registered as `base-table` in the Termeh *module system* and requ
 
 ## Modifiers
 
-The `table`{h} element supports the following modifier classes:
+Any `table`{h} element supports the following *modifier*{u} classes:
 
 - `is-fullwidth`{m}: Makes the table fill the full width.
 - `is-striped`{m}: Applies a striped background to even rows.
 - `is-hoverable`{m}: Highlights body rows on hover.
 
-The `th`{h} element supports following modifier classes:
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
+
+The `th`{h} element supports the following *modifier*{u} classes:
 
 - `is-center-align`{m}: Centers the text.
 - `is-start-align`{m}: Aligns the text to the start.
@@ -151,7 +165,7 @@ The `th`{h} element supports following modifier classes:
 The `th` element should placed inside a `<tr>` row within the `<thead>` section of the table.
 :::
 
-The `tr`{h} element supports following modifier classes:
+Any `tr`{h} element supports the following *modifier*{u} classes:
 
 - `is-even`{m}: Applies the striped background to the row.
 - `extra`{m}: Marks a row as hidden extra content, revealed when its parent row is expanded. Place it **directly after its parent row**.
@@ -161,7 +175,7 @@ The `tr`{h} element supports following modifier classes:
 The `tr` modifier classes are only supported on `<tbody>` rows.
 :::
 
-The `td`{h} element supports following modifier classes:
+Any `td`{h} element supports the following *modifier*{u} classes:
 
 - `is-center-align`{m}: Centers the text.
 - `is-start-align`{m}: Aligns the text to the start.
@@ -172,18 +186,6 @@ The `td`{h} element supports following modifier classes:
 - `is-filler`{m}: Expands the column to fill the remaining space.
 - `is-multiline`{m}: Allows the text to wrap onto multiple lines.
 - `is-sorted`{m}: Applies the sorted column background.
-
-:::::: block Color Modifiers
-
-For each color passed to the `$colors`{v} parameter, the following modifier class is generated for `table`{h}:
-
-- `is-{$color}`{m}: Applies the color modifier class for the specified color.
-
-::: alert
-See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
-:::
-
-::::::
 
 ## Customization
 

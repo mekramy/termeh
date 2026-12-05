@@ -9,36 +9,38 @@ description: Arrange responsive gallery items with configurable gaps and mobile 
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="2rem">
-  <div class="demo">
-    <div class="gallery">
-      <div class="item"><img src="http://static.photos/1200x300" alt="" /></div>
-      <div class="item"><img src="http://static.photos/300x900" alt="" /></div>
-      <div class="item"><img src="http://static.photos/720x400" alt="" /></div>
-      <div class="item"><img src="http://static.photos/320x960" alt="" /></div>
-      <div class="item"><img src="http://static.photos/1000x320" alt="" /></div>
-      <div class="item"><img src="http://static.photos/400x400" alt="" /></div>
-      <div class="item"><img src="http://static.photos/900x500" alt="" /></div>
-      <div class="item"><img src="http://static.photos/280x700" alt="" /></div>
-      <div class="item"><img src="http://static.photos/1400x400" alt="" /></div>
-      <div class="item"><img src="http://static.photos/500x350" alt="" /></div>
-      <div class="item"><img src="http://static.photos/340x1000" alt="" /></div>
-      <div class="item"><img src="http://static.photos/800x300" alt="" /></div>
-      <div class="item"><img src="http://static.photos/450x900" alt="" /></div>
-      <div class="item"><img src="http://static.photos/1100x360" alt="" /></div>
-      <div class="item"><img src="http://static.photos/360x600" alt="" /></div>
-      <div class="item"><img src="http://static.photos/600x600" alt="" /></div>
-      <div class="item"><img src="http://static.photos/300x500" alt="" /></div>
-      <div class="item"><img src="http://static.photos/1300x350" alt="" /></div>
-      <div class="item"><img src="http://static.photos/420x800" alt="" /></div>
-      <div class="item"><img src="http://static.photos/700x450" alt="" /></div>
-      <div class="item"><img src="http://static.photos/260x780" alt="" /></div>
-      <div class="item"><img src="http://static.photos/950x330" alt="" /></div>
-      <div class="item"><img src="http://static.photos/380x520" alt="" /></div>
-      <div class="item"><img src="http://static.photos/600x600" alt="" /></div>
+<llm-exclude>
+  <Preview height="2rem">
+    <div class="demo">
+      <div class="gallery">
+        <div class="item"><img src="http://static.photos/1200x300" alt="" /></div>
+        <div class="item"><img src="http://static.photos/300x900" alt="" /></div>
+        <div class="item"><img src="http://static.photos/720x400" alt="" /></div>
+        <div class="item"><img src="http://static.photos/320x960" alt="" /></div>
+        <div class="item"><img src="http://static.photos/1000x320" alt="" /></div>
+        <div class="item"><img src="http://static.photos/400x400" alt="" /></div>
+        <div class="item"><img src="http://static.photos/900x500" alt="" /></div>
+        <div class="item"><img src="http://static.photos/280x700" alt="" /></div>
+        <div class="item"><img src="http://static.photos/1400x400" alt="" /></div>
+        <div class="item"><img src="http://static.photos/500x350" alt="" /></div>
+        <div class="item"><img src="http://static.photos/340x1000" alt="" /></div>
+        <div class="item"><img src="http://static.photos/800x300" alt="" /></div>
+        <div class="item"><img src="http://static.photos/450x900" alt="" /></div>
+        <div class="item"><img src="http://static.photos/1100x360" alt="" /></div>
+        <div class="item"><img src="http://static.photos/360x600" alt="" /></div>
+        <div class="item"><img src="http://static.photos/600x600" alt="" /></div>
+        <div class="item"><img src="http://static.photos/300x500" alt="" /></div>
+        <div class="item"><img src="http://static.photos/1300x350" alt="" /></div>
+        <div class="item"><img src="http://static.photos/420x800" alt="" /></div>
+        <div class="item"><img src="http://static.photos/700x450" alt="" /></div>
+        <div class="item"><img src="http://static.photos/260x780" alt="" /></div>
+        <div class="item"><img src="http://static.photos/950x330" alt="" /></div>
+        <div class="item"><img src="http://static.photos/380x520" alt="" /></div>
+        <div class="item"><img src="http://static.photos/600x600" alt="" /></div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -71,7 +73,7 @@ description: Arrange responsive gallery items with configurable gaps and mobile 
 
 ## Usage
 
-The `use-gallery` mixin emits the *gallery class*{u} along with *gap modifier classes*.
+The `use-gallery` mixin emits the `.gallery`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -95,34 +97,37 @@ This module is registered as `gallery` in the Termeh *module system* and require
 
 ## Children
 
-The gallery supports these direct children:
+The `.gallery`{c} class accepts the following *child*{u} element:
 
-- `.item`{m}: A single gallery item. It should contain one of the following:
-  - `img`{h}: An image that fills the item.
-  - `.thumbnail`{c}: A thumbnail that fills the item.
+- `.item`{m}: A single gallery item.
+
+The `.item`{c} class accepts *one of* the following *child*{u} element:
+
+- `<img>`{m}: An image that fills the item.
+- `.thumbnail`{m}: A thumbnail that fills the item.
 
 ## Modifiers
 
-The `.gallery`{c} element supports these modifier classes:
+The `.gallery`{c} class supports the following *modifier*{u} classes:
 
 - `is-gapless`{m}: Removes the gaps between items.
 - `is-stackable`{m}: Stacks items vertically on mobile.
 
-The `.item`{c} element supports these modifier classes:
-
-- `is-block`{m}: Makes the item full-width with an automatic height.
-
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.gallery`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-gap`{m}: Sets the gap between gallery items to the specified value.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 
 ::::::
+
+The `.item`{c} class supports the following *modifier*{u} class:
+
+- `is-block`{m}: Makes the item full-width with an automatic height.
 
 ## Customization
 

@@ -13,10 +13,6 @@ Each collection is returned as a **name-to-value map**, so you can loop over it 
 
 Returns the available **align-items**{k} values for flex layouts, *optionally filtered by name*.
 
-::: alert
-Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
-:::
-
 ::: signature
 
 ```scss
@@ -40,6 +36,10 @@ Available values are `stretch`, `start`, `end`, `center`, and `baseline`.
 
 :::
 
+::: deps
+Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
+:::
+
 ::: error
 Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
@@ -47,10 +47,6 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 ## Flex Justifies
 
 Returns the available **justify-content**{k} values for flex layouts, *optionally filtered by name*.
-
-::: alert
-Available values are `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
-:::
 
 ::: signature
 
@@ -76,6 +72,10 @@ Available values are `start`, `end`, `center`, `space-between`, `space-around`, 
 
 :::
 
+::: deps
+Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
+:::
+
 ::: error
 Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
@@ -83,10 +83,6 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 ## Text Aligns
 
 Returns the available **text alignment**{k} values, *optionally filtered by name*.
-
-::: alert
-Available values are `start`, `end`, `center`, and `justify`.
-:::
 
 ::: signature
 
@@ -111,6 +107,10 @@ p {
 
 :::
 
+::: deps
+Available options: `start`, `end`, `center`, and `justify`.
+:::
+
 ::: error
 Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
@@ -118,10 +118,6 @@ Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list
 ## Weights
 
 Returns a map of **font weight**{k} names and their values, *optionally filtered by name*.
-
-::: alert
-Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
-:::
 
 ::: signature
 
@@ -146,6 +142,10 @@ span {
 
 :::
 
+::: deps
+Available options: `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
+:::
+
 ::: error
 Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
@@ -160,10 +160,6 @@ For **special use cases**, the following function provides direct access to a *s
 
 Returns the *font weight*{u} of a *defined weight name*.
 
-::: alert
-Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
-:::
-
 ```scss
 @function weight($name) {}
 ```
@@ -171,6 +167,10 @@ Available values are `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`,
 | Parameter | Type | Description |
 | -- | -- | -- |
 | `$name`{v} | *string*{t} | The name of a defined weight |
+
+::: deps
+Available options: `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
+:::
 
 ::: error
 Throw error if `$name` is not a *string*{t} or *is not a defined weight*.

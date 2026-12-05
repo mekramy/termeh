@@ -50,6 +50,20 @@
         color: var(--cb-accent);
     }
 
+    &.deps {
+        --cb-border: var(--vp-c-text-1);
+        --cb-accent: var(--vp-c-text-1);
+
+        code {
+            user-select: all;
+        }
+    }
+
+    &.see {
+        --cb-border: var(--vp-c-text-1);
+        --cb-accent: var(--vp-c-text-1);
+    }
+
     &.tip {
         --cb-border: var(--ctp-latte-green);
         --cb-accent: var(--ctp-latte-green);

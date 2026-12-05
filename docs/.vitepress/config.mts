@@ -15,9 +15,11 @@ import Sidebar from "./sidebar";
 import theme from "./theme";
 
 import Alert from "./elements/alert";
+import Deps from "./elements/alert.deps";
 import Error from "./elements/alert.error";
 import Info from "./elements/alert.info";
 import Module from "./elements/alert.mod";
+import See from "./elements/alert.see";
 import Tip from "./elements/alert.tip";
 import Warn from "./elements/alert.warn";
 
@@ -72,9 +74,11 @@ export default defineConfig({
             md.use(tabsMarkdownPlugin as never);
 
             md.use(container as never, "alert", Alert);
+            md.use(container as never, "deps", Deps);
             md.use(container as never, "tip", Tip);
             md.use(container as never, "info", Info);
             md.use(container as never, "mod", Module);
+            md.use(container as never, "see", See);
             md.use(container as never, "warn", Warn);
             md.use(container as never, "error", Error);
 

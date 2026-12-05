@@ -16,7 +16,7 @@ Termeh already defines a default size scale from *small*{u} to *massive*{u}, so 
 Define your sizes **before** you include any component module, so that components pick up your custom values.
 :::
 
-::: info
+::: see
 See [Size Reference](/guide/reference/size) for advanced usage and complete reference.
 :::
 

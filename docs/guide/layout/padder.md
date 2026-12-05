@@ -9,16 +9,18 @@ description: Wrap content with padding taken from registered gaps using the Term
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="8rem">
-  <div class="demo">
-    <div class="padder is-small is-highlighted">
-      <div class="placeholder">Small padding</div>
+<llm-exclude>
+  <Preview height="8rem">
+    <div class="demo">
+      <div class="padder is-small is-highlighted">
+        <div class="placeholder">Small padding</div>
+      </div>
+      <div class="padder is-large is-highlighted" style="margin-top: .5rem">
+        <div class="placeholder">Large padding</div>
+      </div>
     </div>
-    <div class="padder is-large is-highlighted" style="margin-top: .5rem">
-      <div class="placeholder">Large padding</div>
-    </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -34,7 +36,7 @@ description: Wrap content with padding taken from registered gaps using the Term
 
 ## Usage
 
-The `use-padder` mixin emits the *padder class*{u} along with *padding modifier classes*.
+The `use-padder` mixin emits the `.padder`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -58,15 +60,15 @@ This module is registered as `padder` in the Termeh *module system* and requires
 
 ## Modifiers
 
-The `.padder`{c} element supports these modifier classes:
+The `.padder`{c} class supports the following *modifier*{u} class:
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.padder`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
-- `is-{$gap}`{m}: Sets the padding of the `.padder`{-} element to the specified gap.
+- `is-{$gap}`{m}: Sets the padding of the padder element to the specified gap.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 

@@ -16,7 +16,7 @@ Termeh *does not define any gaps*{u} by default, so you need to *add* the gaps y
 Define your gaps **before** you include any component module, so that components pick up your custom values.
 :::
 
-::: info
+::: see
 See [Gap Reference](/guide/reference/gap) for advanced usage and complete reference.
 :::
 

@@ -13,7 +13,7 @@ A gap is registered *once*{u} and read back as a **CSS variable**{k}, so one val
 Register gaps in the `em` unit. Because `em` is relative to the current font size, a gap scales with each element, so spacing stays **balanced** next to both *small* and *large* sizes.
 :::
 
-::: info
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 

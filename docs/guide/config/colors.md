@@ -19,7 +19,7 @@ Define your colors and resolvers **before** you include any component module, so
 Avoid the default sass color functions. Use `termeh.mix` to blend two colors and `termeh.alpha` to change a color's opacity.
 :::
 
-::: info
+::: see
 See [Palette Reference](/guide/reference/palette) for advanced usage and complete reference.
 :::
 
@@ -125,7 +125,9 @@ Use `fallback-resolver` to *add* a resolver as a last resort. It is called only 
 Pass the `$component` name to apply a resolver to that component only; without it, the resolver applies to the general variants of every palette.
 
 ::: warn
-Resolvers run only for variants that have *no explicitly defined color*{u}. A variant defined with `define-variant` is always returned directly. See [Resolvers](/guide/reference/resolver) for more details.
+Resolvers run only for variants that have *no explicitly defined color*{u}. A variant defined with `define-variant` is always returned directly.
+
+See [Resolvers](/guide/reference/resolver) for more details.
 :::
 
 ## Default Resolvers

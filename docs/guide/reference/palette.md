@@ -19,7 +19,7 @@ A **resolver**{i} is a function that builds a variant from the *palette color*{u
 
 All getters that return a **CSS variable**{k} also register the *base color*{u}, the *variant*{u}, and *every scheme overrides*{u}, so a color changes automatically when the active scheme changes.
 
-::: info
+::: see
 See [Default Colors](/guide/config/colors) for the palettes, variants, and resolvers that Termeh registers by default.
 :::
 

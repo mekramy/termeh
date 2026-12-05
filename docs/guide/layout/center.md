@@ -9,13 +9,15 @@ description: Center child elements with the Termeh center layout class.
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview>
-  <div class="demo">
-    <div class="center" style="height: 10rem">
-      <img src="/assets/image.png" alt="" class="is-massive is-circular" />
+<llm-exclude>
+  <Preview>
+    <div class="demo">
+      <div class="center" style="height: 10rem">
+        <img src="/assets/image.png" alt="" class="is-massive is-circular" />
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -28,7 +30,7 @@ description: Center child elements with the Termeh center layout class.
 
 ## Usage
 
-The `use-center()` mixin emits the *center class*{u}.
+The `use-center()` mixin emits the `.center`{c} class.
 
 ```scss
 @mixin use-center() {}

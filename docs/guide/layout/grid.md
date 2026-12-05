@@ -4,7 +4,7 @@ description: Build responsive column layouts with configurable gaps and alignmen
 
 # Grid Module
 
-**Grid**{k} provides a flexible layout built from `.column`{-} and `.break`{-} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
+**Grid**{k} provides a flexible layout built from `.column`{a} and `.break`{a} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
 
 ::: tip Grid Units
 Column width classes are generated from the *grid units* in your Termeh configuration.
@@ -17,37 +17,39 @@ Change the configured units to generate the column sizes your project needs.
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="5rem">
-  <div class="demo">
-    <div class="grid">
-      <div class="column is-half">
-        <div class="placeholder is-primary">Half-width column</div>
-      </div>
-      <div class="column">
-        <div class="placeholder is-shade">Automatic column</div>
-      </div>
-      <div class="break"></div>
-      <div class="column">
-        <div class="placeholder is-shade">Automatic column</div>
-      </div>
-      <div class="column is-fit">
-        <div class="placeholder is-primary">Fit to content</div>
-      </div>
-      <div class="column is-full">
-        <div class="placeholder is-primary">Full column</div>
-      </div>
-      <div class="column">
-        <div class="placeholder is-shade">Automatic column</div>
-      </div>
-      <div class="column">
-        <div class="placeholder is-shade">Automatic column</div>
-      </div>
-      <div class="column">
-        <div class="placeholder is-shade">Automatic column</div>
+<llm-exclude>
+  <Preview height="5rem">
+    <div class="demo">
+      <div class="grid">
+        <div class="column is-half">
+          <div class="placeholder is-primary">Half-width column</div>
+        </div>
+        <div class="column">
+          <div class="placeholder is-shade">Automatic column</div>
+        </div>
+        <div class="break"></div>
+        <div class="column">
+          <div class="placeholder is-shade">Automatic column</div>
+        </div>
+        <div class="column is-fit">
+          <div class="placeholder is-primary">Fit to content</div>
+        </div>
+        <div class="column is-full">
+          <div class="placeholder is-primary">Full column</div>
+        </div>
+        <div class="column">
+          <div class="placeholder is-shade">Automatic column</div>
+        </div>
+        <div class="column">
+          <div class="placeholder is-shade">Automatic column</div>
+        </div>
+        <div class="column">
+          <div class="placeholder is-shade">Automatic column</div>
+        </div>
       </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -68,7 +70,7 @@ Change the configured units to generate the column sizes your project needs.
 
 ## Usage
 
-The `use-grid` mixin emits the *grid class*{u} and modifier classes for *gaps* and *breakpoints*.
+The `use-grid` mixin emits the `.grid`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -93,31 +95,24 @@ This module is registered as `grid` in the Termeh *module system* and requires t
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the *grid*:
+The `.grid`{c} class accepts the following *child*{u} elements:
 
-- `column`{m}: A grid column. By default, columns share the available row space equally.
-- `break`{m}: Forces the following columns onto a new row.
+- `.column`{m}: A grid column. By default, columns share the available row space equally.
+- `.break`{m}: Forces the following columns onto a new row.
 
 ## Modifiers
 
-The `.grid`{c} element supports these modifier classes:
+The `.grid`{c} class supports the following *modifier*{u} classes:
 
 - `is-gapless`{m}: Removes the spacing between columns.
 
-The `.column`{c} element supports these modifier classes:
-
-- `is-half`{m}: Sets the width to half the row.
-- `is-full`{m}: Sets the width to the full row.
-- `is-fit`{m}: Sizes the column to its content.
-- `is-{$n}-of-{$total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
-
 :::::: block Alignment Modifiers
 
-For each available `align-items` option, the following modifier class is generated for `.grid`{c}:
+Each `align-items` option emits a modifier class:
 
 - `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
-::: alert
+::: deps
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
@@ -125,11 +120,11 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 :::::: block Justification Modifiers
 
-For each available `justify-content` option, the following modifier class is generated for `.grid`{c}:
+Each `justify-content` option emits a modifier class:
 
 - `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
-::: alert
+::: deps
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
@@ -137,11 +132,11 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.grid`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-gap`{m}: Sets the gap between rows and columns to the specified value.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 
@@ -149,16 +144,33 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 :::::: block Responsive Modifiers
 
-For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.grid`{c}:
+Each breakpoint passed to `$breakpoints`{v} emits a modifier class:
 
 - `is-{$breakpoint}-{$name}-aligned`{m}: Sets the column alignment at the specified breakpoint.
-- `is-{$breakpoint}-{$name}-justified`{m}: Sets the column distribution
-- `is-{$breakpoint}-{$name}-of-{$total}`{m}: Sets the column width fraction at the specified breakpoint.
+- `is-{$breakpoint}-{$name}-justified`{m}: Sets the column distribution at the specified breakpoint.
 
-::: alert
-Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+::: deps
+Available breakpoints: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
 :::
 
+::::::
+
+The `.column`{c} class supports the following *modifier*{u} classes:
+
+- `is-half`{m}: Sets the width to half the row.
+- `is-full`{m}: Sets the width to the full row.
+- `is-fit`{m}: Sizes the column to its content.
+- `is-{$n}-of-{$total}`{m}: Sets the width to a fraction of the row, using a registered grid unit.
+
+:::::: block Responsive Modifiers
+
+Each breakpoint passed to `$breakpoints`{v} emits a modifier class:
+
+- `is-{$breakpoint}-{$name}-of-{$total}`{m}: Sets the width to a fraction of the row at the specified breakpoint.
+
+::: deps
+Available breakpoints: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+:::
 ::::::
 
 ## Customization

@@ -9,13 +9,15 @@ description: Limit content width per breakpoint and add padding with the Termeh 
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="4rem">
-  <div class="demo">
-    <div class="container is-highlighted">
-      <div class="placeholder is-primary">Container content</div>
+<llm-exclude>
+  <Preview height="4rem">
+    <div class="demo">
+      <div class="container is-highlighted">
+        <div class="placeholder is-primary">Container content</div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -28,7 +30,7 @@ description: Limit content width per breakpoint and add padding with the Termeh 
 
 ## Usage
 
-The `use-container` mixin emits the *container class*{u} and *padding modifier classes*.
+The `use-container` mixin emits the `.container`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -52,7 +54,7 @@ This module is registered as `container` in the Termeh *module system* and requi
 
 ## Modifiers
 
-The `.container`{c} element supports these modifier classes:
+The `.container`{c} class supports the following *modifier*{u} classes:
 
 - `is-fullwidth`{m}: Removes the maximum width.
 - `is-marginless`{m}: Removes the bottom margin.
@@ -60,11 +62,11 @@ The `.container`{c} element supports these modifier classes:
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.container`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-padded`{m}: Sets the container's padding for the given gap.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 

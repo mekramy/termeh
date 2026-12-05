@@ -24,8 +24,8 @@ Variants `600`{d} through `900`{d} mix it with a *dark tone*.
 | `$color`{v} | *color*{t} | The base color |
 | `$variant`{v} | *string*{t} | The shade name |
 
-::: alert
-Available variants are `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, and `900`.
+::: deps
+Available options: `50`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, and `900`.
 :::
 
 ::: error

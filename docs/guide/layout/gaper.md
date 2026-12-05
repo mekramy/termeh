@@ -9,17 +9,19 @@ description: Arrange Termeh layout children in flexible rows or columns with spa
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <div class="gaper is-auto">
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder is-primary filler">Filler</div>
-      <div class="divider"></div>
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder is-shade">Child</div>
+<llm-exclude>
+  <Preview height="3rem">
+    <div class="demo">
+      <div class="gaper is-auto">
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder is-primary filler">Filler</div>
+        <div class="divider"></div>
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder is-shade">Child</div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -36,7 +38,7 @@ description: Arrange Termeh layout children in flexible rows or columns with spa
 
 ## Usage
 
-The `use-gaper` mixin emits the *gaper class*{u} along with modifier classes for *gaps* and *breakpoints*.
+The `use-gaper` mixin emits the `.gaper`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -61,15 +63,14 @@ This module is registered as `gaper` in the Termeh *module system* and requires 
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the *gaper*:
+The `.gaper`{c} class accepts the following *child*{u} elements:
 
-- `filler`{m}: Expands to fill the remaining space in the row or column.
-- `divider`{m}: Renders a separator between siblings.
-- `gutter`{m}: Adds spacing without a visible separator. *It is unavailable with `is-auto`*.
+- `.divider`{m}: Renders a separator between siblings.
+- `.gutter`{m}: Adds spacing without a visible separator. *It is unavailable with `is-auto`*.
 
 ## Modifiers
 
-The `.gaper`{c} element supports these modifier classes:
+The `.gaper`{c} class supports the following *modifier*{u} classes:
 
 - `is-auto`{m}: Applies the gap between children *automatically*.
 - `is-gapless`{m}: Removes the gap between children.
@@ -78,11 +79,11 @@ The `.gaper`{c} element supports these modifier classes:
 
 :::::: block Alignment Modifiers
 
-For each available `align-items` option, the following modifier class is generated for `.gaper`{c}:
+Each `align-items` option emits a modifier class:
 
 - `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
-::: alert
+::: deps
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
@@ -90,11 +91,11 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 :::::: block Justification Modifiers
 
-For each available `justify-content` option, the following modifier class is generated for `.gaper`{c}:
+Each `justify-content` option emits a modifier class:
 
 - `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
-::: alert
+::: deps
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
@@ -102,11 +103,11 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.gaper`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-gap`{m}: Sets the gap between children to the specified value.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 
@@ -114,18 +115,22 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 :::::: block Responsive Modifiers
 
-For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.gaper`{c}:
+Each breakpoint passed to `$breakpoints`{v} emits a modifier class:
 
 - `is-{$breakpoint}-stacked`{m}: Stacks children vertically at the specified breakpoint.
 - `is-{$breakpoint}-stacked-reverse`{m}: Stacks children vertically in reverse order at the specified breakpoint.
 - `is-{$breakpoint}-{$name}-aligned`{m}: Sets the vertical alignment of children at the specified breakpoint.
 - `is-{$breakpoint}-{$name}-justified`{m}: Sets the horizontal distribution of children at the specified breakpoint.
 
-::: alert
-Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+::: deps
+Available breakpoints: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
 :::
 
 ::::::
+
+Any `child`{h} element supports the following *modifier*{u} class:
+
+- `.filler`{m}: Expands child to fill the remaining space in the row or column.
 
 ## Customization
 

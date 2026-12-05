@@ -9,17 +9,19 @@ description: Build scrollable rows with scroll snapping, gaps, and responsive al
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="5rem">
-  <div class="demo">
-    <div class="landscape is-mandatory">
-      <div class="placeholder is-4x is-shade">Item 1</div>
-      <div class="placeholder is-4x is-indigo">Item 2</div>
-      <div class="placeholder is-4x is-shade">Item 3</div>
-      <div class="placeholder is-4x is-indigo">Item 4</div>
-      <div class="placeholder is-4x is-shade">Item 5</div>
+<llm-exclude>
+  <Preview height="5rem">
+    <div class="demo">
+      <div class="landscape is-mandatory">
+        <div class="placeholder is-4x is-shade">Item 1</div>
+        <div class="placeholder is-4x is-indigo">Item 2</div>
+        <div class="placeholder is-4x is-shade">Item 3</div>
+        <div class="placeholder is-4x is-indigo">Item 4</div>
+        <div class="placeholder is-4x is-shade">Item 5</div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -36,7 +38,7 @@ description: Build scrollable rows with scroll snapping, gaps, and responsive al
 
 ## Usage
 
-The `use-landscape` mixin emits the *landscape class*{u} along with modifier classes for *gaps* and *breakpoints*.
+The `use-landscape` mixin emits the `.landscape`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -61,7 +63,7 @@ This module is registered as `landscape` in the Termeh *module system* and requi
 
 ## Modifiers
 
-The `.landscape`{c} element supports these modifier classes:
+The `.landscape`{c} class supports the following *modifier*{u} classes:
 
 - `is-gapless`{m}: Removes gaps between children.
 - `is-stacked`{m}: Stacks children in a vertical scroller.
@@ -71,11 +73,11 @@ The `.landscape`{c} element supports these modifier classes:
 
 :::::: block Alignment Modifiers
 
-For each available `align-items` option, the following modifier class is generated for `.landscape`{c}:
+Each `align-items` option emits a modifier class:
 
 - `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
-::: alert
+::: deps
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
@@ -83,11 +85,11 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 :::::: block Justification Modifiers
 
-For each available `justify-content` option, the following modifier class is generated for `.landscape`{c}:
+Each `justify-content` option emits a modifier class:
 
 - `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
-::: alert
+::: deps
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
@@ -95,11 +97,11 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.landscape`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-gap`{m}: Sets the gap between children to the specified value.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 
@@ -107,14 +109,14 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 :::::: block Responsive Modifiers
 
-For each breakpoint passed to the `$breakpoints`{v} parameter, the following *responsive modifier classes* are generated for the `.landscape`{c}:
+Each breakpoint passed to `$breakpoints`{v} emits a modifier class:
 
 - `is-{$breakpoint}-stacked`{m}: Stacks children vertically at the specified breakpoint.
 - `is-{$breakpoint}-{$name}-aligned`{m}: Sets the vertical alignment of children at the specified breakpoint.
 - `is-{$breakpoint}-{$name}-justified`{m}: Sets the horizontal distribution of children at the specified breakpoint.
 
-::: alert
-Available breakpoints are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+::: deps
+Available breakpoints: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
 :::
 
 ::::::

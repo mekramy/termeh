@@ -13,7 +13,7 @@ A size is registered *once*{u} and read back as a **CSS variable**{k}, so one va
 Register sizes in the `em` unit. Because `em` is relative to the parent font size, a size scales with each element, so size stays **balanced** next to both *small* and *large* sizes.
 :::
 
-::: info
+::: see
 See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
 :::
 

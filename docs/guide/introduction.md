@@ -85,7 +85,7 @@ A **scheme** is a named theme, such as `dark`{d}. Values you define belong to th
 
 **Palettes**{k} store the *colors* of your theme. Every theme needs a **base palette**{i}, which holds its main color and decides whether the theme is *light* or *dark*. Every other palette (*primary*, *success*, *error* and so on) is used to generate *modifiers*{u} such as `is-primary`{d}.
 
-::: info
+::: see
 See [Palette Reference](/guide/reference/palette) for more details.
 :::
 
@@ -96,7 +96,7 @@ See [Palette Reference](/guide/reference/palette) for more details.
 
 Each palette can have **variants**{k}, such as a *hover*{u} or a *surface*{u} shade. Define a variant yourself, or leave it out and let **resolvers**{i} generate it from the palette color. A variant can also be limited to a single component:
 
-::: info
+::: see
 See [Resolvers](/guide/reference/resolver) for more details.
 :::
 
@@ -131,7 +131,9 @@ See [Resolvers](/guide/reference/resolver) for more details.
 Each `use-*`{i} mixin emits the styles of one component, such as `use-button` or `use-grid`. Many of them accept a list of *variations*{u}, such as `$colors`{i}, `$gaps`{i}, or `$sizes`{i}, and generate a *modifier class*{u} for each value.
 
 ::: tip
-You can create your own components with `use-*` mixins that follow the same pattern as the built-in ones. See [Extending Section](/guide/extending) for more details.
+You can create your own components with `use-*` mixins that follow the same pattern as the built-in ones.
+
+See [Extending Section](/guide/extending) for more details.
 :::
 
 ### Output Variables

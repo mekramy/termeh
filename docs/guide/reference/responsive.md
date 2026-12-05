@@ -255,10 +255,6 @@ Returns a map of **media query names** and their **media query strings**{k}, *op
 
 This is useful for generating **responsive modifiers** for many screen ranges.
 
-::: alert
-Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
-:::
-
 ::: signature
 
 ```scss
@@ -284,6 +280,10 @@ Available names are `until-ultrawide`, `until-widescreen`, `until-desktop`, `tab
 
 :::
 
+::: deps
+Available options: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+:::
+
 ::: error
 Throw error if `$includes` or `$excludes` is not *null*{t}, *all*{t}, or a *list*{t}.
 :::
@@ -298,10 +298,6 @@ For custom breakpoint logic, the following functions and mixins work with *raw b
 
 Returns the width of a *defined breakpoint*.
 
-::: alert
-Available breakpoints are `tablet`, `desktop`, `widescreen`, and `ultrawide`.
-:::
-
 ```scss
 @function breakpoint($name) {}
 ```
@@ -309,6 +305,10 @@ Available breakpoints are `tablet`, `desktop`, `widescreen`, and `ultrawide`.
 | Parameter | Type | Description |
 | -- | -- | -- |
 | `$name`{v} | *string*{t} | The name of a defined breakpoint |
+
+::: deps
+Available options: `tablet`, `desktop`, `widescreen`, and `ultrawide`.
+:::
 
 ::: error
 Throw error if `$name` is not a *string*{t} or *is not a defined breakpoint*.
@@ -328,6 +328,10 @@ The content is wrapped in a `min-width` media query for the breakpoint, making t
 | -- | -- | -- |
 | `$device`{v} | *string*{t} | The name of a defined breakpoint |
 
+::: deps
+Available options: `tablet`, `desktop`, `widescreen`, and `ultrawide`.
+:::
+
 ::: error
 Throw error if `$device` is not a *string*{t} or *is not a defined breakpoint*.
 :::
@@ -345,6 +349,10 @@ The content is wrapped in a `max-width` media query set `1px` below the breakpoi
 | Parameter | Type | Description |
 | -- | -- | -- |
 | `$device`{v} | *string*{t} | The name of a defined breakpoint |
+
+::: deps
+Available options: `tablet`, `desktop`, `widescreen`, and `ultrawide`.
+:::
 
 ::: error
 Throw error if `$device` is not a *string*{t} or *is not a defined breakpoint*.
@@ -369,6 +377,10 @@ Returns the *media query string*{u} for a [defined query name](#media-queries).
 | Parameter | Type | Description |
 | -- | -- | -- |
 | `$name`{v} | *string*{t} | The name of a defined media query |
+
+::: deps
+Available options: `until-ultrawide`, `until-widescreen`, `until-desktop`, `tablet`, `desktop`, `widescreen`, `ultrawide`, `mobile`, `tablet-only`, `desktop-only`, and `widescreen-only`.
+:::
 
 ::: error
 Throw error if `$name` is not a *string*{t} or *is not a defined media query*.

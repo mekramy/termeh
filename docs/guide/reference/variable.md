@@ -7,7 +7,7 @@ description: API reference for Termeh variables, including defining, overriding 
 
 Termeh provides a shared set of **variables**{k} for every component. A variable is registered *once*{u} and read back as a **CSS variable**{k}, so one value can change per theme without touching your styles.
 
-::: info
+::: see
 See [Default Variables](/guide/config/variables) to learn about the variables Termeh registers by default.
 :::
 

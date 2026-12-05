@@ -5,25 +5,27 @@ description: Style images with centering, rounded or circular borders, and size-
 
 # Image Module
 
-**Images**{k} applies consistent styling to `<img>`{-} with options for *horizontal centering* and *rounded* or *circular* corners, along with *size* modifier classes.
+**Images**{k} applies consistent styling to HTML image elements with options for *horizontal centering* and *rounded* or *circular* corners, along with *size* modifier classes.
 
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview>
-  <div class="demo">
-  <div class="center" style="height: 10rem">
-      <div class="gaper is-auto is-center-aligned is-center-justified">
-        <img src="/assets/image.png" alt="" style="height: 5rem" class="is-circular" />
-        <img src="/assets/image.png" alt="" style="height: 5rem" class="is-rounded" />
-        <img src="/assets/image.png" alt="" class="is-massive" />
-        <img src="/assets/image.png" alt="" class="is-large" />
-        <img src="/assets/image.png" alt="" class="is-medium" />
-        <img src="/assets/image.png" alt="" class="is-small" />
+<llm-exclude>
+  <Preview>
+    <div class="demo">
+    <div class="center" style="height: 10rem">
+        <div class="gaper is-auto is-center-aligned is-center-justified">
+          <img src="/assets/image.png" alt="" style="height: 5rem" class="is-circular" />
+          <img src="/assets/image.png" alt="" style="height: 5rem" class="is-rounded" />
+          <img src="/assets/image.png" alt="" class="is-massive" />
+          <img src="/assets/image.png" alt="" class="is-large" />
+          <img src="/assets/image.png" alt="" class="is-medium" />
+          <img src="/assets/image.png" alt="" class="is-small" />
+        </div>
       </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -39,7 +41,7 @@ description: Style images with centering, rounded or circular borders, and size-
 
 ## Usage
 
-The `use-image` mixin emits the *image styles*{u} along with *size modifier classes*.
+The `use-image` mixin emits the *image*{u} styles along with its *modifiers*.
 
 ::: signature
 
@@ -63,7 +65,7 @@ This module is registered as `base-image` in the Termeh *module system* and requ
 
 ## Modifiers
 
-The `img`{h} element supports the following modifier classes:
+The `img`{h} element supports the following *modifier*{u} classes:
 
 - `is-centered`{m}: Centers the image horizontally.
 - `is-rounded`{m}: Applies the normal border radius.
@@ -71,11 +73,11 @@ The `img`{h} element supports the following modifier classes:
 
 :::::: block Size Modifiers
 
-For each size passed to the `$sizes`{v} parameter, the following modifier class is generated for `img`{h}:
+Each size passed to `$sizes`{v} emits a modifier class:
 
 - `is-{$size}`{m}: Sets the image width for the given size.
 
-::: alert
+::: see
 See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
 :::
 

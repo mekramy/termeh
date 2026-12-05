@@ -18,7 +18,7 @@ The sections below list each group of variables with its default values and what
 Define your variables **before** you include any component module, so that components pick up your custom values.
 :::
 
-::: info
+::: see
 See [Variables Reference](/guide/reference/variable) for advanced usage and complete reference.
 :::
 

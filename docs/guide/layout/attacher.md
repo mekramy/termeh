@@ -9,17 +9,19 @@ description: Join child elements into a single row with the Termeh attacher layo
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <div class="attacher">
-      <div class="placeholder is-primary">Child</div>
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder filler">Filler</div>
-      <div class="divider"></div>
-      <div class="placeholder">Last Child</div>
+<llm-exclude>
+  <Preview height="3rem">
+    <div class="demo">
+      <div class="attacher">
+        <div class="placeholder is-primary">Child</div>
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder filler">Filler</div>
+        <div class="divider"></div>
+        <div class="placeholder">Last Child</div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -36,7 +38,7 @@ description: Join child elements into a single row with the Termeh attacher layo
 
 ## Usage
 
-The `use-attacher` mixin emits the *attacher class*{u} along with modifier classes for *alignment* and *justification*.
+The `use-attacher` mixin emits the `.attacher`{c} class along with its *modifiers*.
 
 ```scss
 @mixin use-attacher() {}
@@ -52,22 +54,21 @@ This module is registered as `attacher` in the Termeh *module system* and requir
 
 ## Children
 
-You can add these *classes* to the *direct children*{u} of the *attacher*:
+The `.attacher`{c} class accepts the following *child*{u} element:
 
-- `.filler`{m}: Expands to fill the remaining space in the row.
 - `.divider`{m}: Renders a vertical separator between siblings.
 
 ## Modifiers
 
-The `.attacher`{c} element supports these modifier classes:
+The `.attacher`{c} class supports the following *modifier*{u} classes:
 
 :::::: block Alignment Modifiers
 
-For each available `align-items` option, the following modifier class is generated for `.attacher`{c}:
+Each `align-items` option emits a modifier class:
 
 - `is-{$name}-aligned`{m}: Sets the vertical alignment of children.
 
-::: alert
+::: deps
 Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 :::
 
@@ -75,15 +76,19 @@ Available options: `stretch`, `start`, `end`, `center`, and `baseline`.
 
 :::::: block Justification Modifiers
 
-For each available `justify-content` option, the following modifier class is generated for `.attacher`{c}:
+Each `justify-content` option emits a modifier class:
 
 - `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
-::: alert
+::: deps
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
 ::::::
+
+Any `child`{h} element supports the following *modifier*{u} class:
+
+- `filler`{m}: Expands child to fill the remaining space in the row.
 
 ## Customization
 

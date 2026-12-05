@@ -9,21 +9,23 @@ description: Wrap children into rows with gaps and justification using the Terme
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="4rem">
-  <div class="demo">
-    <div class="wrapper is-center-justified">
-      <div class="placeholder is-shade is-3x">Child</div>
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder is-primary is-4x">Long child</div>
-      <div class="placeholder is-shade is-2x">Child</div>
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder is-shade">Child</div>
-      <div class="placeholder is-shade is-3x">Child</div>
-      <div class="placeholder is-shade is-2x">Child</div>
-      <div class="placeholder is-shade">Child</div>
+<llm-exclude>
+  <Preview height="4rem">
+    <div class="demo">
+      <div class="wrapper is-center-justified">
+        <div class="placeholder is-shade is-3x">Child</div>
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder is-primary is-4x">Long child</div>
+        <div class="placeholder is-shade is-2x">Child</div>
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder is-shade">Child</div>
+        <div class="placeholder is-shade is-3x">Child</div>
+        <div class="placeholder is-shade is-2x">Child</div>
+        <div class="placeholder is-shade">Child</div>
+      </div>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
@@ -44,7 +46,7 @@ description: Wrap children into rows with gaps and justification using the Terme
 
 ## Usage
 
-The `use-wrapper` mixin emits the *wrapper class*{u} along with *gap* and *justification modifier classes*.
+The `use-wrapper` mixin emits the `.wrapper`{c} class along with its *modifiers*.
 
 ::: signature
 
@@ -66,25 +68,19 @@ The `use-wrapper` mixin emits the *wrapper class*{u} along with *gap* and *justi
 This module is registered as `wrapper` in the Termeh *module system* and requires the `reset` module *to be included first*.
 :::
 
-## Children
-
-You can add these *classes* to the *direct children*{u} of the *wrapper*:
-
-- `filler`{m}: Expands to fill the remaining space in the row.
-
 ## Modifiers
 
-The `.wrapper`{c} element supports these modifier classes:
+The `.wrapper`{c} class supports the following *modifier*{u} classes:
 
 - `is-gapless`{m}: Removes the spacing between children.
 
 :::::: block Justification Modifiers
 
-For each available `justify-content` option, the following modifier class is generated for `.wrapper`{c}:
+Each `justify-content` option emits a modifier class:
 
 - `is-{$name}-justified`{m}: Sets the horizontal justification of children.
 
-::: alert
+::: deps
 Available options: `start`, `end`, `center`, `space-between`, `space-around`, and `space-evenly`.
 :::
 
@@ -92,15 +88,19 @@ Available options: `start`, `end`, `center`, `space-between`, `space-around`, an
 
 :::::: block Gap Modifiers
 
-For each gap passed to the `$gaps`{v} parameter, the following modifier class is generated for `.wrapper`{c}:
+Each gap passed to `$gaps`{v} emits a modifier class:
 
 - `is-{$gap}-gap`{m}: Sets the gap between wrapper children to the specified value.
 
-::: alert
+::: see
 See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
 :::
 
 ::::::
+
+Any `child`{h} element supports the following *modifier*{u} class:
+
+- `filler`{m}: Expands to fill the remaining space in the row.
 
 ## Customization
 

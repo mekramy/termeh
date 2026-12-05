@@ -11,7 +11,7 @@ A resolver is a small Sass function that receives a *palette color*{u} and retur
 
 This is what keeps a theme short. You define a few palettes, and Termeh creates the rest. When you need a different look, you do not edit Termeh. You *register your own resolver*, and it takes part in the same process.
 
-::: info
+::: see
 See [Default Resolvers](/guide/config/colors#default-resolvers) for the resolvers that Termeh registers by default.
 :::
 
