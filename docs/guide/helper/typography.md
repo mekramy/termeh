@@ -1,150 +1,172 @@
+---
+description: Apply text style, color, size, weight, and alignment modifier classes in a Termeh project.
+---
+
 # Text Helper Module
 
-The **Text Helper** modules provides utility classes to quickly apply text styles, colors, sizes, weights, and alignment. These helpers cover font styling (italic, underline, strikethrough, etc.), text transformations, ellipsis truncation, and color/size/weight/alignment adjustments based on registered Termeh values.
+**Typography**{k} provides text styling with options for *colors*, *sizes*, *weights*, and *alignments*, along with modifier classes for *text style*.
 
-## Text Style Helpers
+## Use Text Helper
 
-The **Text Style Helper** module provides utility classes for text styling such as italic, underline, strikethrough, text transformations, and ellipsis truncation. These helpers make it easy to apply common text formatting consistently across elements.
+The `use-text-helper` mixin emits modifier classes for *italic*, *underline*, *line-through*, *no decoration*, *text case*, and *ellipsis*.
 
-::: definition
-
-**Signature:**
+| Class | Description |
+| -- | -- |
+| `is-italic`{m} | Applies italic style |
+| `is-underline`{m} | Underlines the text |
+| `is-line-through`{m} | Strikes through the text |
+| `is-undecorated`{m} | Removes text decoration |
+| `is-capitalized`{m} | Capitalizes the first letter of each word |
+| `is-lowercase`{m} | Transforms the text to lowercase |
+| `is-uppercase`{m} | Transforms the text to uppercase |
+| `is-ellipsis`{m} | Truncates overflowing text with an ellipsis on a single line |
 
 ```scss
-@mixin use-text-helper();
+@mixin use-text-helper() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-text-helper();
 ```
 
-**Module:**
+::: mod
+This module is registered as `text-helper` in the Termeh module system.
+:::
 
-This module is registered as `text-helper` in the _presented modules_.
+## Use Text Colors
+
+The `use-text-colors` mixin emits an colorize text modifier for each selected color.
+
+| Class | Description |
+| -- | -- |
+| `is-{$palette}-color`{m} | Sets the *text color* and the *text selection colors* of that palette |
+
+::: signature
+
+```scss
+@mixin use-text-colors($colors: null) {}
+```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in the modifier classes |
+
+```scss
+@include termeh.use-text-colors(("primary", "error"));
+```
 
 :::
 
-### Available Style Classes
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
 
-- `.is-italic` → applies italic style
-- `.is-underline` → applies underline
-- `.is-line-through` → applies strikethrough
-- `.is-undecorated` → removes all text decoration
-- `.is-capitalized` → capitalizes the first letter of each word
-- `.is-lowercase` → transforms text to lowercase
-- `.is-uppercase` → transforms text to uppercase
-- `.is-ellipsis` → applies ellipsis truncation for overflowing text
+::: mod
+This module is registered as `text-colors` in the Termeh module system.
+:::
 
-## Text Color Helpers
+:::::: block Dependencies
 
-The **Text Color Helper** module generates utility classes to apply readable colors from the registered Termeh color palette. It ensures consistent text coloring and optional selection styling across elements.
+> Each *modifier class* uses the following Termeh `variant()`, where `$palette`{i} is the color name:
 
-::: definition
+| Palette | Variant | Usage |
+| -- | -- | -- |
+| `$palette`{i} | `readable`{d} | Text color of each color |
 
-**Signature:**
+::::::
+
+## Use Text Sizes
+
+The `use-text-sizes` mixin emits a text size modifier for each selected size.
+
+| Class | Description |
+| -- | -- |
+| `is-{$size}-size`{m} | Sets the text size of the element |
+
+::: signature
 
 ```scss
-@mixin use-text-colors();
+@mixin use-text-sizes($sizes: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in the modifier classes |
 
 ```scss
-@include termeh.use-text-colors();
+@include termeh.use-text-sizes(("small", "large"));
 ```
-
-**Module:**
-
-This module is registered as `text-colors` in the _presented modules_.
 
 :::
 
-### Available Color Classes
+::: see
+See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
+:::
 
-- `.is-<color>-color` → applies the readable variant of a registered color to text and optionally updates text selection.
+::: mod
+This module is registered as `text-sizes` in the Termeh module system.
+:::
 
-## Text Size Helpers
+## Use Text Weights
 
-The **Text Size Helper** module generates utility classes to apply font sizes based on the registered Termeh sizes. It allows consistent text sizing across components.
+The `use-text-weights` mixin emits a font-weight modifier for each selected weight.
 
-::: definition
+| Class | Description |
+| -- | -- |
+| `is-{$weight}-weight`{m} | Sets the font-weight of the element |
 
-**Signature:**
+::: signature
 
 ```scss
-@mixin use-text-sizes();
+@mixin use-text-weights($weights: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$weights`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Weights to include in the modifier classes |
 
 ```scss
-@include termeh.use-text-sizes();
+@include termeh.use-text-weights(("normal", "bold"));
 ```
-
-**Module:**
-
-This module is registered as `text-sizes` in the _presented modules_.
 
 :::
 
-### Available Size Classes
+::: deps
+Available options: `lighter`, `light`, `normal`, `medium`, `semibold`, `bold`, and `bolder`.
+:::
 
-- `.is-<size>-size` → sets the font size to a registered Termeh size.
+::: mod
+This module is registered as `text-weights` in the Termeh module system.
+:::
 
-## Text Weight Helpers
+## Use Text Aligns
 
-The **Text Weight Helper** module provides utility classes to apply font weights consistently across text elements. It supports all registered Termeh font-weight variants.
+The `use-text-aligns` mixin emits a text align modifier for each selected aligns.
 
-::: definition
+| Class | Description |
+| -- | -- |
+| `is-{$align}-align`{m} | Sets the text align of the element |
 
-**Signature:**
+::: signature
 
 ```scss
-@mixin use-text-weights();
+@mixin use-text-aligns($aligns: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$aligns`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Alignments to include in the modifier classes |
 
 ```scss
-@include termeh.use-text-weights();
+@include termeh.use-text-aligns(("start", "center"));
 ```
-
-**Module:**
-
-This module is registered as `text-weights` in the _presented modules_.
 
 :::
 
-### Available Weight Classes
-
-- `.is-<label>-weight` → sets font-weight to a registered Termeh weight.
-
-## Text Align Helpers
-
-The **Text Align Helper** module provides utility classes for applying text alignment consistently across elements. It supports all registered Termeh text-align variants.
-
-::: definition
-
-**Signature:**
-
-```scss
-@mixin use-text-aligns();
-```
-
-**Example:**
-
-```scss
-@include termeh.use-text-aligns();
-```
-
-**Module:**
-
-This module is registered as `text-aligns` in the _presented modules_.
-
+::: deps
+Available options: `start`, `end`, `center`, and `justify`.
 :::
 
-### Available Text Align Classes
-
-- `.is-<label>-align` → sets text alignment to a registered Termeh alignment.
+::: mod
+This module is registered as `text-aligns` in the Termeh module system.
+:::

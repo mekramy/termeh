@@ -1,39 +1,61 @@
+---
+description: Remove border radii from elements so they attach to their neighbors in a Termeh project.
+---
+
 # Attachment Helper Module
 
-The **Attachment Helper** module provides utility classes to remove specific border radius, allowing elements to visually attach and connect seamlessly. These helpers are especially useful when composing grouped controls, buttons, or form elements where adjacent edges should merge smoothly.
+**Attachment Helper**{k} provides modifier classes that remove *border radii* from selected sides or corners of adjacent elements.
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-attachment-helper` mixin emits the *attached modifier classes*.
+
+::: signature
 
 ```scss
-@mixin use-attachment-helper();
+@mixin use-attachment-helper() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-attachment-helper();
 ```
 
-**Module:**
-
-This module is registered as `attachment-helper` in the _presented modules_.
-
 :::
 
-## Available Classes
+::: mod
+This module is registered as `attachment-helper` in the Termeh module system.
+:::
 
-- `.is-attached` → removes all border radius.
-- `.is-left-attached` → removes right-side radii, stretches vertically.
-- `.is-left-top-attached` → removes top-right, bottom-right, and bottom-left radii.
-- `.is-left-bottom-attached` → removes top-right, bottom-right, and top-left radii.
-- `.is-right-attached` → removes left-side radii, stretches vertically.
-- `.is-right-top-attached` → removes top-left, bottom-left, and bottom-right radii.
-- `.is-right-bottom-attached` → removes top-left, bottom-left, and top-right radii.
-- `.is-top-attached` → removes bottom radii, stretches horizontally.
-- `.is-top-left-attached` → removes bottom radii + top-right.
-- `.is-top-right-attached` → removes bottom radii + top-left.
-- `.is-bottom-attached` → removes top radii, stretches horizontally.
-- `.is-bottom-left-attached` → removes top radii + bottom-right.
-- `.is-bottom-right-attached` → removes top radii + bottom-left.
+## Modifier Classes
+
+Add these modifier classes to the element that should lose its radii. Radii are removed with logical properties, so the sides described below follow a left-to-right writing direction and are mirrored in right-to-left layouts.
+
+### All Corners
+
+| Class | Description |
+| -- | -- |
+| `is-attached`{m} | Removes all radii |
+
+### Sides
+
+Side modifier classes also stretch the element with `align-self`.
+
+| Class | Description |
+| -- | -- |
+| `is-left-attached`{m} | Removes the right-side radii |
+| `is-right-attached`{m} | Removes the left-side radii |
+| `is-top-attached`{m} | Removes the bottom radii |
+| `is-bottom-attached`{m} | Removes the top radii |
+
+### Corners
+
+| Class | Description |
+| -- | -- |
+| `is-left-top-attached`{m} | Removes the top-right, bottom-right, and bottom-left radii |
+| `is-left-bottom-attached`{m} | Removes the top-right, bottom-right, and top-left radii |
+| `is-right-top-attached`{m} | Removes the top-left, bottom-left, and bottom-right radii |
+| `is-right-bottom-attached`{m} | Removes the top-left, bottom-left, and top-right radii |
+| `is-top-left-attached`{m} | Removes the bottom radii and the top-right radius |
+| `is-top-right-attached`{m} | Removes the bottom radii and the top-left radius |
+| `is-bottom-left-attached`{m} | Removes the top radii and the bottom-right radius |
+| `is-bottom-right-attached`{m} | Removes the top radii and the bottom-left radius |

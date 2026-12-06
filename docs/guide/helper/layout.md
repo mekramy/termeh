@@ -1,47 +1,52 @@
+---
+description: Apply layout helper modifier classes for direction, clipping, radius, shadow, cursor, selection, locking, and scrolling in a Termeh project.
+---
+
 # Layout Helper Module
 
-The **Layout Helper** module delivers a set of utility classes designed to simplify common layout operations. These helpers cover text direction, content clipping, border radius and shadow adjustments, user interaction states, and scrollable containers.
+**Layout Helper**{k} provides common layout adjustments for *text direction*, *overflow clipping*, *radius and shadow*, *cursor and text selection*, and *scrolling*.
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-layout-helper` mixin emits the *layout modifier classes*.
+
+::: signature
 
 ```scss
-@mixin use-layout-helper();
+@mixin use-layout-helper() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-layout-helper();
 ```
 
-**Module:**
-
-This module is registered as `layout-helper` in the _presented modules_.
-
 :::
 
-::: dependencies
-
-Layout Helper module uses the following Termeh `color()`:
-
-| Color       | Usage                       | Default |
-|-------------|-----------------------------|---------|
-| **primary** | Accent color for scrollbars | _error_ |
-
+::: mod
+This module is registered as `layout-helper` in the Termeh module system.
 :::
 
-## Available Classes
+## Modifier Classes
 
-- `.is-clearfix` → clears floated child elements.
-- `.is-ltr` → forces left-to-right direction.
-- `.is-rtl` → forces right-to-left direction.
-- `.is-clipped` → hides overflowing content.
-- `.is-radiusless` → removes border radius.
-- `.is-shadowless` → removes box shadow.
-- `.is-clickable` → applies pointer cursor and enables events.
-- `.is-unselectable` → disables text selection.
-- `.is-selectable` → enables text selection.
-- `.is-locked` → applies locked/disabled state to element.
-- `.is-scrollable` → enables vertical scrolling with a themed scrollbar.
+| Class | Description |
+| -- | -- |
+| `is-ltr`{m} | Forces left-to-right direction |
+| `is-rtl`{m} | Forces right-to-left direction |
+| `is-clipped`{m} | Hides overflowing content |
+| `is-radiusless`{m} | Removes the border radius |
+| `is-shadowless`{m} | Removes the box shadow |
+| `is-clickable`{m} | Applies a pointer cursor and enables pointer events |
+| `is-unselectable`{m} | Disables text selection |
+| `is-selectable`{m} | Selects the whole text on a single click |
+| `is-locked`{m} | Blocks pointer events and text selection, and sets the default cursor |
+| `is-scrollable`{m} | Enables vertical scrolling with a themed scrollbar |
+
+:::::: block dependencies
+
+> This module depends on these `color()`:
+
+| Palette | Usage |
+| -- | -- |
+| `primary`{d} | Scrollbar accent color in `is-scrollable` |
+
+::::::
