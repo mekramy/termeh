@@ -1,113 +1,158 @@
+---
+description: Style radio inputs with color modifier classes, invalid and disabled states in a Termeh project.
+---
+
 # Radio Module
 
-The **Radio** module provides customizable radio button inputs with configurable colors, border, radius, checked state, focus state, disabled state, and RTL/LTR support.
+**Radio**{k} provides a styled radio button with *selected dots*, *focus*, *invalid*, and *disabled* states, along with *color* modifier classes.
 
-::: tabs
+::: tip
+`.radio` class should be used on a `<label>` element.
+:::
 
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="2.5rem">
-  <div class="demo">
-    <fieldset>
-      <label class="radio">
-        <input type="radio" />
-        Primary Radio
-      </label>
-      <label class="radio is-shade">
-        <input type="radio" />
-        Shade Radio
-      </label>
-      <label class="radio is-failed">
-        <input type="radio" checked />
-        Invalid Radio
-      </label>
-      <label class="radio is-disabled">
-        <input type="radio" checked />
-        Disabled Radio
-      </label>
-    </fieldset>
-  </div>
-</Preview>
+<llm-exclude>
+  <Preview height="2.5rem">
+    <div class="demo">
+      <div class="center">
+        <div class="gaper is-auto is-large-gap">
+          <label class="radio">
+            <input type="radio" checked />
+            Default
+          </label>
+          <label class="radio is-shade">
+            <input type="radio" checked />
+            Shade
+          </label>
+          <label class="radio is-failed">
+            <input type="radio" checked />
+            Invalid
+          </label>
+          <label class="radio is-disabled">
+            <input type="radio" checked />
+            Disabled
+          </label>
+        </div>
+      </div>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
-<fieldset>
+<div class="gaper is-auto">
   <label class="radio">
-    <input type="radio" />
-    Primary Radio
+    <input type="radio" checked />
+    Default
   </label>
   <label class="radio is-shade">
-    <input type="radio" />
-    Shade Radio
+    <input type="radio" checked />
+    Shade
   </label>
   <label class="radio is-failed">
     <input type="radio" checked />
-    Invalid Radio
+    Invalid
   </label>
   <label class="radio is-disabled">
     <input type="radio" checked />
-    Disabled Radio
+    Disabled
   </label>
-</fieldset>
+</div>
 ```
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-radio` mixin emits the `.radio`{c} class along with its *modifiers*.
+
+::: signature
 
 ```scss
-@mixin use-radio($colors: ());
+@mixin use-radio($colors: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-radio(("primary", "error"));
 ```
 
-**Module:**
-
-This module is registered as `form-radio` in the _presented modules_.
-
 :::
 
-::: dependencies
-
-Radio module uses the following Termeh global `var()`:
-
-| Component  | Variable                | Type     | Usage                                              | Default    |
-|------------|-------------------------|----------|----------------------------------------------------|------------|
-| **base**   | **separator**           | _Color_  | Fallback radio border color                        | `null`     |
-| **radius** | **circle**              | _Number_ | Radio control and selected dot border radius       | `50%`      |
-| **gap**    | **micro**               | _Number_ | Space between radio control and label              | `8px`      |
-| **input**  | **height**              | _Number_ | Radio label row height                             | `2.8em`    |
-| **input**  | **checkbox**            | _Number_ | Radio control width and height                     | `1.2em`    |
-| **input**  | **border**              | _Color_  | Radio border color; falls back to `base.separator` | _FALLBACK_ |
-| **input**  | **disabled-foreground** | _Color_  | Label and selected dot color when disabled         | `null`     |
-| **input**  | **disabled-border**     | _Color_  | Radio border color when disabled                   | `null`     |
-
----
-
-Radio module uses the following Termeh `color()`:
-
-| Color       | Usage                               | Default |
-|-------------|-------------------------------------|---------|
-| **error**   | Invalid border/selected-dot color   | _error_ |
-| **primary** | Focus border and selected-dot color | _error_ |
-
+::: mod
+This module is registered as `form-radio` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
+
+## Children
+
+The `.radio`{c} class accepts the following *child*{u} element:
+
+- `<input type="radio">`{m}: Renders the radio circle and shows a dot when selected.
 
 ## Modifiers
 
-- `.is-invalid` / `:invalid` → applies error styling with shake animation
-- `.is-disabled` / `:disabled` → applies disabled styling
-- `.is-<color>` → applies a registered color as accent color
+The `.radio`{c} class supports the following *modifier*{u} classes:
 
-## Child Elements
+- `is-failed`{m}: Applies the invalid style with a shake animation. *Also applied when the element or any ancestor matches `:invalid`{-} or `.is-invalid`{-}*.
+- `is-disabled`{m}: Applies the disabled style and locks interaction. *Also applied when the element or any ancestor matches `:disabled`{-} or `.is-disabled`{-}*.
 
-- `input[type="radio"]` → the radio input element
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `input`{a} | `height`{d} | Radio label row height |
+| `input`{a} | `checkbox`{d} | Radio control width and height |
+| `input`{a} | `disabled-opacity`{d} | Disabled radio opacity |
+| `gap`{a} | `micro`{d} | Space between the radio and its label |
+| `radius`{a} | `circle`{d} | Radio and selected dot border radius |
+
+> This module depends on these `color()`:
+
+| Palette | Usage |
+| -- | -- |
+| `error`{d} | Invalid-state radio border and selected dot color |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `base`{a} | `accent`{d} | Focus border and selected dot color |
+| `input`{a} | `base`{a} | `border`{d} | Radio border color |
+| `input`{a} | `base`{a} | `disabled-border`{d} | Disabled radio border color |
+| `input`{a} | `base`{a} | `disabled-foreground`{d} | Disabled label and selected dot color |
+| `input`{a} | `base`{a} | `disabled-background`{d} | Disabled radio background color |
+
+> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `$palette`{i} | `accent`{d} | Focus border and selected dot color |
+
+::::::

@@ -1,41 +1,43 @@
+---
+description: Style form elements with consistent spacing and a loading overlay with a spinner in a Termeh project.
+---
+
 # Form Module
 
-The **Form** module provides consistent spacing, margin behavior, and a built-in **loading overlay** with spinner.
+**Form**{k} applies consistent styling to HTML form element with *loading* state.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="8rem">
-  <div class="demo">
-    <form>
-      <fieldset>
-        <legend>Example Fieldset</legend>
-        <div class="field is-required">
-          <label>Username</label>
-          <div class="input">
-            <input type="text" placeholder="Enter your name" />
+<llm-exclude>
+  <Preview height="8rem">
+    <div class="demo">
+      <form>
+        <fieldset>
+          <legend>Example Fieldset</legend>
+          <div class="field is-required">
+            <label>Username</label>
+            <div class="input">
+              <input type="text" placeholder="Enter your name" />
+            </div>
           </div>
-        </div>
-      </fieldset>
-    </form>
-    <form class="is-loading">
-      <fieldset>
-        <legend>Example Fieldset</legend>
-        <div class="field is-required">
-          <label>Username</label>
-          <div class="input">
-            <input type="text" placeholder="Enter your name" />
+        </fieldset>
+      </form>
+      <form class="is-loading">
+        <fieldset>
+          <legend>Example Fieldset</legend>
+          <div class="field is-required">
+            <label>Username</label>
+            <div class="input">
+              <input type="text" placeholder="Enter your name" />
+            </div>
           </div>
-        </div>
-      </fieldset>
-    </form>
-  </div>
-</Preview>
+        </fieldset>
+      </form>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <form>
@@ -64,46 +66,60 @@ The **Form** module provides consistent spacing, margin behavior, and a built-in
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-form` mixin emits the *form*{u} styles along with its *modifiers*.
+
+::: signature
 
 ```scss
-@mixin use-form();
+@mixin use-form() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-form();
 ```
 
-**Module:**
-
-This module is registered as `form` in the _presented modules_.
-
 :::
 
-::: dependencies
-
-Form module uses the following Termeh global `var()`:
-
-| Component     | Variable        | Type     | Usage                            | Default    |
-|---------------|-----------------|----------|----------------------------------|------------|
-| **base**      | **background**  | _Color_  | Fallback form/overlay background | `white`    |
-| **base**      | **foreground**  | _Color_  | Fallback text/spinner color      | `black`    |
-| **box**       | **background**  | _Color_  | Form background                  | _FALLBACK_ |
-| **box**       | **foreground**  | _Color_  | Form text/spinner color          | _FALLBACK_ |
-| **gap**       | **macro**       | _Number_ | Form bottom margin               | `1.6em`    |
-| **decorator** | **size**        | _Number_ | Spinner stroke width             | `2px`      |
-| **decorator** | **spinner**     | _Number_ | Spinner diameter                 | `2em`      |
-| **overlay**   | **background**  | _Color_  | Overlay background               | _FALLBACK_ |
-| **overlay**   | **foureground** | _Color_  | Spinner color                    | _FALLBACK_ |
-| **overlay**   | **opacity**     | _Number_ | Overlay opacity                  | `0.85`     |
-| **overlay**   | **filter**      | _String_ | Backdrop-filter value            | `null`     |
-
+::: mod
+This module is registered as `form` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
 
 ## Modifiers
 
-- `.is-loading` → marks the component as loading and disables interactions
+The `form`{h} element supports the following *modifier*{u} classes:
+
+- `is-loading`{m}: Shows a loading overlay with a spinner over the form.
+- `is-marginless`{m}: Removes the bottom margin of the form.
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap`{a} | `macro`{d} | Bottom margin |
+| `decorator`{a} | `thickness`{d} | Loading spinner stroke width |
+| `decorator`{a} | `spinner`{d} | Loading spinner diameter |
+| `box`{a} | `overlay-opacity`{d} | Loading overlay opacity |
+| ++ **Defaults To:** `var("overlay", "opacity")`{scss} | | |
+| `box`{a} | `overlay-filter`{d} | Loading overlay filter |
+| ++ **Defaults To:** `var("overlay", "filter")`{scss} | | |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `box`{a} | `base`{a} | `overlay-accent`{d} | Loading spinner color |
+| `box`{a} | `base`{a} | `overlay-background`{d} | Loading overlay background color |
+
+::::::

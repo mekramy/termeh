@@ -741,8 +741,8 @@ Styles the WebKit scrollbar using theme values for *width*, *track* and *thumb*.
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |
 | `scroll`{a} | `base`{a} | `track`{d} | track background |
-| ++ `variant("base", "surface")`{scss} | | | |
+| ++ **Defaults To:** `variant("base", "surface")`{scss} | | | |
 | `scroll`{a} | `base`{a} | `thumb`{d} | thumb background |
-| ++ `variant("base", "separator")`{scss} | | | |
+| ++ **Defaults To:** `variant("base", "separator")`{scss} | | | |
 
 ::::::

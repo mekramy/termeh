@@ -1,53 +1,55 @@
+---
+description: Style input wrappers with prefix and suffix content, gap and color modifier classes, and focus, invalid, and disabled states in a Termeh project.
+---
+
 # Input Module
 
-The **Input** module provides styled input wrappers with configurable gaps, colors, border, background, placeholder styling, focus/disabled/error states, and optional shake animation.
+**Input**{k} provides a styled wrapper for text inputs with *prefix and suffix content*, *gaps*, and *colors*, along with modifier classes for focus, invalid, and disabled states.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <fieldset>
-      <div class="field is-required">
-        <label for="some">Primary Input:</label>
-        <div class="input">
-          <span>A</span>
-          <div class="gutter"></div>
-          <input type="text" />
-          <div class="divider"></div>
-          <span>B</span>
+<llm-exclude>
+  <Preview height="3rem">
+    <div class="demo">
+      <fieldset>
+        <div class="field is-required">
+          <label for="some">Primary Input:</label>
+          <div class="input">
+            <span>A</span>
+            <div class="gutter"></div>
+            <input type="text" />
+            <div class="divider"></div>
+            <span>B</span>
+          </div>
+          <div class="help">This is a help block</div>
         </div>
-        <div class="help">This is a help block</div>
-      </div>
-      <div class="field is-required is-failed">
-        <label for="some">Invalid Input:</label>
-        <div class="input">
-          <span>A</span>
-          <div class="gutter"></div>
-          <input type="text" />
-          <div class="divider"></div>
-          <span>B</span>
+        <div class="field is-required is-failed">
+          <label for="some">Invalid Input:</label>
+          <div class="input is-shade">
+            <span>A</span>
+            <div class="gutter"></div>
+            <input type="text" />
+            <div class="divider"></div>
+            <span>B</span>
+          </div>
+          <div class="error">This is a error block</div>
         </div>
-        <div class="error">This is a error block</div>
-      </div>
-      <div class="field is-required is-disabled">
-        <label for="some">Disabled Input:</label>
-        <div class="input">
-          <span>A</span>
-          <div class="gutter"></div>
-          <input type="text" />
-          <div class="divider"></div>
-          <span>B</span>
+        <div class="field is-required is-disabled">
+          <label for="some">Disabled Input:</label>
+          <div class="input">
+            <span>A</span>
+            <div class="gutter"></div>
+            <input type="text" />
+            <div class="divider"></div>
+            <span>B</span>
+          </div>
         </div>
-      </div>
-    </fieldset>
-  </div>
-</Preview>
+      </fieldset>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <fieldset>
@@ -64,7 +66,7 @@ The **Input** module provides styled input wrappers with configurable gaps, colo
   </div>
   <div class="field is-required is-failed">
     <label for="some">Invalid Input:</label>
-    <div class="input">
+    <div class="input is-shade">
       <span>A</span>
       <div class="gutter"></div>
       <input type="text" />
@@ -88,63 +90,113 @@ The **Input** module provides styled input wrappers with configurable gaps, colo
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-input` mixin emits the `.input`{c} class along with its *modifiers*.
 
-```scss
-@mixin use-input($gaps: (), $colors: ());
-```
-
-**Example:**
+::: signature
 
 ```scss
-@include termeh.use-input(("small", "medium"), ("primary", "green"));
+@mixin use-input($gaps: null, $colors: null) {}
 ```
 
-**Module:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
 
-This module is registered as `form-input` in the _presented modules_.
+```scss
+@include termeh.use-input(("small", "medium"), ("primary", "error"));
+```
 
 :::
 
-::: dependencies
-
-Input module uses the following Termeh global `var()`:
-
-| Component  | Variable               | Type     | Usage                                         | Default    |
-|------------|------------------------|----------|-----------------------------------------------|------------|
-| **base**   | **separator**          | _Color_  | Fallback input border color                   | `null`     |
-| **radius** | **normal**             | _Number_ | Input wrapper border radius                   | `null`     |
-| **input**  | **height**             | _Number_ | Input wrapper height                          | `2.8em`    |
-| **input**  | **border**             | _Color_  | Input border color; uses base separator       | _FALLBACK_ |
-| **input**  | **background**         | _Color_  | Input wrapper background                      | `white`    |
-| **input**  | **placeholder**        | _Color_  | Placeholder color; falls back to `shade.mute` | _FALLBACK_ |
-| **input**  | **placeholder-size**   | _Number_ | Placeholder font size                         | `0.85em`   |
-| **input**  | **placeholder-weight** | _Number_ | Placeholder font weight                       | `600`      |
-
----
-
-Input module uses the following Termeh `color()` and `variant()`:
-
-| Color       | Variant  | Usage                             | Default   |
-|-------------|----------|-----------------------------------|-----------|
-| **error**   |          | Border color in the invalid state | _error_   |
-| **primary** |          | Border color in the focused state | _primary_ |
-| **shade**   | **mute** | Fallback placeholder text color   | `null`    |
-
+::: mod
+This module is registered as `form-input` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
+
+## Children
+
+The `.input`{c} class accepts the following *child*{u} elements:
+
+- `<input>`{m}: The primary input element inside the wrapper.
+- `.divider`{m}: The vertical line element between the wrapper contents.
+- `.gutter`{m}: The empty space element between the wrapper contents.
+- Any other direct child element, such as *text* or an *icon*, is vertically centered with its line height reset.
 
 ## Modifiers
 
-- `.is-focused` / `:focus-within` → applies focus styling
-- `.is-invalid` / `:invalid` → applies error styling with shake animation
-- `.is-disabled` / `:disabled` → applies disabled styling
-- `.is-<gap>-gap` → applies a registered gap as spacing
-- `.is-<color>` → applies a registered color as accent color
+The `.input`{c} class supports the following *modifier*{u} classes:
 
-## Child Elements
+- `is-failed`{m}: Applies the invalid style with a shake animation. *Also applied when the element or any ancestor matches `:invalid`{-} or `.is-invalid`{-}*.
+- `is-disabled`{m}: Applies the disabled style and locks interaction. *Also applied when the element or any ancestor matches `:disabled`{-} or `.is-disabled`{-}*.
 
-- `<input>` → the main input field, fills available space by default
-- `.divider` → vertical line separating input sections
-- `.gutter` → spacing element inside the input container
+:::::: block Gap Modifiers
+
+Each gap passed to `$gaps`{v} emits a modifier class:
+
+- `is-{$gap}-gap`{m}: Sets the width of the `.gutter`{a} children and the horizontal margin of the `.divider`{a} children.
+
+::: see
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
+
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `radius`{a} | `normal`{d} | Input wrapper border radius |
+| `input`{a} | `height`{d} | Input wrapper height |
+| `input`{a} | `placeholder-size`{d} | Placeholder font size |
+| `input`{a} | `placeholder-weight`{d} | Placeholder font weight |
+| `input`{a} | `disabled-opacity`{d} | Disabled opacity |
+
+> This module depends on these `color()`:
+
+| Palette | Usage |
+| -- | -- |
+| `error`{d} | Invalid-state border color |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `base`{a} | `accent`{d} | Focused border color |
+| `input`{a} | `base`{a} | `background`{d} | Input wrapper background color |
+| `input`{a} | `base`{a} | `border`{d} | Input wrapper border color |
+| `input`{a} | `base`{a} | `placeholder`{d} | Placeholder text color |
+| `input`{a} | `base`{a} | `disabled-border`{d} | Disabled border color |
+| `input`{a} | `base`{a} | `disabled-foreground`{d} | Disabled text color |
+| `input`{a} | `base`{a} | `disabled-background`{d} | Disabled background color |
+
+> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `$palette`{i} | `accent`{d} | Focus border color |
+
+::::::

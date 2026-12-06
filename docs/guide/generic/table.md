@@ -129,7 +129,7 @@ This module is registered as `base-table` in the Termeh *module system* and requ
 
 ## Modifiers
 
-Any `table`{h} element supports the following *modifier*{u} classes:
+The `table`{h} element supports the following *modifier*{u} classes:
 
 - `is-fullwidth`{m}: Makes the table fill the full width.
 - `is-striped`{m}: Applies a striped background to even rows.
@@ -165,7 +165,7 @@ The `th`{h} element supports the following *modifier*{u} classes:
 The `th` element should placed inside a `<tr>` row within the `<thead>` section of the table.
 :::
 
-Any `tr`{h} element supports the following *modifier*{u} classes:
+The `tr`{h} element supports the following *modifier*{u} classes:
 
 - `is-even`{m}: Applies the striped background to the row.
 - `extra`{m}: Marks a row as hidden extra content, revealed when its parent row is expanded. Place it **directly after its parent row**.
@@ -175,7 +175,7 @@ Any `tr`{h} element supports the following *modifier*{u} classes:
 The `tr` modifier classes are only supported on `<tbody>` rows.
 :::
 
-Any `td`{h} element supports the following *modifier*{u} classes:
+The `td`{h} element supports the following *modifier*{u} classes:
 
 - `is-center-align`{m}: Centers the text.
 - `is-start-align`{m}: Aligns the text to the start.

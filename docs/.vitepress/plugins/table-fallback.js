@@ -18,10 +18,6 @@ export const tableFallbackPlugin = (md) => {
                     first.content = first.content.replace(/^\+\+\s*/, "");
                     t.attrSet("colspan", String(Math.max(cols - cellIndex, 1)));
                     t.attrJoin("class", "is-fallback");
-
-                    const ins = new state.Token("html_inline", "", 0);
-                    ins.content = "<ins>Defaults To:</ins>";
-                    inline.children.unshift(ins);
                 }
                 cellIndex++;
             }

@@ -1,116 +1,167 @@
+---
+description: Style checkbox inputs with color modifier classes, invalid and disabled states in a Termeh project.
+---
+
 # Checkbox Module
 
-The **Checkbox** module provides customizable checkbox inputs with configurable colors, border, radius, checked state, focus state, disabled state, and RTL/LTR support.
+**Checkbox**{k} provides styled checkbox inputs with *custom checkmarks*, *focus*, *invalid*, and *disabled* states, along with *color* modifier classes.
 
-::: tabs
+::: tip
+`.checkbox` class should be used on a `<label>` element.
+:::
 
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="2.5rem">
-  <div class="demo">
-    <fieldset>
-      <label class="checkbox">
-        <input type="checkbox" />
-        Primary Checkbox
-      </label>
-      <label class="checkbox is-shade">
-        <input type="checkbox" />
-        Shade Checkbox
-      </label>
-      <label class="checkbox is-failed">
-        <input type="checkbox" checked />
-        Invalid Checkbox
-      </label>
-      <label class="checkbox is-disabled">
-        <input type="checkbox" checked />
-        Disabled Checkbox
-      </label>
-    </fieldset>
-  </div>
-</Preview>
+<llm-exclude>
+  <Preview height="2.5rem">
+    <div class="demo">
+      <div class="center">
+        <div class="gaper is-auto is-large-gap">
+          <label class="checkbox">
+            <input type="checkbox" checked />
+            Default
+          </label>
+          <label class="checkbox is-shade">
+            <input type="checkbox" checked />
+            Shade
+          </label>
+          <label class="checkbox is-failed">
+            <input type="checkbox" checked />
+            Invalid
+          </label>
+          <label class="checkbox is-disabled">
+            <input type="checkbox" checked />
+            Disabled
+          </label>
+        </div>
+      </div>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
-== Source
-
 ```html
-<fieldset>
+<div class="gaper is-auto">
   <label class="checkbox">
-    <input type="checkbox" />
-    Primary Checkbox
+    <input type="checkbox" checked />
+    Default
   </label>
   <label class="checkbox is-shade">
-    <input type="checkbox" />
-    Shade Checkbox
+    <input type="checkbox" checked />
+    Shade
   </label>
   <label class="checkbox is-failed">
     <input type="checkbox" checked />
-    Invalid Checkbox
+    Invalid
   </label>
   <label class="checkbox is-disabled">
     <input type="checkbox" checked />
-    Disabled Checkbox
+    Disabled
   </label>
-</fieldset>
+</div>
 ```
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-checkbox` mixin emits the `.checkbox`{c} class along with its *modifiers*.
+
+::: signature
 
 ```scss
-@mixin use-checkbox($colors: ());
+@mixin use-checkbox($colors: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-checkbox(("primary", "error"));
 ```
 
-**Module:**
-
-This module is registered as `form-checkbox` in the _presented modules_.
-
 :::
 
-::: dependencies
-
-Checkbox module uses the following Termeh global `var()`:
-
-| Component     | Variable                | Type     | Usage                                                 | Default    |
-|---------------|-------------------------|----------|-------------------------------------------------------|------------|
-| **base**      | **separator**           | _Color_  | Fallback checkbox border color                        | `null`     |
-| **radius**    | **normal**              | _Number_ | Checkbox control border radius                        | `null`     |
-| **gap**       | **micro**               | _Number_ | Space between the checkbox and its label              | `8px`      |
-| **decorator** | **size**                | _Number_ | Checkmark stroke thickness                            | `2px`      |
-| **input**     | **height**              | _Number_ | Checkbox label row height                             | `2.8em`    |
-| **input**     | **checkbox**            | _Number_ | Checkbox control width and height                     | `1.2em`    |
-| **input**     | **border**              | _Color_  | Checkbox border color; falls back to `base.separator` | _FALLBACK_ |
-| **input**     | **disabled-foreground** | _Color_  | Label and checkmark color in the disabled state       | `null`     |
-| **input**     | **disabled-border**     | _Color_  | Checkbox border color in the disabled state           | `null`     |
-
----
-
-Checkbox module uses the following Termeh `color()` and `variant()`:
-
-| Color       | Variant        | Usage                           | Default |
-|-------------|----------------|---------------------------------|---------|
-| **error**   |                | Invalid border and checked fill | _error_ |
-| **primary** |                | Focus border and checked fill   | _error_ |
-| **error**   | **foreground** | Invalid-state checkmark color   | `null`  |
-| **primary** | **foreground** | Checked-state checkmark color   | `null`  |
-
+::: mod
+This module is registered as `form-checkbox` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
+
+## Children
+
+The `.checkbox`{c} class accepts the following *child*{u} element:
+
+- `<input type="checkbox">`{m}: Renders the checkbox box and shows a checkmark when checked.
 
 ## Modifiers
 
-- `.is-invalid` / `:invalid` → applies error styling with shake animation
-- `.is-disabled` / `:disabled` → applies disabled styling
-- `.is-<color>` → applies a registered color as accent color
+The `.checkbox`{c} class supports the following *modifier*{u} classes:
 
-## Child Elements
+- `is-failed`{m}: Applies the invalid style with a shake animation. *Also applied when the element or any ancestor matches `:invalid`{-} or `.is-invalid`{-}*.
+- `is-disabled`{m}: Applies the disabled style and locks interaction. *Also applied when the element or any ancestor matches `:disabled`{-} or `.is-disabled`{-}*.
 
-- `input[type="checkbox"]` → the checkbox input element
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap`{a} | `micro`{d} | Space between the checkbox and its label |
+| `radius`{a} | `normal`{d} | Checkbox border radius |
+| `decorator`{a} | `thickness`{d} | Checkmark stroke thickness |
+| `input`{a} | `height`{d} | Checkbox label row height |
+| `input`{a} | `checkbox`{d} | Checkbox width and height |
+| `input`{a} | `disabled-opacity`{d} | Disabled opacity |
+
+> This module depends on these `color()`:
+
+| Palette | Usage |
+| -- | -- |
+| `error`{d} | Invalid-state checkbox background and border color |
+
+> This module depends on these `variant()`:
+
+| Palette | Variant | Usage |
+| -- | -- | -- |
+| `error`{a} | `foreground`{d} | Invalid-state checkmark color |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `base`{a} | `accent`{d} | Focus and checked-state background and border color |
+| `input`{a} | `base`{a} | `accent-foreground`{d} | Checkmark color |
+| `input`{a} | `base`{a} | `border`{d} | Checkbox border color |
+| `input`{a} | `base`{a} | `disabled-border`{d} | Disabled checkbox border color |
+| `input`{a} | `base`{a} | `disabled-foreground`{d} | Disabled label and checkmark color |
+| `input`{a} | `base`{a} | `disabled-background`{d} | Disabled checkbox background color |
+
+> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `input`{a} | `$palette`{i} | `accent`{d} | Focus border and checked background color |
+| `input`{a} | `$palette`{i} | `accent-foreground`{d} | Checkmark color |
+
+::::::
