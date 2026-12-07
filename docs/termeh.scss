@@ -65,7 +65,7 @@
 @include termeh.use-checkbox($colors: "all");
 @include termeh.use-field($colors: "all");
 @include termeh.use-fieldset();
-@include termeh.use-form();
+@include termeh.use-form("all");
 @include termeh.use-input($gaps: "all", $colors: "all");
 @include termeh.use-radio($colors: "all");
 @include termeh.use-select($colors: "all");

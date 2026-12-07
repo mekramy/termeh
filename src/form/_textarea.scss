@@ -88,7 +88,7 @@
                 border-color: $accent;
             }
 
-            @each $name, $color in core.colors($includes: $colors) {
+            @each $name, $_ in core.colors($includes: $colors) {
                 $-accent: core.variant-for("input", $name, "accent");
 
                 &.is-#{$name} {

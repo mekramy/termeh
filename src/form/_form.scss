@@ -4,6 +4,7 @@
 ///
 /// Variants can be overridden by defining them explicitly or by registering a custom resolver for `box`.
 ///
+/// @param {null | "all" | List<String>} $colors [null] - Color names to include in the color variations
 /// @output Form styles and a loading overlay with a spinner
 ///
 /// @require {Variable<Length>} var("gap", "macro") - Bottom margin
@@ -16,8 +17,10 @@
 /// @require {Variable<Color>} variant-for("box", "base", "overlay-accent") - Loading spinner color
 /// @require {Variable<Color>} variant-for("box", "base", "overlay-background") - Loading overlay background color
 ///
+/// @require {Variable<Color>} variant-for("box", $name, "overlay-accent") - Loading spinner color for each included color variant
+///
 /// @require reset
-@mixin use-form() {
+@mixin use-form($colors: null) {
     $-overlay-opacity: core.var("overlay", "opacity");
     $-overlay-filter: core.var("overlay", "filter");
 
@@ -40,6 +43,16 @@
             &.is-loading {
                 @include core.overlay($overlay-background, $overlay-opacity, $overlay-filter);
                 @include core.loader($spinner-size, $overlay-accent, $decorator-thickness);
+            }
+
+            @each $name, $_ in core.colors($includes: $colors) {
+                &.is-#{$name} {
+                    &.is-loading {
+                        @include core.loader-color(
+                            core.variant-for("box", $name, "overlay-accent")
+                        );
+                    }
+                }
             }
         }
     }

@@ -124,7 +124,7 @@
                 }
             }
 
-            @each $name, $palette in core.colors($includes: $colors) {
+            @each $name, $_ in core.colors($includes: $colors) {
                 $-accent: core.variant-for("component", $name, "accent");
 
                 &.is-#{$name} {

@@ -72,7 +72,7 @@
                 }
             }
 
-            @each $name, $palette in core.colors($includes: $colors) {
+            @each $name, $_ in core.colors($includes: $colors) {
                 $-accent-color: core.variant-for("input", $name, "accent-text");
 
                 &.is-#{$name} {

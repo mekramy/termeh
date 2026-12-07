@@ -55,7 +55,7 @@
 /// @require {Variable<Color>} variant($name, "readable") - Text color of each color name
 @mixin use-text-colors($colors: null) {
     @include core.define-module("text-colors") {
-        @each $name, $palette in core.colors($includes: $colors) {
+        @each $name, $_ in core.colors($includes: $colors) {
             $readable: core.variant($name, "readable");
 
             .is-#{$name}-color {
