@@ -1,59 +1,61 @@
+---
+description: Build page and section headers with titles, subtitles, thumbnails, decorators, and gap and color modifier classes in a Termeh project.
+---
+
 # Header Module
 
-The **Header** module provides flexible heading layouts with optional thumbnails, sub-headers, decorators, and color or gap variants. Heading item (`h1`-`h6`) extends the _Element_ module.
+**Header**{k} provides a layout that combines an optional thumbnail with a stack of titles and subtitles, with options for *gap* and *color* modifier classes.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="4rem">
-  <div class="demo">
-    <div class="header">
-      <div class="icon is-massive thumbnail">
-        <img src="/assets/image.png" class="is-circular" alt="">
-      </div>
-      <div class="headers">
-        <h1>Main Title</h1>
-        <h3>
-          <span>Muted Subtitle</span>
-          <span class="filler"></span>
-          <strong>Strong Item</strong>
-        </h3>
-      </div>
-    </div>
-  </div>
-  <div class="demo">
-    <div class="header is-centered is-primary">
-      <div class="headers">
-        <h2>Centered Header</h2>
-        <h6>Muted Subtitle</h6>
+<llm-exclude>
+  <Preview height="4rem">
+    <div class="demo">
+      <div class="header">
+        <div class="icon is-massive thumbnail">
+          <img src="/assets/image.png" class="is-circular" alt="" />
+        </div>
+        <div class="headers">
+          <h1>Main Title</h1>
+          <h3>
+            <span>Muted Subtitle</span>
+            <span class="filler"></span>
+            <strong>Strong Item</strong>
+          </h3>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="demo">
-    <div class="header is-decorated">
-      <div class="headers">
-        <h2>Main Title</h2>
-        <h5>Decorated Header</h5>
+    <div class="demo">
+      <div class="header is-centered is-primary">
+        <div class="headers">
+          <h2>Centered Header</h2>
+          <h6>Muted Subtitle</h6>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="demo">
-    <div class="header is-maroon is-decorated">
-      <div class="icon is-massive thumbnail">
-        <img src="/assets/image.png" alt="">
-      </div>
-      <div class="headers">
-        <h2>Colorized Header</h2>
-        <h5>Decorated Header</h5>
+    <div class="demo">
+      <div class="header is-decorated">
+        <div class="headers">
+          <h2>Main Title</h2>
+          <h5>Decorated Header</h5>
+        </div>
       </div>
     </div>
-  </div>
-</Preview>
+    <div class="demo">
+      <div class="header is-maroon is-decorated">
+        <div class="icon is-massive thumbnail">
+          <img src="/assets/image.png" alt="" />
+        </div>
+        <div class="headers">
+          <h2>Colorized Header</h2>
+          <h5>Decorated Header</h5>
+        </div>
+      </div>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <div class="header">
@@ -86,63 +88,115 @@ The **Header** module provides flexible heading layouts with optional thumbnails
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-header` mixin emits the `.header`{c} class along with its *modifiers*.
 
-```scss
-@mixin use-header($colors: (), $gaps: ());
-```
-
-**Example:**
+::: signature
 
 ```scss
-@include termeh.use-header(("primary", "indigo"), ("normal", "large"));
+@mixin use-header($colors: null, $gaps: null) {}
 ```
 
-**Module:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
 
-This module is registered as `header` in the _presented modules_.
+```scss
+@include termeh.use-header(("primary", "indigo"), ("small", "large"));
+```
 
 :::
 
-## Child Elements
+::: mod
+This module is registered as `header` in the Termeh *module system* and requires the `reset`, `base-heading`, and `element` modules to be included first.
+:::
 
-- `.thumbnail` → heading icon or avatar
-- `.headers` → heading items container
+## Children
+
+The `.header`{c} class accepts the following *child*{u} elements:
+
+- `.thumbnail`{c}: Holds an icon or image beside the titles.
+- `.headers`{c}: Holds the titles and takes the remaining width.
+
+The `.headers`{c} child accepts the following *child*{u} elements:
+
+- `h1`{h}, `h2`{h}: Primary titles with a strong font weight.
+- `h3`{h}, `h4`{h}: Secondary titles with the muted color and the *meta* text size and weight.
+- `h5`{h}, `h6`{h}: Secondary titles with the muted color and the *meta* text size and weight and reduced opacity.
+
+The `h1`{h} - `h6`{h} elements inherit from [Element](/guide/component/element) and support all of its child elements.
 
 ## Modifiers
 
-- `.is-decorated` → adds a side border decoration
-- `.is-centered` → centers all text within the header
-- `.is-<gap>-gap` → applies a predefined spacing value
-- `.is-<color>` → applies a predefined accent color
+The `.header`{c} class supports the following *modifier*{u} classes:
 
-## Configuration
+- `is-decorated`{m}: Adds an accent border on the start side.
+- `is-centered`{m}: Centers the text and the content of the titles.
+- `is-paddingless`{m}: Removes the padding of the header.
+- `is-marginless`{m}: Removes the bottom margin of the header.
 
-This component uses the following dependencies for styling:
+:::::: block Color Modifiers
 
-::: dependencies
+Each color passed to `$colors`{v} emits a modifier class:
 
-Header module uses the following Termeh global _var_:
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
 
-| Component       | Variable        | Type          | Usage                        |
-|-----------------|-----------------|---------------|------------------------------|
-| **control**     | **weight**      | _Font Weight_ | Secondary header text weight |
-| **strong**      | **weight**      | _Font Weight_ | Primary header text weight   |
-| **control**     | **meta-size**   | _Number_      | Secondary header text size   |
-| **control**     | **meta-weight** | _Font Weight_ | Secondary header text weight |
-| **decorator**   | **size**        | _Number_      | Decorator thickness          |
-| **gap**         | **macro**       | _Number_      | Header gap and bottom margin |
-| **line-height** | **normal**      | _Number_      | Header line height           |
-
----
-
-Header module uses the following Termeh _color_ and _variant_:
-
-| Color     | Variant / Caution     | Usage                  |
-|-----------|-----------------------|------------------------|
-| **shade** | ==@throw on missing== | Decorator color        |
-| **shade** | **mute**              | Secondary header color |
-
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
 :::
+
+::::::
+
+:::::: block Gap Modifiers
+
+Each gap passed to `$gaps`{v} emits a modifier class:
+
+- `is-{$gap}-gap`{m}: Sets the gap between the thumbnail and the titles, and the padding of the header.
+
+::: see
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
+
+Any `child`{h} element inside `h1`{h} - `h6`{h} supports the following *modifier*{u} class:
+
+- `filler`{m}: Grows to fill the remaining space of its row.
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap`{a} | `macro`{d} | Header gap and bottom margin |
+| `line-height`{a} | `normal`{d} | Title line height |
+| `text`{a} | `strong-weight`{d} | Primary title text weight |
+| `decorator`{a} | `thickness`{d} | Decorator thickness |
+| `component`{a} | `meta-size`{d} | Secondary title text size |
+| `component`{a} | `meta-weight`{d} | Secondary title text weight |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `component`{a} | `base`{a} | `accent`{d} | Decorator color |
+| `component`{a} | `base`{a} | `muted`{d} | Secondary title text color |
+
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `component`{a} | `$palette`{i} | `accent`{d} | Decorator color |
+
+::::::

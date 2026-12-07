@@ -224,7 +224,7 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 | `table`{a} | `base`{a} | `column-separator`{d} | Column separator color |
 | `table`{a} | `base`{a} | `section-separator`{d} | Header and footer separator color |
 
-> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

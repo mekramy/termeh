@@ -1,39 +1,40 @@
+---
+description: Build cards with sections, separators, overlays, decorators, loading state, and gap, size, and color modifier classes in a Termeh project.
+---
+
 # Card Module
 
-The **Card** module provides a flexible container with sections, overlays, and decorators.
-It supports **colors**, **gaps**, **sizes**, and **state modifiers** such as loading and overlay.
+**Card**{k} provides a container for sections, separators, and overlays, with options for *decorators*, *loading and overlay states*, and *gap*, *size*, and *color* modifier classes.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="12rem">
-  <div class="demo">
-    <div class="card">
-      <div class="section is-header">Header</div>
-      <div class="section">Default Card</div>
-      <div class="separator is-attached"></div>
-      <div class="section is-secondary is-footer">Footer</div>
-    </div>
-  </div>
-  <div class="demo">
-    <div class="card is-indigo is-loading is-top-decorated">
-      <div class="section">lorem...</div>
-    </div>
-  </div>
-  <div class="demo">
-    <div class="card is-overlaid is-bottom-decorated">
-      <div class="section">lorem...</div>
-      <div class="overlay">
-        <p>This is an overlay</p>
+<llm-exclude>
+  <Preview height="12rem">
+    <div class="demo">
+      <div class="card">
+        <div class="section is-header">Header</div>
+        <div class="section">Default Card</div>
+        <div class="separator is-attached"></div>
+        <div class="section is-secondary is-footer">Footer</div>
       </div>
     </div>
-  </div>
-</Preview>
+    <div class="demo">
+      <div class="card is-indigo is-loading is-top-decorated">
+        <div class="section">lorem...</div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="card is-overlaid is-bottom-decorated">
+        <div class="section">lorem...</div>
+        <div class="overlay">
+          <p>This is an overlay</p>
+        </div>
+      </div>
+    </div>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <div class="card">
@@ -57,94 +58,155 @@ It supports **colors**, **gaps**, **sizes**, and **state modifiers** such as loa
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-card` mixin emits the `.card`{c} class along with its *modifiers*.
 
-```scss
-@mixin use-card($colors: (), $gaps: ());
-```
-
-**Example:**
+::: signature
 
 ```scss
-@include termeh.use-card(("primary", "danger"), ("macro", "small"));
+@mixin use-card($colors: null, $gaps: null) {}
 ```
 
-**Module:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
 
-This module is registered as `card` in the _presented modules_.
+```scss
+@include termeh.use-card(("primary", "indigo"), ("small", "large"));
+```
 
 :::
 
-## Child Elements
-
-- `.separator` → horizontal divider line
-- `.section` → content block inside a card
-- `.overlay` → overlay container, shown when the card has `.is-overlaid`. must be placed as the last child of the card
-
-## Modifiers Classes
-
-- `.is-loading` → adds a loading state
-- `.is-overlaid` → displays an overlay element
-- `.is-top-decorated` → adds a top border decoration
-- `.is-bottom-decorated` → adds a bottom border decoration
-- `.is-<gap>-gap` → applies a predefined spacing value
-- `.is-<color>` → applies a predefined accent color
-- `.is-<size>` → applies a predefined `box` size (default card width)
-
-## Section Modifiers
-
-- `.is-header` → header section, fixed to the top with adjusted margin
-- `.is-footer` → footer section, fixed to the bottom with adjusted margin
-- `.is-secondary` → applies section background styling
-- `.top-sticky` → sticks the section to the top of the card
-- `.bottom-sticky` → sticks the section to the bottom of the card
-
-## Separator Modifiers
-
-- `.is-attached` → full-width divider with no margin
-
-## Configuration
-
-This component uses the following dependencies for styling:
-
-::: dependencies
-
-Card module uses the following Termeh global _var_:
-
-| Component | Variable | Type | Usage |
-| - | - | - | - |
-| **gap** | **macro** | _Number_ | Spacing between card sections |
-| **radius** | **normal** | _Number_ | Card corner radius |
-| **decorator** | **size** | _Number_ | Decorator and loader thickness |
-| **decorator** | **spinner** | _Number_ | Loading spinner size |
-| **card** | **background** | _Color_ | Card background color |
-| ++ `var("box", "background")` `var("base", "background")` |
-| **card** | **foreground** | _Color_ | Card text color |
-| ++ `var("box", "foreground")` `var("base", "foreground")` |
-| **card** | **section** | _Color_ | Secondary section background |
-| ++ `var("box", "section")` `var("base", "section")` |
-| **card** | **separator** | _Color_ | Section separator color |
-| ++ `var("box", "separator")` `var("base", "separator")` |
-| **card** | **shadow** | _Box Shadow_ | Card shadow values |
-| ++ `var("box", "shadow")` |
-| **card** | **sizes** | _List_ | Card size variants |
-| ++ `var("box", "sizes")` |
-| **card** | **overlay-background** | _Color_ | Overlay background color |
-| ++ `var("box", "overlay-background")` `var("overlay", "background")` |
-| **card** | **overlay-foreground** | _Color_ | Overlay text color |
-| ++ `var("box", "overlay-foreground")` `var("overlay", "foreground")` |
-| **card** | **overlay-opacity** | _Number_ | Overlay opacity |
-| ++ `var("box", "overlay-opacity")` `var("overlay", "opacity")` |
-| **card** | **overlay-filter** | _Filter_ | Overlay backdrop filter |
-| ++ `var("box", "overlay-filter")` `var("overlay", "filter")` |
-
-Card module uses the following Termeh _color_:
-
-| Color       | Variant / Caution     | Usage                   |
-|-------------|-----------------------|-------------------------|
-| **shade**   | ==@throw on missing== | Decorator border color  |
-| **primary** | ==@throw on missing== | Overlay scrollbar color |
-
+::: mod
+This module is registered as `card` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
+
+## Children
+
+The `.card`{c} class accepts the following *child*{u} elements:
+
+- `.section`{c}: Represents a content block within the card.
+- `.separator`{c}: Represents a thin horizontal line between sections.
+- `.overlay`{c}: Represents the overlay layer that covers the card when `is-overlaid`{-} is applied.
+
+## Modifiers
+
+The `.card`{c} class supports the following *modifier*{u} classes:
+
+- `is-top-decorated`{m}: Adds an accent border on the top edge and removes the top corner radius.
+- `is-bottom-decorated`{m}: Adds an accent border on the bottom edge and removes the bottom corner radius.
+- `is-loading`{m}: Covers the card with an overlay and a loader.
+- `is-overlaid`{m}: Shows the `.overlay`{-} child. It has no effect while the card is loading.
+- `is-marginless`{m}: Removes the bottom margin of the card.
+
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
+
+:::::: block Gap Modifiers
+
+Each gap passed to `$gaps`{v} emits a modifier class:
+
+- `is-{$gap}-gap`{m}: Sets the card padding to the specified gap.
+
+::: see
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
+
+:::::: block Size Modifiers
+
+Each size in the *card sizes*{u} emits a modifier class:
+
+- `is-{size}`{m}: Sets the card width.
+
+::: see
+See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers by default.
+:::
+
+::::::
+
+The `section`{c} child supports the following *modifier*{u} classes:
+
+- `is-header`{m}: Places the section flush with the top edge of the card.
+- `is-footer`{m}: Places the section flush with the bottom edge of the card.
+- `is-secondary`{m}: Uses the secondary background color.
+- `is-attached`{m}: Removes the section padding.
+- `top-sticky`{m}: Sticks the section to the top of the card while scrolling.
+- `bottom-sticky`{m}: Sticks the section to the bottom of the card while scrolling.
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap`{a} | `macro`{d} | Bottom margin of the card |
+| `radius`{a} | `normal`{d} | Corner radius |
+| `decorator`{a} | `thickness`{d} | Decorator border and loader thickness |
+| `decorator`{a} | `spinner`{d} | Loader size |
+| `padding`{a} | `container`{d} | Card padding |
+| `card`{a} | `opacity`{d} | Background opacity |
+| ++ **Defaults To:** `var("box", "opacity")`{scss} | | |
+| `card`{a} | `backdrop-filter`{d} | Backdrop filter |
+| ++ **Defaults To:** `var("box", "backdrop-filter")`{scss} | | |
+| `card`{a} | `shadow`{d} | Card shadow |
+| ++ **Defaults To:** `var("box", "shadow")`{scss} | | |
+| `card`{a} | `overlay-opacity`{d} | Overlay opacity |
+| ++ **Defaults To:** `var("box", "overlay-opacity")`{scss}, `var("overlay", "opacity")`{scss} | | |
+| `card`{a} | `overlay-filter`{d} | Overlay backdrop filter |
+| ++ **Defaults To:** `var("box", "overlay-filter")`{scss}, `var("overlay", "filter")`{scss} | | |
+
+> This module depends on these `value()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `card`{a} | `sizes`{d} | List of size names and widths |
+| ++ **Defaults To:** `value("box", "sizes")`{scss} | | |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `card`{a} | `base`{a} | `foreground`{d} | Text color |
+| ++ **Defaults To:** `variant-for("box", "base", "foreground")`{scss} | | | |
+| `card`{a} | `base`{a} | `background`{d} | Background color |
+| ++ **Defaults To:** `variant-for("box", "base", "background")`{scss} | | | |
+| `card`{a} | `base`{a} | `surface`{d} | Secondary section background color |
+| ++ **Defaults To:** `variant-for("box", "base", "surface")`{scss} | | | |
+| `card`{a} | `base`{a} | `separator`{d} | Separator color |
+| ++ **Defaults To:** `variant-for("box", "base", "separator")`{scss} | | | |
+| `card`{a} | `base`{a} | `overlay-accent`{d} | Overlay loader color |
+| ++ **Defaults To:** `variant-for("box", "base", "overlay-accent")`{scss} | | | |
+| `card`{a} | `base`{a} | `overlay-foreground`{d} | Overlay text color |
+| ++ **Defaults To:** `variant-for("box", "base", "overlay-foreground")`{scss} | | | |
+| `card`{a} | `base`{a} | `overlay-background`{d} | Overlay background color |
+| ++ **Defaults To:** `variant-for("box", "base", "overlay-background")`{scss} | | | |
+| `component`{a} | `base`{a} | `accent`{d} | Scrollbar and decorator color |
+
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `component`{a} | `$palette`{i} | `accent`{d} | Scrollbar, decorator, and loader color |
+
+::::::

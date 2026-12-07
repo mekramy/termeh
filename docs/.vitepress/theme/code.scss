@@ -160,9 +160,12 @@
             }
         }
 
-        &.is--,
-        &.is-scss {
+        &.is-- {
+            padding: 0;
+            font-style: oblique;
             background: none;
+            color: var(--vp-c-brand-1);
+            filter: grayscale(0.25);
         }
     }
 

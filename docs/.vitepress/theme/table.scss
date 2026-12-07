@@ -71,6 +71,13 @@
                         color: var(--vp-c-text-3);
                     }
 
+                    code {
+                        opacity: 0.75;
+                        padding: 0.3em 0.6em;
+                        font-weight: 400;
+                        font-style: oblique;
+                    }
+
                     > :not(:first-child) {
                         margin-inline-start: 8px;
                     }

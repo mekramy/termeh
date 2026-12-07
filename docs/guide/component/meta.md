@@ -1,132 +1,121 @@
+---
+description: Show secondary information as muted inline text with size and color modifier classes in a Termeh project.
+---
+
 # Meta Module
 
-The **Meta** module provides inline meta information elements with configurable colors, sizes, action/hover states, loading spinners, and disabled handling.
-It extends the base _Element_ module.
+**Meta**{k} provides a muted inline style for secondary text with options for *colors* and *sizes* modifier classes.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <div class="meta">Default</div>
-    <button class="meta is-action">
-      <span class="icon">
-        <!--@include: ../icon.svg-->
-      </span>
-      <span>Clickable</span>
-    </button>
-    <div class="meta is-loading">Loading</div>
-    <div class="meta is-disabled">Disabled</div>
-  </div>
-  <div class="demo">
-    <div class="meta is-primary">Primary</div>
-    <div class="meta is-primary is-action">
-      <span class="icon">
-        <!--@include: ../icon.svg-->
-      </span>
-      <span>Clickable</span>
+<llm-exclude>
+  <Preview height="3rem">
+    <div class="demo">
+      <div class="gaper is-auto">
+        <div class="meta">Default</div>
+        <div class="meta is-primary">Primary</div>
+        <div class="meta is-indigo">Indigo</div>
+        <div class="meta is-maroon">Maroon</div>
+      </div>
     </div>
-    <div class="meta is-primary is-loading">Loading</div>
-    <div class="meta is-primary is-disabled">Disabled</div>
-  </div>
-  <div class="demo">
-    <div class="meta is-indigo">Indigo</div>
-    <div class="meta is-indigo is-action">
-      <span class="icon">
-        <!--@include: ../icon.svg-->
-      </span>
-      <span>Clickable</span>
-    </div>
-    <div class="meta is-indigo is-loading">Loading</div>
-    <div class="meta is-indigo is-disabled">Disabled</div>
-  </div>
-  <div class="demo">
-    <div class="meta is-maroon">Maroon</div>
-    <div class="meta is-maroon is-action">
-      <span class="icon">
-        <!--@include: ../icon.svg-->
-      </span>
-      <span>Clickable</span>
-    </div>
-    <div class="meta is-maroon is-loading">Loading</div>
-    <div class="meta is-maroon is-disabled">Disabled</div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <div class="meta">Default</div>
-<button class="meta is-action">
-  <span class="icon">...</span>
-  <span>Clickable</span>
-</button>
-<div class="meta is-loading">Loading</div>
-<div class="meta is-disabled">Disabled</div>
 <div class="meta is-primary">Primary</div>
-<div class="meta is-primary is-action">
-  <span class="icon">...</span>
-  <span>Clickable</span>
-</div>
-<div class="meta is-primary is-loading">Loading</div>
-<div class="meta is-primary is-disabled">Disabled</div>
+<div class="meta is-indigo">Indigo</div>
+<div class="meta is-maroon">Maroon</div>
 ```
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-meta` mixin emits the `.meta`{c} class along with its *modifiers*.
+
+::: signature
 
 ```scss
-@mixin use-meta($colors: (), $sizes: ());
+@mixin use-meta($colors: null, $sizes: null) {}
 ```
 
-**Example:**
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-meta(("primary", "green"), ("small", "medium"));
 ```
 
-**Module:**
-
-This module is registered as `meta` in the _presented modules_.
-
 :::
+
+::: mod
+This module is registered as `meta` in the Termeh *module system* and requires the `reset` and `element` modules to be included first.
+:::
+
+## Children
+
+The `.meta`{c} class inherits from [Element](/guide/component/element) and supports all of its child elements.
 
 ## Modifiers
 
-- `.is-action` → makes icon clickable
-- `.is-loading` → applies loading state
-- `.is-disabled` → applies disabled state
-- `.is-<size>` → applies a registered size as font size
-- `.is-<color>` → applies a registered color as accent color
+The `.meta`{c} class supports the following *modifier*{u} classes:
 
-## Configuration
+:::::: block Color Modifiers
 
-This component uses the following dependencies for styling:
+Each color passed to `$colors`{v} emits a modifier class:
 
-::: dependencies
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
 
-Meta module uses the following Termeh global _var_:
-
-| Component     | Variable        | Type          | Usage                     |
-|---------------|-----------------|---------------|---------------------------|
-| **decorator** | **size**        | _Number_      | Loading spinner thickness |
-| **control**   | **height**      | _Number_      | Meta element height       |
-| **control**   | **meta-size**   | _Number_      | Default text size         |
-| **control**   | **meta-weight** | _Font Weight_ | Default text weight       |
-
----
-
-Meta module uses the following Termeh _variant_:
-
-| Color     | Variant         | Usage                          |
-|-----------|-----------------|--------------------------------|
-| **shade** | **mute**        | Default text color             |
-| **shade** | **mute-active** | Action hover and spinner color |
-
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
 :::
+
+::::::
+
+:::::: block Size Modifiers
+
+Each size passed to `$sizes`{v} emits a modifier class:
+
+- `is-{$size}`{m}: Sets the font size for the specified size.
+
+::: see
+See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registers by default.
+:::
+
+::::::
+
+## Customization
+
+Customize this module by *overriding* the values below.
+
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
+:::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `component`{a} | `meta-size`{d} | Text size |
+| `component`{a} | `meta-weight`{d} | Text weight |
+
+> This module depends on these `variant-for()`:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `component`{a} | `base`{a} | `muted`{d} | Text color |
+
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `component`{a} | `$palette`{i} | `muted`{d} | Text color |
+
+::::::

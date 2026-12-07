@@ -193,7 +193,7 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 | `input`{a} | `base`{a} | `disabled-foreground`{d} | Disabled text color |
 | `input`{a} | `base`{a} | `disabled-background`{d} | Disabled background color |
 
-> Each *modifier class* uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |

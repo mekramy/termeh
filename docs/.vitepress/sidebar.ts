@@ -1,110 +1,84 @@
 export default [
     {
-        text: "Introduction",
-        collapsed: false,
+        text: "Getting Started",
+        collapsed: true,
         items: [
             {
                 text: "Introduction",
                 link: "/guide/introduction",
             },
-            { text: "Configuration", link: "/guide/configuration" },
+            {
+                text: "Extending",
+                link: "/guide/extending",
+            },
+            {
+                text: "Browser Support",
+                link: "/guide/browser-support",
+            },
+            {
+                text: "AI & LLMs",
+                link: "/guide/ai",
+            },
         ],
     },
     {
-        text: "Core Concept",
+        text: "Components",
         collapsed: true,
         items: [
             {
-                text: "Core Concepts",
-                link: "/guide/core/intro",
+                text: "Icon",
+                link: "/guide/component/icon",
             },
             {
-                text: "Modules",
-                link: "/guide/core/modules",
+                text: "Avatar",
+                link: "/guide/component/avatar",
             },
             {
-                text: "Theming",
-                link: "/guide/core/scheme",
+                text: "Element",
+                link: "/guide/component/element",
             },
             {
-                text: "Variable",
-                link: "/guide/core/variable",
+                text: "Meta",
+                link: "/guide/component/meta",
             },
             {
-                text: "Color",
-                link: "/guide/core/color",
+                text: "Link",
+                link: "/guide/component/link",
             },
             {
-                text: "Gap",
-                link: "/guide/core/gap",
+                text: "Tag",
+                link: "/guide/component/tag",
             },
             {
-                text: "Text",
-                link: "/guide/core/text",
+                text: "Action",
+                link: "/guide/component/action",
             },
             {
-                text: "Unit",
-                link: "/guide/core/unit",
+                text: "Button",
+                link: "/guide/component/button",
             },
             {
-                text: "Flexbox",
-                link: "/guide/core/flex",
+                text: "Card",
+                link: "/guide/component/card",
             },
             {
-                text: "Responsive",
-                link: "/guide/core/responsive",
+                text: "Header",
+                link: "/guide/component/header",
             },
             {
-                text: "UI",
-                link: "/guide/core/ui",
+                text: "Breadcrumb",
+                link: "/guide/component/breadcrumb",
             },
             {
-                text: "Utils",
-                link: "/guide/core/utils",
-            },
-            {
-                text: "Palette",
-                link: "/guide/core/palette",
-            },
-            {
-                text: "Contrast",
-                link: "/guide/core/contrast",
+                text: "Skeleton",
+                link: "/guide/component/skeleton",
             },
         ],
     },
     {
-        text: "Generic",
+        text: "Layouts",
         collapsed: true,
-        items: [
-            {
-                text: "Generic Module",
-                link: "/guide/generic/intro",
-            },
-            {
-                text: "Mini Reset",
-                link: "/guide/generic/minireset",
-            },
-            {
-                text: "Base Styles",
-                link: "/guide/generic/base",
-            },
-            {
-                text: "Heading Styles",
-                link: "/guide/generic/heading",
-            },
-            {
-                text: "Image Styles",
-                link: "/guide/generic/image",
-            },
-            {
-                text: "Table Styles",
-                link: "/guide/generic/table",
-            },
-        ],
-    },
-    {
-        text: "Layout",
-        collapsed: true,
+
         items: [
             {
                 text: "Container",
@@ -121,6 +95,10 @@ export default [
             {
                 text: "Wrapper",
                 link: "/guide/layout/wrapper",
+            },
+            {
+                text: "Center",
+                link: "/guide/layout/center",
             },
             {
                 text: "Padder",
@@ -141,7 +119,7 @@ export default [
         ],
     },
     {
-        text: "Form",
+        text: "Forms",
         collapsed: true,
         items: [
             {
@@ -179,53 +157,33 @@ export default [
         ],
     },
     {
-        text: "Component",
+        text: "Generic",
         collapsed: true,
         items: [
             {
-                text: "Button",
-                link: "/guide/component/button",
+                text: "Generics",
+                link: "/guide/generic/intro",
             },
             {
-                text: "Card",
-                link: "/guide/component/card",
+                text: "Reset",
+                link: "/guide/generic/reset",
             },
             {
-                text: "Header",
-                link: "/guide/component/header",
+                text: "Heading Styles",
+                link: "/guide/generic/heading",
             },
             {
-                text: "Icon",
-                link: "/guide/component/icon",
+                text: "Image Styles",
+                link: "/guide/generic/image",
             },
             {
-                text: "Element",
-                link: "/guide/component/element",
-            },
-            {
-                text: "Meta",
-                link: "/guide/component/meta",
-            },
-            {
-                text: "Tag",
-                link: "/guide/component/tag",
-            },
-            {
-                text: "Link",
-                link: "/guide/component/link",
-            },
-            {
-                text: "Action",
-                link: "/guide/component/action",
-            },
-            {
-                text: "Breadcrumb",
-                link: "/guide/component/breadcrumb",
+                text: "Table Styles",
+                link: "/guide/generic/table",
             },
         ],
     },
     {
-        text: "Helper",
+        text: "Helpers",
         collapsed: true,
         items: [
             {
@@ -243,6 +201,64 @@ export default [
             {
                 text: "Typography Helpers",
                 link: "/guide/helper/typography",
+            },
+        ],
+    },
+    {
+        text: "Customization",
+        collapsed: true,
+        items: [
+            { text: "Variables", link: "/guide/config/variables" },
+            { text: "Colors", link: "/guide/config/colors" },
+            { text: "Gaps", link: "/guide/config/gaps" },
+            { text: "Sizes", link: "/guide/config/sizes" },
+            { text: "Animations", link: "/guide/config/animations" },
+        ],
+    },
+    {
+        text: "API Reference",
+        collapsed: true,
+        items: [
+            {
+                text: "Overview",
+                link: "/guide/reference/overview",
+            },
+            {
+                text: "Variable",
+                link: "/guide/reference/variable",
+            },
+            {
+                text: "Palette",
+                link: "/guide/reference/palette",
+            },
+            {
+                text: "Resolver",
+                link: "/guide/reference/resolver",
+            },
+            {
+                text: "Gap",
+                link: "/guide/reference/gap",
+            },
+            {
+                text: "Size",
+                link: "/guide/reference/size",
+            },
+
+            {
+                text: "UI Utility",
+                link: "/guide/reference/ui-utility",
+            },
+            {
+                text: "Responsive",
+                link: "/guide/reference/responsive",
+            },
+            {
+                text: "Mixins",
+                link: "/guide/reference/mixin",
+            },
+            {
+                text: "Utilities",
+                link: "/guide/reference/utility",
             },
         ],
     },

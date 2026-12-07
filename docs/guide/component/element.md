@@ -1,26 +1,28 @@
+---
+description: Style inline content such as text, emphasis, and icons in a single centered row with the Element base class in a Termeh project.
+---
+
 # Element Module
 
-The **Element** module provides a flexible base wrapper for inline elements with configurable font size, gaps, height, weight, and strong emphasis handling.
+**Element**{k} provides a base wrapper for *inline content*, *text emphasis*, *superscripts*, and *icons*, arranging children in a single centered row.
 
-::: tabs
-
-== Preview
+::: demo
 
 <!-- markdownlint-disable MD033 -->
-<Preview height="3rem">
-  <div class="demo">
-    <div class="element">
-      <div class="icon is-shade">
-        <!--@include: ../icon.svg-->
+<llm-exclude>
+  <Preview height="3rem">
+    <div class="demo">
+      <div class="element">
+        <div class="icon is-shade">
+          <!--@include: ../icon.svg-->
+        </div>
+        <span>Normal</span><b>Bold</b><i>Italic</i><u>Underline</u><s>Strike</s
+        ><sup>Sup</sup><sub>Sub</sub><small>Small</small>
       </div>
-      <span>Normal</span><b>Bold</b><i>Italic</i><u>Underline</u><s>Strike</s
-      ><sup>Sup</sup><sub>Sub</sub><small>Small</small>
     </div>
-  </div>
-</Preview>
+  </Preview>
+</llm-exclude>
 <!-- markdownlint-enable MD033 -->
-
-== Source
 
 ```html
 <div class="element">
@@ -34,54 +36,55 @@ The **Element** module provides a flexible base wrapper for inline elements with
 
 :::
 
-::: definition
+## Usage
 
-**Signature:**
+The `use-element` mixin emits the `.element`{c} class and its *child styles*.
 
 ```scss
-@mixin use-element();
+@mixin use-element() {}
 ```
-
-**Example:**
 
 ```scss
 @include termeh.use-element();
 ```
 
-**Module:**
-
-This module is registered as `element` in the _presented modules_.
-
+::: mod
+This module is registered as `element` in the Termeh *module system* and requires the `reset` module to be included first.
 :::
 
-## Child Elements
+## Children
 
-- `b`, `strong` → applies strong inline style
-- `i`, `em` → applies italic inline style
-- `u`, `ins` → applies underline style
-- `s`, `del` → applies strikethrough style with smaller font
-- `sup` → applies superscript style with smaller top-aligned text
-- `sub` → applies subscript style with smaller bottom-aligned text
-- `small` → applies smaller text style
-- `.icon` → applies inline icon style, inherits text color
+The `.element`{c} class accepts the following *child*{u} elements:
 
-## Configuration
+- `b`{h}, `strong`{h}: Bold text content.
+- `i`{h}, `em`{h}: Italic text content.
+- `u`{h}, `ins`{h}: Underlined text content.
+- `s`{h}, `del`{h}: Strikethrough text content.
+- `sup`{h}: Superscript text content.
+- `sub`{h}: Subscript text content.
+- `small`{h}: Small text content.
+- `span`{h}: Normal text content.
+- `.icon`{c}: Icon element.
 
-This component uses the following dependencies for styling:
+## Customization
 
-::: dependencies
+Customize this module by *overriding* the values below.
 
-Element module uses the following Termeh global _var_:
-
-| Component   | Variable   | Type          | Usage                                            |
-|-------------|------------|---------------|--------------------------------------------------|
-| **gap**     | **micro**  | _Number_      | Spacing between items and after non-final icons  |
-| **small**   | **size**   | _Number_      | Text size for s, del, sub, sup, and small        |
-| **small**   | **weight** | _Font Weight_ | Text weight for s, del, sub, sup, and small      |
-| **strong**  | **weight** | _Font Weight_ | Text weight for b and strong                     |
-| **control** | **weight** | _Font Weight_ | Base text weight; small and strong use their own |
-| **control** | **height** | _Number_      | Line height for the element and its text         |
-
----
-
+::: warn
+Overriding *global configuration* values *affects*{u} every component that **relies on them**!
 :::
+
+:::::: block dependencies
+
+> This module depends on these `var()`:
+
+| Component | Property | Usage |
+| -- | -- | -- |
+| `gap`{a} | `micro`{d} | Space between items and after non-final icons |
+| `text`{a} | `small-size`{d} | Text size for `s`{-}, `del`{-}, `sub`{-}, `sup`{-}, and `small`{-} |
+| `text`{a} | `small-weight`{d} | Text weight for `s`{-}, `del`{-}, `sub`{-}, `sup`{-}, and `small`{-} |
+| `text`{a} | `strong-weight`{d} | Text weight for `b`{-} and `strong`{-} |
+| `component`{a} | `weight`{d} | Base text weight |
+| `component`{a} | `height`{d} | Line height of the element and its text |
+
+::::::
