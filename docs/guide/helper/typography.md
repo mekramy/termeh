@@ -49,7 +49,7 @@ The `use-text-colors` mixin emits an colorize text modifier for each selected co
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in the modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in the modifier classes |
 
 ```scss
 @include termeh.use-text-colors(("primary", "error"));
@@ -91,7 +91,7 @@ The `use-text-sizes` mixin emits a text size modifier for each selected size.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in the modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in the modifier classes |
 
 ```scss
 @include termeh.use-text-sizes(("small", "large"));
@@ -123,7 +123,7 @@ The `use-text-weights` mixin emits a font-weight modifier for each selected weig
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$weights`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Weights to include in the modifier classes |
+| `$weights`{v} | *[string]*{t}, *all*{t}, *null*{t} | Weights to include in the modifier classes |
 
 ```scss
 @include termeh.use-text-weights(("normal", "bold"));
@@ -155,7 +155,7 @@ The `use-text-aligns` mixin emits a text align modifier for each selected aligns
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$aligns`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Alignments to include in the modifier classes |
+| `$aligns`{v} | *[string]*{t}, *all*{t}, *null*{t} | Alignments to include in the modifier classes |
 
 ```scss
 @include termeh.use-text-aligns(("start", "center"));

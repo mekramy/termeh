@@ -46,8 +46,8 @@ The `use-link` mixin emits the `.link`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-link(("primary", "green"), ("small", "large"));
@@ -117,9 +117,9 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |
-| `component`{a} | `base`{a} | `accent`{m} | Loader color |
-| `component`{a} | `base`{a} | `accent-text`{m} | Link text color |
-| `component`{a} | `base`{a} | `disabled-text`{m} | Text color when disabled |
+| `component`{a} | `base`{a} | `accent`{d} | Loader color |
+| `component`{a} | `base`{a} | `accent-text`{d} | Link text color |
+| `component`{a} | `base`{a} | `disabled-text`{d} | Text color when disabled |
 
 > Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
 

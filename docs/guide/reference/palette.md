@@ -342,8 +342,8 @@ It registers each returned *color*{u} and its *scheme overrides*{u} in the **sch
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | The palette names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | The palette names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | The palette names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | The palette names to exclude |
 
 ```scss
 @each $name, $color in termeh.colors($excludes: ("error",)) {

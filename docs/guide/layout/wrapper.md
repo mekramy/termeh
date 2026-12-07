@@ -56,7 +56,7 @@ The `use-wrapper` mixin emits the `.wrapper`{c} class along with its *modifiers*
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-wrapper(("small", "medium"));

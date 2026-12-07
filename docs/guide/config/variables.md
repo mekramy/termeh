@@ -188,7 +188,7 @@ Settings for grid layouts, including column units.
 @include termeh.define("grid", "units", (5 12));
 ```
 
-- `units`{m} *list\<number\>*{t} - Column units for the grid layout.
+- `units`{m} *[number]*{t} - Column units for the grid layout.
 
 ## Inputs
 
@@ -244,7 +244,7 @@ Shared settings for buttons, links, badges, and similar components.
 - `skeleton-opacity`{m} *number*{t} - Opacity of skeleton placeholders.
 - `outline-opacity`{m} *number*{t} - Opacity of focused outlines.
 - `disabled-opacity`{m} *number*{t} - Opacity of disabled components.
-- `skeleton-ratios`{m} *list\<tuple\>*{t} - Aspect ratios of skeleton blocks, each defined as a tuple of width and height.
+- `skeleton-ratios`{m} *[tuple]*{t} - Aspect ratios of skeleton blocks, each defined as a tuple of width and height.
 
 ## Boxes
 
@@ -275,5 +275,5 @@ Defaults for cards, modals, and other box-like components.
 - `backdrop-filter`{m} *string*{t} - Backdrop filter of boxes.
 - `overlay-opacity`{m} *number*{t} - Opacity of box overlays.
 - `overlay-filter`{m} *string*{t} - Filter of box overlays.
-- `shadow`{m} *list*{t} - Box-Shadow of boxes.
-- `sizes`{m} *list\<tuple\>*{t} - Available box sizes, each defined as a tuple of name and size.
+- `shadow`{m} *box-shadow*{t} - Box-Shadow of boxes.
+- `sizes`{m} *[tuple]*{t} - Available box sizes, each defined as a tuple of name and size.

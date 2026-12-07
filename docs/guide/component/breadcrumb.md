@@ -72,7 +72,7 @@ The `use-breadcrumb` mixin emits the `.breadcrumb`{c} class along with its *modi
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-breadcrumb(("primary", "green"));

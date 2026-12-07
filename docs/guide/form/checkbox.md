@@ -76,7 +76,7 @@ The `use-checkbox` mixin emits the `.checkbox`{c} class along with its *modifier
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-checkbox(("primary", "error"));
@@ -92,7 +92,7 @@ This module is registered as `form-checkbox` in the Termeh *module system* and r
 
 The `.checkbox`{c} class accepts the following *child*{u} element:
 
-- `<input type="checkbox">`{m}: Renders the checkbox box and shows a checkmark when checked.
+- `<input type="checkbox">`{e}: Renders the checkbox box and shows a checkmark when checked.
 
 ## Modifiers
 

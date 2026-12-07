@@ -25,7 +25,7 @@ export function inlineTokens(
         const token = tokens[idx];
 
         // Handle arg code
-        const lang = hasTag(token, "a", "d", "v", "m", "-", "i", "c", "h");
+        const lang = hasTag(token, "a", "d", "v", "m", "e", "-", "i", "c", "h");
         if (lang) {
             return `<code class="is-${lang}">${highlightPlaceholders(md, token.content)}</code>`;
         }

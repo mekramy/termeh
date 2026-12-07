@@ -70,8 +70,8 @@ The `use-card` mixin emits the `.card`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in gap modifier classes |
 
 ```scss
 @include termeh.use-card(("primary", "indigo"), ("small", "large"));
@@ -87,9 +87,9 @@ This module is registered as `card` in the Termeh *module system* and requires t
 
 The `.card`{c} class accepts the following *child*{u} elements:
 
-- `.section`{c}: Represents a content block within the card.
-- `.separator`{c}: Represents a thin horizontal line between sections.
-- `.overlay`{c}: Represents the overlay layer that covers the card when `is-overlaid`{-} is applied.
+- `.section`{e}: Represents a content block within the card.
+- `.separator`{e}: Represents a thin horizontal line between sections.
+- `.overlay`{e}: Represents the overlay layer that covers the card when `is-overlaid`{-} is applied.
 
 ## Modifiers
 
@@ -137,7 +137,7 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ::::::
 
-The `section`{c} child supports the following *modifier*{u} classes:
+The `.section`{c} child supports the following *modifier*{u} classes:
 
 - `is-header`{m}: Places the section flush with the top edge of the card.
 - `is-footer`{m}: Places the section flush with the bottom edge of the card.

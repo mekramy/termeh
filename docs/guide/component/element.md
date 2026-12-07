@@ -56,15 +56,15 @@ This module is registered as `element` in the Termeh *module system* and require
 
 The `.element`{c} class accepts the following *child*{u} elements:
 
-- `b`{h}, `strong`{h}: Bold text content.
-- `i`{h}, `em`{h}: Italic text content.
-- `u`{h}, `ins`{h}: Underlined text content.
-- `s`{h}, `del`{h}: Strikethrough text content.
-- `sup`{h}: Superscript text content.
-- `sub`{h}: Subscript text content.
-- `small`{h}: Small text content.
-- `span`{h}: Normal text content.
-- `.icon`{c}: Icon element.
+- `<b>`{e}, `<strong>`{e}: Bold text content.
+- `<i>`{e}, `<em>`{e}: Italic text content.
+- `<u>`{e}, `<ins>`{e}: Underlined text content.
+- `<s>`{e}, `<del>`{e}: Strikethrough text content.
+- `<sup>`{e}: Superscript text content.
+- `<sub>`{e}: Subscript text content.
+- `<small>`{e}: Small text content.
+- `<span>`{e}: Normal text content.
+- `.icon`{e}: Icon element.
 
 ## Customization
 

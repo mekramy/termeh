@@ -100,8 +100,8 @@ The `use-header` mixin emits the `.header`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in gap modifier classes |
 
 ```scss
 @include termeh.use-header(("primary", "indigo"), ("small", "large"));
@@ -117,16 +117,16 @@ This module is registered as `header` in the Termeh *module system* and requires
 
 The `.header`{c} class accepts the following *child*{u} elements:
 
-- `.thumbnail`{c}: Holds an icon or image beside the titles.
-- `.headers`{c}: Holds the titles and takes the remaining width.
+- `.thumbnail`{e}: Holds an icon or image beside the titles.
+- `.headers`{e}: Holds the titles and takes the remaining width.
 
 The `.headers`{c} child accepts the following *child*{u} elements:
 
-- `h1`{h}, `h2`{h}: Primary titles with a strong font weight.
-- `h3`{h}, `h4`{h}: Secondary titles with the muted color and the *meta* text size and weight.
-- `h5`{h}, `h6`{h}: Secondary titles with the muted color and the *meta* text size and weight and reduced opacity.
+- `<h1>`{e}, `<h2>`{e}: Primary titles with a strong font weight.
+- `<h3>`{e}, `<h4>`{e}: Secondary titles with the muted color and the *meta* text size and weight.
+- `<h5>`{e}, `<h6>`{e}: Secondary titles with the muted color and the *meta* text size and weight and reduced opacity.
 
-The `h1`{h} - `h6`{h} elements inherit from [Element](/guide/component/element) and support all of its child elements.
+The `<h1>`{e} - `<h6>`{e} elements inherit from [Element](/guide/component/element) and support all of its child elements.
 
 ## Modifiers
 
@@ -161,7 +161,7 @@ See [Default Gaps](/guide/config/gaps) to learn about the gaps Termeh registers 
 
 ::::::
 
-Any `child`{h} element inside `h1`{h} - `h6`{h} supports the following *modifier*{u} class:
+Any `child`{h} element inside `<h1>`{e} - `<h6>`{e} supports the following *modifier*{u} class:
 
 - `filler`{m}: Grows to fill the remaining space of its row.
 

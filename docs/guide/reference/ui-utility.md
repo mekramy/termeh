@@ -21,8 +21,8 @@ Returns the available **align-items**{k} values for flex layouts, *optionally fi
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Alignment names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
 
 ```scss
 .my-flex {
@@ -56,8 +56,8 @@ Returns the available **justify-content**{k} values for flex layouts, *optionall
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Justification names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Justification names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Justification names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Justification names to exclude |
 
 ```scss
 .my-flex {
@@ -92,8 +92,8 @@ Returns the available **text alignment**{k} values, *optionally filtered by name
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Alignment names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Alignment names to exclude |
 
 ```scss
 p {
@@ -127,8 +127,8 @@ Returns a map of **font weight**{k} names and their values, *optionally filtered
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Weight names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Weight names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Weight names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Weight names to exclude |
 
 ```scss
 span {

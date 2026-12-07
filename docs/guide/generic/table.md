@@ -115,7 +115,7 @@ The `use-table` mixin emits the *table*{u} styles along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Colors to include in modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in modifier classes |
 
 ```scss
 @include termeh.use-table(("primary", "error"));

@@ -51,7 +51,7 @@ The `use-image` mixin emits the *image*{u} styles along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$sizes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Sizes to include in modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in modifier classes |
 
 ```scss
 @include termeh.use-image($sizes: "all");

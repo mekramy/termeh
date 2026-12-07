@@ -5,7 +5,7 @@ description: Apply consistent typographic styles to h1 to h6 headings in a Terme
 
 # Heading Module
 
-**Headings**{k} apply consistent typography to HTML headings from `<h1>`{-} to `<h6>`{-}, creating a clear visual hierarchy through *font size* and *line height*.
+**Headings**{k} apply consistent typography to HTML headings from `<h1>`{e} to `<h6>`{e}, creating a clear visual hierarchy through *font size* and *line height*.
 
 ::: demo
 

@@ -48,8 +48,8 @@ The `use-landscape` mixin emits the `.landscape`{c} class along with its *modifi
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
-| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *[string]*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-landscape(("small", "medium"), "all");
@@ -141,6 +141,6 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 
 | Palette | Usage |
 | -- | -- |
-| `primary`{a} | Accent color of the scrollbar |
+| `primary`{d} | Accent color of the scrollbar |
 
 ::::::

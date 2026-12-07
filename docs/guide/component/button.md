@@ -133,8 +133,8 @@ The `use-button` mixin emits the `.button`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-button(("primary", "success"), ("small", "large"));
@@ -154,7 +154,7 @@ The `.button`{c} class inherits from [Element](/guide/component/element) and sup
 
 The `.button`{c} class supports the following *modifier*{u} classes:
 
-- `is-cta`{m}: Lets the button grow to fill the remaining space in `.buttons`{c} container.
+- `is-cta`{m}: Lets the button grow to fill the remaining space in `.buttons`{a} container.
 - `is-icon`{m}: Makes the button a fixed square for a single icon.
 - `is-simple`{m}: Uses a transparent background and the simple text color.
 - `is-light`{m}: Uses the light colors of the selected color. *Use it together with a color modifier class*.
@@ -186,7 +186,7 @@ See [Default Sizes](/guide/config/sizes) to learn about the sizes Termeh registe
 
 ::::::
 
-Any `child`{h} element inside `.buttons`{c} container supports the following *modifier*{u} class:
+Any `child`{h} element inside `.buttons`{a} container supports the following *modifier*{u} class:
 
 - `filler`{m}: Makes the element grow to fill the remaining space within the `.buttons`{-} container.
 

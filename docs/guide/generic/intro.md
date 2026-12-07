@@ -18,8 +18,8 @@ The `use-generic` mixin emits the generic base styles along with modifier classe
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$image-sizes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Image sizes to include in modifier classes |
-| `$table-colors`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Table colors to include in modifier classes |
+| `$image-sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Image sizes to include in modifier classes |
+| `$table-colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Table colors to include in modifier classes |
 
 ```scss
 @include termeh.use-generic();

@@ -10,6 +10,10 @@ description: Group action buttons in a responsive action bar with secondary, loa
 Always wrap `.action` elements in an `.actions` container.
 :::
 
+::: tip
+Actions automatically inherit their color from the parent element.
+:::
+
 ::: demo
 
 <!-- markdownlint-disable MD033 -->
@@ -113,7 +117,7 @@ The `use-action` mixin emits the `.action`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-action(("primary", "indigo", "maroon"));
@@ -133,14 +137,14 @@ The `.action`{c} class inherits from [Element](/guide/component/element) and sup
 
 The `.action`{c} class supports the following *modifier*{u} classes:
 
-- `is-cta`{m}: Lets the action grow to fill the remaining space in `.actions`{c} container.
+- `is-cta`{m}: Lets the action grow to fill the remaining space in `.actions`{a} container.
 - `is-icon`{m}: Makes the action a fixed square for a single icon.
 - `is-secondary`{m}: Uses a transparent background and the secondary text color.
 - `is-loading`{m}: Locks the action and replaces its text with a loader. With `is-iconic`{-}, the loader replaces the icon.
 - `is-rounded`{m}: Applies the rounded border radius, or a circular one with `is-icon`{-}.
 - `is-disabled`{m}: Applies the disabled style. *Also applied when the element or any ancestor matches `:disabled`{-} or `.is-disabled`{-}*.
 
-Any `child`{h} element inside `.actions`{c} container supports the following *modifier*{u} class:
+Any `child`{h} element inside `.actions`{a} container supports the following *modifier*{u} class:
 
 - `filler`{m}: Makes the element grow to fill the remaining space within the `.actions`{-} container.
 
@@ -150,7 +154,7 @@ The `.actions`{c} container or any parent element of `.action`{a} class supports
 
 Each color passed to `$colors`{v} emits a modifier class:
 
-- `is-{$color}`{m}: Applies the color. *Add it to the `.actions`{c} container or any parent element*{u}.
+- `is-{$color}`{m}: Applies the color. *Add it to the `.actions`{a} container or any parent element*{u}.
 
 ::: see
 See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.

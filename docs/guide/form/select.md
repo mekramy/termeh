@@ -90,7 +90,7 @@ The `use-select` mixin emits the *select*{u} styles along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-select(("primary", "error"));
@@ -106,7 +106,7 @@ This module is registered as `form-select` in the Termeh *module system* and req
 
 The `select`{h} element accepts the following *child*{u} element:
 
-- `<option>`{m}: Represents an individual option within a select dropdown. Supports styling for selected, disabled, and hover states.
+- `<option>`{e}: Represents an individual option within a select dropdown. Supports styling for selected, disabled, and hover states.
 
 ## Modifiers
 

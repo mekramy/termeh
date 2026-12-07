@@ -102,8 +102,8 @@ The `use-input` mixin emits the `.input`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Gaps to include in gap modifier classes |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in gap modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-input(("small", "medium"), ("primary", "error"));
@@ -119,9 +119,9 @@ This module is registered as `form-input` in the Termeh *module system* and requ
 
 The `.input`{c} class accepts the following *child*{u} elements:
 
-- `<input>`{m}: The primary input element inside the wrapper.
-- `.divider`{m}: The vertical line element between the wrapper contents.
-- `.gutter`{m}: The empty space element between the wrapper contents.
+- `<input>`{e}: The primary input element inside the wrapper.
+- `.divider`{e}: The vertical line element between the wrapper contents.
+- `.gutter`{e}: The empty space element between the wrapper contents.
 - Any other direct child element, such as *text* or an *icon*, is vertically centered with its line height reset.
 
 ## Modifiers

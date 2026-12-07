@@ -83,7 +83,7 @@ The `use-gallery` mixin emits the `.gallery`{c} class along with its *modifiers*
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-gallery(("small", "medium"));
@@ -99,12 +99,12 @@ This module is registered as `gallery` in the Termeh *module system* and require
 
 The `.gallery`{c} class accepts the following *child*{u} element:
 
-- `.item`{m}: A single gallery item.
+- `.item`{e}: A single gallery item.
 
 The `.item`{c} class accepts *one of* the following *child*{u} element:
 
-- `<img>`{m}: An image that fills the item.
-- `.thumbnail`{m}: A thumbnail that fills the item.
+- `<img>`{e}: An image that fills the item.
+- `.thumbnail`{e}: A thumbnail that fills the item.
 
 ## Modifiers
 

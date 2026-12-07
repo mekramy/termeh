@@ -23,7 +23,7 @@ description: Style form elements with consistent spacing and a loading overlay w
           </div>
         </fieldset>
       </form>
-      <form class="is-loading">
+      <form class="is-primary is-loading">
         <fieldset>
           <legend>Example Fieldset</legend>
           <div class="field is-required">
@@ -51,7 +51,7 @@ description: Style form elements with consistent spacing and a loading overlay w
     </div>
   </fieldset>
 </form>
-<form class="is-loading">
+<form class="is-primary is-loading">
   <fieldset>
     <legend>Example Fieldset</legend>
     <div class="field is-required">
@@ -73,8 +73,12 @@ The `use-form` mixin emits the *form*{u} styles along with its *modifiers*.
 ::: signature
 
 ```scss
-@mixin use-form() {}
+@mixin use-form($colors: null) {}
 ```
+
+| Parameter | Type | Description |
+| -- | -- | -- |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-form();
@@ -92,6 +96,18 @@ The `form`{h} element supports the following *modifier*{u} classes:
 
 - `is-loading`{m}: Shows a loading overlay with a spinner over the form.
 - `is-marginless`{m}: Removes the bottom margin of the form.
+
+:::::: block Color Modifiers
+
+Each color passed to `$colors`{v} emits a modifier class:
+
+- `is-{$color}`{m}: Applies the color modifier class for the specified color.
+
+::: see
+See [Default Colors](/guide/config/colors) to learn about the colors Termeh registers by default.
+:::
+
+::::::
 
 ## Customization
 
@@ -121,5 +137,11 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 | -- | -- | -- | -- |
 | `box`{a} | `base`{a} | `overlay-accent`{d} | Loading spinner color |
 | `box`{a} | `base`{a} | `overlay-background`{d} | Loading overlay background color |
+
+> Each *color modifier*{u} class uses the following Termeh `variant-for()`, where `$palette`{i} is the color name:
+
+| Component | Palette | Variant | Usage |
+| -- | -- | -- | -- |
+| `box`{a} | `$palette`{i} | `overlay-accent`{d} | Loading spinner color |
 
 ::::::

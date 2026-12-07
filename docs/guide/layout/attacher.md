@@ -56,7 +56,7 @@ This module is registered as `attacher` in the Termeh *module system* and requir
 
 The `.attacher`{c} class accepts the following *child*{u} element:
 
-- `.divider`{m}: Renders a vertical separator between siblings.
+- `.divider`{e}: Renders a vertical separator between siblings.
 
 ## Modifiers
 

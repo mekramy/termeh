@@ -4,7 +4,7 @@ description: Build responsive column layouts with configurable gaps and alignmen
 
 # Grid Module
 
-**Grid**{k} provides a flexible layout built from `.column`{a} and `.break`{a} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
+**Grid**{k} provides a flexible layout built from `.column`{e} and `.break`{e} children that wrap across rows, with options for *alignment* and *distribution*, along with *gaps* and *breakpoints* modifier classes.
 
 ::: tip Grid Units
 Column width classes are generated from the *grid units* in your Termeh configuration.
@@ -80,8 +80,8 @@ The `use-grid` mixin emits the `.grid`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
-| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *[string]*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-grid("all", "all");
@@ -97,8 +97,8 @@ This module is registered as `grid` in the Termeh *module system* and requires t
 
 The `.grid`{c} class accepts the following *child*{u} elements:
 
-- `.column`{m}: A grid column. By default, columns share the available row space equally.
-- `.break`{m}: Forces the following columns onto a new row.
+- `.column`{e}: A grid column. By default, columns share the available row space equally.
+- `.break`{e}: Forces the following columns onto a new row.
 
 ## Modifiers
 

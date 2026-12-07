@@ -114,8 +114,8 @@ It registers each returned *gap*{u} and its *scheme overrides*{u} in the **schem
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gap names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gap names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gap names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gap names to exclude |
 
 ```scss
 .grid {

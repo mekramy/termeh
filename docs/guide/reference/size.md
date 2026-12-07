@@ -118,8 +118,8 @@ It registers each returned *size*{u} and its *scheme overrides*{u} in the **sche
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Size names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Size names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Size names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Size names to exclude |
 
 ```scss
 .button {

@@ -84,7 +84,7 @@ The `use-field` mixin emits the `.field`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-field(("primary", "success"));
@@ -100,9 +100,9 @@ This module is registered as `form-field` in the Termeh *module system* and requ
 
 The `.field`{c} class accepts the following *child*{u} element:
 
-- `<label>`{m}: The field label.
-- `.help`{m}: The help text element.
-- `.error`{m}: The error text element. It is hidden until the field is invalid.
+- `<label>`{e}: The field label.
+- `.help`{e}: The help text element.
+- `.error`{e}: The error text element. It is hidden until the field is invalid.
 
 ::: tip
 When `<label>` is not a direct child, add the `.field-label` class to the label.

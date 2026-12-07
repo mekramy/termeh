@@ -263,8 +263,8 @@ This is useful for generating **responsive modifiers** for many screen ranges.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$includes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Query names to include |
-| `$excludes`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Query names to exclude |
+| `$includes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Query names to include |
+| `$excludes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Query names to exclude |
 
 ```scss
 .grid {

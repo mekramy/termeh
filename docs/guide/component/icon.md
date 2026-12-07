@@ -4,7 +4,7 @@ description: Display SVG and image icons that follow the text color, with outlin
 
 # Icon Module
 
-**Icon**{k} provides wrapper styles for `<img>`{-} and `<svg>`{-} icons that follow the text color, with an *outline* option, along with *colors* and *sizes* modifier classes.
+**Icon**{k} provides wrapper styles for `<img>`{e} and `<svg>`{e} icons that follow the text color, with an *outline* option, along with *colors* and *sizes* modifier classes.
 
 ::: demo
 
@@ -64,8 +64,8 @@ The `use-icon` mixin emits the `.icon`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-icon(("primary", "green"), ("small", "large"));
@@ -81,8 +81,8 @@ This module is registered as `icon` in the Termeh *module system* and requires t
 
 The `.icon`{c} class accepts the following *child*{u} elements:
 
-- `img`{h}: A nested `<img>`{-} element is scaled down to fit inside the icon.
-- `svg`{h}: A nested `<svg>`{-} element fills the icon width and is scaled down to fit.
+- `<img>`{e}: A nested image element is scaled down to fit inside the icon.
+- `<svg>`{e}: A nested SVG element fills the icon width and is scaled down to fit.
 
 ## Modifiers
 

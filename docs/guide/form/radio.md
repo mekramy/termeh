@@ -76,7 +76,7 @@ The `use-radio` mixin emits the `.radio`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
 
 ```scss
 @include termeh.use-radio(("primary", "error"));
@@ -92,7 +92,7 @@ This module is registered as `form-radio` in the Termeh *module system* and requ
 
 The `.radio`{c} class accepts the following *child*{u} element:
 
-- `<input type="radio">`{m}: Renders the radio circle and shows a dot when selected.
+- `<input type="radio">`{e}: Renders the radio circle and shows a dot when selected.
 
 ## Modifiers
 

@@ -82,7 +82,7 @@ This module is registered as `form-fieldset` in the Termeh *module system* and r
 
 The `fieldset`{h} element accepts the following *child*{u} element:
 
-- `<legend>`{m}: Represents the caption for the fieldset.
+- `<legend>`{e}: Represents the caption for the fieldset.
 
 ## Modifiers
 

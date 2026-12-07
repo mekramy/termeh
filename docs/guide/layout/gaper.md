@@ -48,8 +48,8 @@ The `use-gaper` mixin emits the `.gaper`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
-| `$breakpoints`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$breakpoints`{v} | *[string]*{t}, *all*{t}, *null*{t} | Breakpoints to include in modifier classes |
 
 ```scss
 @include termeh.use-gaper();
@@ -65,8 +65,8 @@ This module is registered as `gaper` in the Termeh *module system* and requires 
 
 The `.gaper`{c} class accepts the following *child*{u} elements:
 
-- `.divider`{m}: Renders a separator between siblings.
-- `.gutter`{m}: Adds spacing without a visible separator. *It is unavailable with `is-auto`*.
+- `.divider`{e}: Renders a separator between siblings.
+- `.gutter`{e}: Adds spacing without a visible separator. *It is unavailable with `is-auto`*.
 
 ## Modifiers
 
@@ -130,7 +130,7 @@ Available breakpoints: `until-ultrawide`, `until-widescreen`, `until-desktop`, `
 
 Any `child`{h} element supports the following *modifier*{u} class:
 
-- `.filler`{m}: Expands child to fill the remaining space in the row or column.
+- `filler`{m}: Expands child to fill the remaining space in the row or column.
 
 ## Customization
 

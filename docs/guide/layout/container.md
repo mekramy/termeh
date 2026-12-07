@@ -40,7 +40,7 @@ The `use-container` mixin emits the `.container`{c} class along with its *modifi
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$gaps`{v} | *list\<string\>*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
+| `$gaps`{v} | *[string]*{t}, *all*{t}, *null*{t} | Gaps to include in modifier classes |
 
 ```scss
 @include termeh.use-container(("small", "large"));

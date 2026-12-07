@@ -4,7 +4,7 @@ description: Display user images or initials as round or square avatars with rin
 
 # Avatar Module
 
-**Avatar**{k} provides round or square frames for `<img>`{-}, `<svg>`{-}, and initials with options for *rings*, *status dots*, and *loading*, along with *size* and *color* modifier classes.
+**Avatar**{k} provides round or square frames for `<img>`{e}, `<svg>`{e}, and initials with options for *rings*, *status dots*, and *loading*, along with *size* and *color* modifier classes.
 
 ::: demo
 
@@ -86,8 +86,8 @@ The `use-avatar` mixin emits the `.avatar`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-avatar(("primary", "green"), ("small", "large"));
@@ -103,9 +103,9 @@ This module is registered as `avatar` in the Termeh *module system* and requires
 
 The `.avatar`{c} class accepts the following *child*{u} elements:
 
-- `span`{h}: Creates a text avatar that displays initials (*one or two letters*).
-- `img`{h}: Creates an image avatar. The image is fitted and cropped to the avatar frame.
-- `svg`{h}: Creates an image avatar. The SVG is fitted and cropped to the avatar frame.
+- `<span>`{e}: Creates a text avatar that displays initials (*one or two letters*).
+- `<img>`{e}: Creates an image avatar. The image is fitted and cropped to the avatar frame.
+- `<svg>`{e}: Creates an image avatar. The SVG is fitted and cropped to the avatar frame.
 
 ## Modifiers
 

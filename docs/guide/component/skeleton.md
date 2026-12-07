@@ -58,7 +58,7 @@ The `use-skeleton` mixin emits the `.skeleton`{c} class along with its *modifier
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-skeleton(("small", "large"));

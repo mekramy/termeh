@@ -104,8 +104,8 @@ The `use-tag` mixin emits the `.tag`{c} class along with its *modifiers*.
 
 | Parameter | Type | Description |
 | -- | -- | -- |
-| `$colors`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Colors to include in color modifier classes |
-| `$sizes`{v} | *list\<string\>*{t}, *"all"*{t}, *null*{t} | Sizes to include in size modifier classes |
+| `$colors`{v} | *[string]*{t}, *all*{t}, *null*{t} | Colors to include in color modifier classes |
+| `$sizes`{v} | *[string]*{t}, *all*{t}, *null*{t} | Sizes to include in size modifier classes |
 
 ```scss
 @include termeh.use-tag(("primary", "success"), ("small", "medium"));
@@ -195,9 +195,9 @@ Overriding *global configuration* values *affects*{u} every component that **rel
 
 | Component | Palette | Variant | Usage |
 | -- | -- | -- | -- |
-| `component`{a} | `$name`{i} | `light-accent`{d} | Focus outline color |
-| `component`{a} | `$name`{i} | `light-foreground`{d} | Text and loader color |
-| `component`{a} | `$name`{i} | `light-background`{d} | Background color |
-| `component`{a} | `$name`{i} | `light-hover`{d} | Hover background of action tags |
+| `component`{a} | `$palette`{i} | `light-accent`{d} | Focus outline color |
+| `component`{a} | `$palette`{i} | `light-foreground`{d} | Text and loader color |
+| `component`{a} | `$palette`{i} | `light-background`{d} | Background color |
+| `component`{a} | `$palette`{i} | `light-hover`{d} | Hover background of action tags |
 
 ::::::

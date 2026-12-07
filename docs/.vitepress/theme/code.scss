@@ -106,6 +106,13 @@
             }
         }
 
+        &.is-e {
+            font-weight: normal;
+            background: none;
+            color: var(--vp-c-brand-1);
+            filter: grayscale(0.35);
+        }
+
         &.is-i,
         &.is-c,
         &.is-h {
