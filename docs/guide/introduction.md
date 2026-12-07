@@ -1,6 +1,6 @@
 ---
 outline: deep
-description: Introduction to Termeh, a modern, responsive, and modular CSS framework. This page includes installation and usage guide.
+description: Introduction to Termeh, a modern, responsive, and modular dependency-free Sass CSS framework, with installation, basic usage, and how it works.
 ---
 
 # What Is Termeh?

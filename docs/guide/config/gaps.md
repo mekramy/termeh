@@ -1,5 +1,5 @@
 ---
-description: How to define gaps that Termeh uses for margin, padding and spacing modifiers.
+description: Define and override the gaps that Termeh uses for margin, padding, and spacing modifiers. Termeh registers no gaps by default.
 ---
 
 # Gaps

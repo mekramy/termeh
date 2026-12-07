@@ -1,5 +1,5 @@
 ---
-description: Include the Termeh generic base, image, and table styles in a project with the use-generic mixin.
+description: Include the Termeh generic styles, covering reset, headings, images, and tables, with the use-generic mixin and its image size and table color modifier classes.
 ---
 
 # Generic Modules

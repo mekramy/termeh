@@ -1,5 +1,5 @@
 ---
-description: Extending Termeh with custom modules and components.
+description: Extend Termeh with your own modules by defining a module, a fallback resolver, and color modifier classes that follow the same theming and schemes.
 ---
 
 # Extending

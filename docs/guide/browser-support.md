@@ -1,5 +1,5 @@
 ---
-description: Browser support for Termeh CSS framework.
+description: Minimum supported browser versions for Termeh and the CSS features it relies on, with the priority of each feature.
 ---
 
 # Browser Support
