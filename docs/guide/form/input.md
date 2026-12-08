@@ -20,7 +20,7 @@ description: Style input wrappers with prefix and suffix content, gap and color 
             <div class="gutter"></div>
             <input type="text" />
             <div class="divider"></div>
-            <span>B</span>
+            <span class="icon"><!--@include: ../icon.svg--></span>
           </div>
           <div class="help">This is a help block</div>
         </div>
@@ -60,7 +60,7 @@ description: Style input wrappers with prefix and suffix content, gap and color 
       <div class="gutter"></div>
       <input type="text" />
       <div class="divider"></div>
-      <span>B</span>
+      <span class="icon">...</span>
     </div>
     <div class="help">This is a help block</div>
   </div>
