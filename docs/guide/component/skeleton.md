@@ -31,17 +31,19 @@ description: Show animated loading placeholders for images, inputs, controls, te
 <!-- markdownlint-enable MD033 -->
 
 ```html
-<div class="skeleton is-image"></div>
-<div class="skeleton is-image is-rounded"></div>
-<div class="skeleton is-image is-large"></div>
-<div class="skeleton is-control"></div>
-<div class="skeleton is-control is-rounded"></div>
-<div class="skeleton is-separator"></div>
-<div class="skeleton is-input"></div>
-<div class="skeleton is-input is-rounded"></div>
-<div class="skeleton is-text"></div>
-<div class="skeleton is-text is-inline is-rounded"></div>
-<div class="skeleton is-block is-16-9"></div>
+<div class="wrapper">
+  <div class="skeleton is-image"></div>
+  <div class="skeleton is-image is-rounded"></div>
+  <div class="skeleton is-image is-large"></div>
+  <div class="skeleton is-control"></div>
+  <div class="skeleton is-control is-rounded"></div>
+  <div class="skeleton is-separator"></div>
+  <div class="skeleton is-input"></div>
+  <div class="skeleton is-input is-rounded"></div>
+  <div class="skeleton is-text"></div>
+  <div class="skeleton is-text is-inline is-rounded"></div>
+  <div class="skeleton is-block is-16-9"></div>
+</div>
 ```
 
 :::

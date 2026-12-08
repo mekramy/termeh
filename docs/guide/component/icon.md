@@ -11,16 +11,13 @@ description: Display SVG and image icons that follow the text color, with outlin
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
-      <div class="center">
-        <div class="gaper is-auto">
-          <div class="icon is-shade"><!--@include: ../icon.svg--></div>
-          <div class="icon is-primary is-medium"><!--@include: ../icon.svg--></div>
-          <div class="icon is-green is-large"><!--@include: ../icon.svg--></div>
-          <div class="icon is-error is-big"><!--@include: ../icon.svg--></div>
-          <div class="icon is-maroon is-huge"><!--@include: ../icon.svg--></div>
-          <div class="icon is-indigo is-massive"><!--@include: ../icon.svg--></div>
-        </div>
+    <div class="center" style="height: 5rem">
+      <div class="gaper is-auto">
+        <div class="icon is-shade"><!--@include: ../icon.svg--></div>
+        <div class="icon is-primary is-medium"><!--@include: ../icon.svg--></div>
+        <div class="icon is-indigo is-large"><!--@include: ../icon.svg--></div>
+        <div class="icon is-success is-big"><!--@include: ../icon.svg--></div>
+        <div class="icon is-berry is-huge"><!--@include: ../icon.svg--></div>
       </div>
     </div>
   </Preview>
@@ -29,24 +26,11 @@ description: Display SVG and image icons that follow the text color, with outlin
 
 ```html
 <div class="gaper is-auto">
-  <div class="icon is-shade">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
-  <div class="icon is-primary is-medium">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
-  <div class="icon is-green is-large">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
-  <div class="icon is-error is-big">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
-  <div class="icon is-maroon is-huge">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
-  <div class="icon is-indigo is-massive">
-    <svg viewBox="0 0 24 24">...</svg>
-  </div>
+  <div class="icon is-shade">...</div>
+  <div class="icon is-primary is-medium">...</div>
+  <div class="icon is-indigo is-large">...</div>
+  <div class="icon is-success is-big">...</div>
+  <div class="icon is-berry is-huge">...</div>
 </div>
 ```
 

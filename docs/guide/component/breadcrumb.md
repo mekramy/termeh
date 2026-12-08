@@ -11,32 +11,20 @@ description: Show a navigation trail with dividers and an active item, plus colo
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
-      <div class="breadcrumb">
-        <span>Home</span>
-        <span class="divider">/</span>
-        <span>Library</span>
-        <span class="divider">/</span>
-        <span class="active">Active Item</span>
-      </div>
+    <div class="breadcrumb">
+      <span>Home</span>
+      <span class="divider">/</span>
+      <span>Library</span>
+      <span class="divider">/</span>
+      <span class="active">Active Item</span>
     </div>
-    <div class="demo">
-      <div class="breadcrumb is-green">
-        <span>Home</span>
-        <span class="divider">/</span>
-        <span>Library</span>
-        <span class="divider">/</span>
-        <span class="active">Active (Green)</span>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="breadcrumb is-maroon">
-        <span>Home</span>
-        <span class="divider">/</span>
-        <span>Library</span>
-        <span class="divider">/</span>
-        <span class="active">Active (Maroon)</span>
-      </div>
+    <!--  -->
+    <div class="breadcrumb is-indigo">
+      <span>Home</span>
+      <span class="divider">/</span>
+      <span>Library</span>
+      <span class="divider">/</span>
+      <span class="active">Active (Indigo)</span>
     </div>
   </Preview>
 </llm-exclude>
@@ -48,13 +36,15 @@ description: Show a navigation trail with dividers and an active item, plus colo
   <span class="divider">/</span>
   <span>Library</span>
   <span class="divider">/</span>
-  <span class="active">Data</span>
+  <span class="active">Active Item</span>
 </div>
 
-<div class="breadcrumb is-green">
+<div class="breadcrumb is-indigo">
   <span>Home</span>
   <span class="divider">/</span>
-  <span class="active">Library</span>
+  <span>Library</span>
+  <span class="divider">/</span>
+  <span class="active">Active (Indigo)</span>
 </div>
 ```
 

@@ -19,17 +19,17 @@
 @include termeh.define-gap("small", 0.65rem);
 @include termeh.define-gap("large", 2rem);
 
+@include termeh.define-palette("primary", #2196f3);
 @include termeh.define-palette("shade", #9199aa);
 @include termeh.define-palette("error", #c3324a);
-@include termeh.define-palette("primary", #2196f3);
+@include termeh.define-palette("success", #08a045);
+@include termeh.define-palette("berry", #da627d);
 @include termeh.define-palette("indigo", #5b5fc7);
-@include termeh.define-palette("green", #76c893);
-@include termeh.define-palette("maroon", #8b1e3f);
 
 @include termeh.override-palette("dark", "primary", #42a3f1);
+@include termeh.override-palette("dark", "success", #9dedb9);
 @include termeh.override-palette("dark", "indigo", #8b8edd);
-@include termeh.override-palette("dark", "green", #9dedb9);
-@include termeh.override-palette("dark", "maroon", #c96c88);
+@include termeh.override-palette("dark", "berry", #c96c88);
 @include termeh.override-palette("dark", "base", #0f0f15);
 @include termeh.override-variant("dark", "base", "foreground", white);
 @include termeh.override-variant("dark", "base", "separator", #32323e);

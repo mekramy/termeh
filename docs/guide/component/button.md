@@ -15,88 +15,22 @@ description: Style buttons with simple, light, icon, rounded, loading, size, and
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="2rem">
-    <div class="demo">
+    <div class="center" style="height: 5rem">
       <div class="buttons">
-        <button class="button is-light">Default</button>
-        <button class="button">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Icon</span>
+        <button class="button">Default</button>
+        <button class="button is-primary">primary</button>
+        <button class="button is-icon is-light is-success">
+          <span class="icon"><!--@include: ../icon.svg--></span>
         </button>
-        <button class="button is-loading">Loading</button>
-        <button class="button is-simple is-cta">Simple CTA</button>
+        <button class="button is-iconic is-light is-indigo">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+          <span>Iconic</span>
+        </button>
+        <button class="button is-loading">Default</button>
+        <button class="button is-icon is-rounded is-berry is-light is-loading">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+        </button>
         <button class="button is-disabled">Disabled</button>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="buttons">
-        <button class="button is-light is-primary">Primary</button>
-        <button class="button is-primary">
-          <span>Icon</span>
-        </button>
-        <button class="button is-primary is-loading">Loading</button>
-        <button class="button is-simple is-primary is-cta">Simple CTA</button>
-        <button class="button is-primary is-disabled">Disabled</button>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="buttons">
-        <button class="button is-light is-indigo">Indigo</button>
-        <button class="button is-indigo">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Icon</span>
-        </button>
-        <button class="button is-indigo is-loading">Loading</button>
-        <button class="button is-simple is-indigo is-cta">Simple CTA</button>
-        <button class="button is-indigo is-disabled">Disabled</button>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="buttons">
-        <button class="button is-light is-maroon is-rounded">Cherry</button>
-        <button class="button is-maroon is-rounded">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Icon</span>
-        </button>
-        <button class="button is-maroon is-rounded is-loading">Loading</button>
-        <button class="button is-simple is-maroon is-rounded is-cta">Simple CTA</button>
-        <button class="button is-maroon is-rounded is-disabled">Disabled</button>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="buttons">
-        <button class="button is-icon is-maroon">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="button is-icon is-rounded">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="button is-icon is-rounded is-indigo is-loading">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="button is-iconic is-primary">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Iconic</span>
-        </button>
-        <button class="button is-iconic is-loading is-maroon">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Iconic</span>
-        </button>
       </div>
     </div>
   </Preview>
@@ -106,13 +40,16 @@ description: Style buttons with simple, light, icon, rounded, loading, size, and
 ```html
 <div class="buttons">
   <button class="button">Default</button>
-  <button class="button is-simple">Simple</button>
-  <button class="button is-rounded">Rounded</button>
-  <button class="button is-loading">Loading</button>
-  <button class="button is-primary">Primary</button>
-  <button class="button is-error is-light">Error Light</button>
-  <div class="filler"></div>
-  <button class="button is-icon is-rounded">
+  <button class="button is-primary">primary</button>
+  <button class="button is-icon is-light is-success">
+    <span class="icon">...</span>
+  </button>
+  <button class="button is-iconic is-light is-indigo">
+    <span class="icon">...</span>
+    <span>Iconic</span>
+  </button>
+  <button class="button is-loading">Default</button>
+  <button class="button is-icon is-rounded is-berry is-light is-loading">
     <span class="icon">...</span>
   </button>
   <button class="button is-disabled">Disabled</button>

@@ -19,87 +19,68 @@ Actions automatically inherit their color from the parent element.
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
+    <!--  -->
     <div class="demo">
       <div class="actions">
-        <button class="action">Default</button>
+        <button class="action is-iconic">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+          <span>Primary</span>
+        </button>
+        <button class="action is-icon">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+        </button>
         <button class="action is-secondary">Secondary</button>
-        <button class="action is-loading">Loading</button>
+        <button class="action is-loading is-rounded">Loading</button>
+        <button class="action is-icon is-rounded is-loading">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+        </button>
         <button class="action is-disabled">Disabled</button>
       </div>
     </div>
-    <div class="demo is-maroon">
-      <div class="actions">
-        <button class="action">Inherited Maroon</button>
-        <button class="action is-secondary">Secondary</button>
-        <button class="action is-loading is-cta is-secondary">Loading</button>
-        <button class="action is-rounded is-secondary is-disabled">Rounded</button>
-      </div>
-    </div>
+    <!--  -->
     <div class="demo">
-      <div class="actions is-indigo">
-        <button class="action">Indigo</button>
-        <button class="action is-loading">Loading</button>
-        <button class="action is-rounded">Rounded</button>
-        <button class="action is-rounded is-disabled">Disabled</button>
+      <div class="is-indigo">
+        <div class="actions">
+          <button class="action">Inherited Color</button>
+          <button class="action is-icon is-secondary">
+            <span class="icon"><!--@include: ../icon.svg--></span>
+          </button>
+          <button class="action is-secondary is-loading">Loading</button>
+          <button class="action is-rounded is-disabled">Rounded</button>
+        </div>
       </div>
     </div>
-    <div class="demo">
-      <div class="actions">
-        <button class="action is-icon is-secondary">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="action is-icon is-rounded">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="action is-icon is-rounded is-secondary is-loading">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-        </button>
-        <button class="action is-iconic is-secondary">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Iconic</span>
-        </button>
-        <button class="action is-iconic is-loading">
-          <span class="icon">
-            <!--@include: ../icon.svg-->
-          </span>
-          <span>Iconic</span>
-        </button>
-      </div>
-    </div>
+    <!--  -->
   </Preview>
 </llm-exclude>
 <!-- markdownlint-enable MD033 -->
 
 ```html
 <div class="actions">
-  <button class="action">Default</button>
+  <button class="action is-iconic">
+    <span class="icon">...</span>
+    <span>Primary</span>
+  </button>
+  <button class="action is-icon">
+    <span class="icon">...</span>
+  </button>
   <button class="action is-secondary">Secondary</button>
-  <button class="action is-loading">Loading</button>
+  <button class="action is-loading is-rounded">Loading</button>
+  <button class="action is-icon is-rounded is-loading">
+    <span class="icon">...</span>
+  </button>
   <button class="action is-disabled">Disabled</button>
 </div>
 
-<div class="is-maroon">
+<div class="is-indigo">
   <div class="actions">
-    <button class="action">Inherited Maroon</button>
-    <button class="action is-secondary">Secondary</button>
-    <button class="action is-rounded">Rounded</button>
+    <button class="action">Inherited Indigo</button>
+    <button class="action is-icon is-secondary">
+      <span class="icon">...</span>
+    </button>
+    <button class="action is-secondary is-loading">Loading</button>
+    <button class="action is-rounded is-disabled">Rounded</button>
   </div>
-</div>
-
-<div class="actions is-indigo">
-  <button class="action">Indigo</button>
-  <div class="filler"></div>
-  <button class="action is-icon is-rounded">
-    <span class="icon">...</span>
-  </button>
 </div>
 ```
 

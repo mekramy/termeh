@@ -11,11 +11,9 @@ description: Style inline content such as text, emphasis, and icons in a single 
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
+    <div class="center" style="height: 5rem">
       <div class="element">
-        <div class="icon is-shade">
-          <!--@include: ../icon.svg-->
-        </div>
+        <div class="icon is-shade"><!--@include: ../icon.svg--></div>
         <span>Normal</span><b>Bold</b><i>Italic</i><u>Underline</u><s>Strike</s
         ><sup>Sup</sup><sub>Sub</sub><small>Small</small>
       </div>

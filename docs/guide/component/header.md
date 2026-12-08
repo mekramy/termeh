@@ -10,47 +10,25 @@ description: Build page and section headers with titles, subtitles, thumbnails, 
 
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
-  <Preview height="4rem">
-    <div class="demo">
-      <div class="header">
-        <div class="icon is-massive thumbnail">
-          <img src="/assets/image.png" class="is-circular" alt="" />
-        </div>
-        <div class="headers">
-          <h1>Main Title</h1>
-          <h3>
-            <span>Muted Subtitle</span>
-            <span class="filler"></span>
-            <strong>Strong Item</strong>
-          </h3>
-        </div>
+  <Preview height="3rem">
+    <div class="header is-decorated is-success">
+      <div class="icon is-massive thumbnail">
+        <img src="/assets/image.png" alt="" />
+      </div>
+      <div class="headers">
+        <h1>Main Title</h1>
+        <h3>
+          <span>Muted Subtitle</span>
+          <span class="filler"></span>
+          <strong>Strong Item</strong>
+        </h3>
       </div>
     </div>
-    <div class="demo">
-      <div class="header is-centered is-primary">
-        <div class="headers">
-          <h2>Centered Header</h2>
-          <h6>Muted Subtitle</h6>
-        </div>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="header is-decorated">
-        <div class="headers">
-          <h2>Main Title</h2>
-          <h5>Decorated Header</h5>
-        </div>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="header is-maroon is-decorated">
-        <div class="icon is-massive thumbnail">
-          <img src="/assets/image.png" alt="" />
-        </div>
-        <div class="headers">
-          <h2>Colorized Header</h2>
-          <h5>Decorated Header</h5>
-        </div>
+    <!--  -->
+    <div class="header is-centered is-primary">
+      <div class="headers">
+        <h2>Centered Header</h2>
+        <h6>Muted Subtitle</h6>
       </div>
     </div>
   </Preview>
@@ -58,30 +36,24 @@ description: Build page and section headers with titles, subtitles, thumbnails, 
 <!-- markdownlint-enable MD033 -->
 
 ```html
-<div class="header">
-  <div class="thumbnail">[img]</div>
+<div class="header is-decorated is-success">
+  <div class="icon is-massive thumbnail">
+    <img src="/assets/image.png" alt="" />
+  </div>
   <div class="headers">
-    <h2>Main Title</h2>
-    <h4>Sub Title</h4>
+    <h1>Main Title</h1>
+    <h3>
+      <span>Muted Subtitle</span>
+      <span class="filler"></span>
+      <strong>Strong Item</strong>
+    </h3>
   </div>
 </div>
-<div class="header is-decorated">
-  <div class="headers">
-    <h2>Main Title</h2>
-    <h5>Decorated Header</h5>
-  </div>
-</div>
+
 <div class="header is-centered is-primary">
   <div class="headers">
     <h2>Centered Header</h2>
     <h6>Muted Subtitle</h6>
-  </div>
-</div>
-<div class="header is-indigo is-decorated">
-  <div class="thumbnail">[icon]</div>
-  <div class="headers">
-    <h2>Colorized Header</h2>
-    <h4>Adjustable Spacing</h4>
   </div>
 </div>
 ```

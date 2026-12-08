@@ -11,12 +11,12 @@ description: Show secondary information as muted inline text with size and color
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
+    <div class="center" style="height: 5rem">
       <div class="gaper is-auto">
         <div class="meta">Default</div>
         <div class="meta is-primary">Primary</div>
-        <div class="meta is-indigo">Indigo</div>
-        <div class="meta is-maroon">Maroon</div>
+        <div class="meta is-success">Success</div>
+        <div class="meta is-berry">Berry</div>
       </div>
     </div>
   </Preview>
@@ -24,10 +24,12 @@ description: Show secondary information as muted inline text with size and color
 <!-- markdownlint-enable MD033 -->
 
 ```html
-<div class="meta">Default</div>
-<div class="meta is-primary">Primary</div>
-<div class="meta is-indigo">Indigo</div>
-<div class="meta is-maroon">Maroon</div>
+<div class="gaper is-auto">
+  <div class="meta">Default</div>
+  <div class="meta is-primary">Primary</div>
+  <div class="meta is-success">Success</div>
+  <div class="meta is-berry">Berry</div>
+</div>
 ```
 
 :::

@@ -13,22 +13,35 @@ description: Build cards with sections, separators, overlays, decorators, loadin
   <Preview height="12rem">
     <div class="demo">
       <div class="card">
-        <div class="section is-header">Header</div>
-        <div class="section">Default Card</div>
+        <div class="section"></div>
+        <div class="section is-header is-attached">
+          <div class="header is-decorated is-success">
+            <div class="icon is-massive thumbnail">
+              <img src="/assets/image.png" alt="" />
+            </div>
+            <div class="headers">
+              <h1>Main Title</h1>
+              <h3>
+                <span>Muted Subtitle</span>
+                <span class="filler"></span>
+                <strong>Strong Item</strong>
+              </h3>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <p>Card Content:</p>
+          <div class="skeleton is-block is-16-9"></div>
+        </div>
         <div class="separator is-attached"></div>
-        <div class="section is-secondary is-footer">Footer</div>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="card is-indigo is-loading is-top-decorated">
-        <div class="section">lorem...</div>
-      </div>
-    </div>
-    <div class="demo">
-      <div class="card is-overlaid is-bottom-decorated">
-        <div class="section">lorem...</div>
-        <div class="overlay">
-          <p>This is an overlay</p>
+        <div class="section is-footer">
+          <div class="actions is-success">
+            <button class="action is-iconic">
+              <span class="icon"><!--@include: ../icon.svg--></span>
+              <span>Accept</span>
+            </button>
+            <button class="action is-secondary">Cancel</button>
+          </div>
         </div>
       </div>
     </div>
@@ -38,20 +51,35 @@ description: Build cards with sections, separators, overlays, decorators, loadin
 
 ```html
 <div class="card">
-  <div class="section is-header">Header</div>
-  <div class="section">Default Card</div>
+  <div class="section"></div>
+  <div class="section is-header is-attached">
+    <div class="header is-decorated is-success">
+      <div class="icon is-massive thumbnail">
+        <img src="/assets/image.png" alt="" />
+      </div>
+      <div class="headers">
+        <h1>Main Title</h1>
+        <h3>
+          <span>Muted Subtitle</span>
+          <span class="filler"></span>
+          <strong>Strong Item</strong>
+        </h3>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <p>Card Content:</p>
+    <div class="skeleton is-block is-16-9"></div>
+  </div>
   <div class="separator is-attached"></div>
-  <div class="section is-secondary is-footer">Footer</div>
-</div>
-
-<div class="card is-indigo is-loading is-top-decorated">
-  <div class="section">lorem...</div>
-</div>
-
-<div class="card is-overlaid is-bottom-decorated">
-  <div class="section">lorem...</div>
-  <div class="overlay">
-    <p>This is an overlay</p>
+  <div class="section is-footer">
+    <div class="actions is-success">
+      <button class="action is-iconic">
+        <span class="icon">...</span>
+        <span>Accept</span>
+      </button>
+      <button class="action is-secondary">Cancel</button>
+    </div>
   </div>
 </div>
 ```

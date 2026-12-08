@@ -11,41 +11,25 @@ description: Display labels as tags with icon, action, rounded, loading, size, a
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
+    <div class="center" style="height: 5rem">
       <div class="wrapper is-center-justified">
         <div class="tag">Default</div>
-        <div class="tag is-rounded is-loading is-primary">Loading</div>
+        <div class="tag is-rounded is-primary">Rounded</div>
+        <div class="tag is-icon is-berry">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+        </div>
+        <button class="tag is-iconic is-action is-indigo">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+          <span>Click Me!</span>
+        </button>
+        <div class="tag is-icon is-rounded is-loading">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+        </div>
+        <div class="tag is-iconic is-loading is-rounded is-success">
+          <span class="icon"><!--@include: ../icon.svg--></span>
+          <span>Iconic</span>
+        </div>
         <div class="tag is-disabled">Disabled</div>
-      </div>
-      <br />
-      <div class="wrapper is-center-justified">
-        <div class="tag is-icon is-maroon">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-        </div>
-        <button class="tag is-icon is-rounded is-action">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-        </button>
-        <div class="tag is-icon is-rounded is-indigo is-loading">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-        </div>
-        <div class="tag is-icon is-rounded is-disabled">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-        </div>
-      </div>
-      <br />
-      <div class="wrapper is-center-justified">
-        <button class="tag is-iconic is-action is-primary">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-          <span>Iconic</span>
-        </button>
-        <div class="tag is-iconic is-loading is-rounded is-maroon">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-          <span>Iconic</span>
-        </div>
-        <div class="tag is-iconic is-maroon is-disabled">
-          <span class="icon"><!--@include: ../icon.svg--></span>
-          <span>Iconic</span>
-        </div>
       </div>
     </div>
   </Preview>
@@ -55,38 +39,22 @@ description: Display labels as tags with icon, action, rounded, loading, size, a
 ```html
 <div class="wrapper is-center-justified">
   <div class="tag">Default</div>
-  <div class="tag is-rounded is-loading is-primary">Loading</div>
+  <div class="tag is-rounded is-primary">Rounded</div>
+  <div class="tag is-icon is-berry">
+    <span class="icon">...</span>
+  </div>
+  <button class="tag is-iconic is-action is-indigo">
+    <span class="icon">...</span>
+    <span>Click Me!</span>
+  </button>
+  <div class="tag is-icon is-rounded is-loading">
+    <span class="icon">...</span>
+  </div>
+  <div class="tag is-iconic is-loading is-rounded is-success">
+    <span class="icon">...</span>
+    <span>Iconic</span>
+  </div>
   <div class="tag is-disabled">Disabled</div>
-</div>
-<br />
-<div class="wrapper is-center-justified">
-  <div class="tag is-icon is-maroon">
-    <span class="icon">...</span>
-  </div>
-  <button class="tag is-icon is-rounded is-action">
-    <span class="icon">...</span>
-  </button>
-  <div class="tag is-icon is-rounded is-indigo is-loading">
-    <span class="icon">...</span>
-  </div>
-  <div class="tag is-icon is-rounded is-disabled">
-    <span class="icon">...</span>
-  </div>
-</div>
-<br />
-<div class="wrapper is-center-justified">
-  <button class="tag is-iconic is-action is-primary">
-    <span class="icon">...</span>
-    <span>Iconic</span>
-  </button>
-  <div class="tag is-iconic is-loading is-rounded is-maroon">
-    <span class="icon">...</span>
-    <span>Iconic</span>
-  </div>
-  <div class="tag is-iconic is-maroon is-disabled">
-    <span class="icon">...</span>
-    <span>Iconic</span>
-  </div>
 </div>
 ```
 

@@ -11,39 +11,22 @@ description: Display user images or initials as round or square avatars with rin
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
-      <div class="center">
-        <div class="gaper is-auto">
-          <div class="avatar has-ring is-green">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-square">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-green is-loading">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-large is-green has-status">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-square is-large">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-large is-loading">
-            <img src="/assets/image.png" alt="John Doe" />
-          </div>
-          <div class="avatar is-green">
-            <span>J</span>
-          </div>
-          <div class="avatar is-maroon has-status">
-            <span>A</span>
-          </div>
-          <div class="avatar is-primary is-square is-large has-status">
-            <span>A</span>
-          </div>
-          <div class="avatar is-indigo is-square is-loading">
-            <span>J</span>
-          </div>
+    <div class="center" style="height: 5rem">
+      <div class="gaper is-auto">
+        <div class="avatar has-ring is-primary">
+          <span>A</span>
+        </div>
+        <div class="avatar is-square has-status is-indigo">
+          <span>J</span>
+        </div>
+        <div class="avatar is-loading">
+          <img src="/assets/image.png" alt="John Doe" />
+        </div>
+        <div class="avatar is-medium is-success has-status">
+          <img src="/assets/image.png" alt="John Doe" />
+        </div>
+        <div class="avatar is-square is-large is-success has-ring">
+          <img src="/assets/image.png" alt="John Doe" />
         </div>
       </div>
     </div>
@@ -52,23 +35,22 @@ description: Display user images or initials as round or square avatars with rin
 <!-- markdownlint-enable MD033 -->
 
 ```html
-<div class="avatar has-ring is-green">
-  <img src="/assets/image.png" alt="John Doe" />
-</div>
-<div class="avatar is-square">
-  <img src="/assets/image.png" alt="John Doe" />
-</div>
-<div class="avatar is-green is-loading">
-  <img src="/assets/image.png" alt="John Doe" />
-</div>
-<div class="avatar is-large is-green has-status">
-  <img src="/assets/image.png" alt="John Doe" />
-</div>
-<div class="avatar is-green">
-  <span>J</span>
-</div>
-<div class="avatar is-primary is-square is-large has-status">
-  <span>A</span>
+<div class="gaper is-auto">
+  <div class="avatar has-ring is-primary">
+    <span>A</span>
+  </div>
+  <div class="avatar is-square has-status is-indigo">
+    <span>J</span>
+  </div>
+  <div class="avatar is-loading">
+    <img src="/assets/image.png" alt="John Doe" />
+  </div>
+  <div class="avatar is-medium is-success has-status">
+    <img src="/assets/image.png" alt="John Doe" />
+  </div>
+  <div class="avatar is-square is-large is-success has-ring">
+    <img src="/assets/image.png" alt="John Doe" />
+  </div>
 </div>
 ```
 

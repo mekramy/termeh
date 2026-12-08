@@ -66,6 +66,57 @@ description: Arrange responsive gallery items with configurable gaps and mobile 
   <div class="item">
     <img src="http://static.photos/900x500" />
   </div>
+  <div class="item">
+    <img src="http://static.photos/280x700" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/1400x400" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/500x350" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/340x1000" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/800x300" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/450x900" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/1100x360" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/360x600" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/600x600" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/300x500" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/1300x350" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/420x800" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/700x450" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/260x780" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/950x330" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/380x520" />
+  </div>
+  <div class="item">
+    <img src="http://static.photos/600x600" />
+  </div>
 </div>
 ```
 

@@ -11,12 +11,12 @@ description: Style links with an animated underline, loading and disabled states
 <!-- markdownlint-disable MD033 -->
 <llm-exclude>
   <Preview height="3rem">
-    <div class="demo">
+    <div class="center" style="height: 5rem">
       <div class="gaper is-auto">
         <a class="link">Default Link</a>
         <a class="link is-shade">Shade Link</a>
-        <a class="link is-green">Green Link</a>
-        <a class="link is-maroon is-loading">Cherry</a>
+        <a class="link is-success">Success Link</a>
+        <a class="link is-berry is-loading">Berry Link</a>
         <a class="link is-disabled">Disabled Link</a>
       </div>
     </div>
@@ -25,11 +25,13 @@ description: Style links with an animated underline, loading and disabled states
 <!-- markdownlint-enable MD033 -->
 
 ```html
-<a class="link">Default Link</a>
-<a class="link is-shade">Shade Link</a>
-<a class="link is-green">Green Link</a>
-<a class="link is-maroon is-loading">Cherry</a>
-<a class="link is-disabled">Disabled Link</a>
+<div class="gaper is-auto">
+  <a class="link">Default Link</a>
+  <a class="link is-shade">Shade Link</a>
+  <a class="link is-success">Success Link</a>
+  <a class="link is-berry is-loading">Berry Link</a>
+  <a class="link is-disabled">Disabled Link</a>
+</div>
 ```
 
 :::

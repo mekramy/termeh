@@ -9,6 +9,10 @@ Termeh is a **modern**{k}, **responsive**{k}, and **modular**{k} CSS framework f
 
 It offers *ready-to-use components*, *responsive design* utilities, *themes*, *palette and color* utilities, *modifier* helpers, and *utility functions* and *mixins*, so teams can build consistent interfaces without writing the same styles again and again.
 
+::: warn
+Termeh *1.x.x* is **deprecated.**{k} Upgrade to *2.x.x*{u} or later.
+:::
+
 ## Installation
 
 ::: code-group
